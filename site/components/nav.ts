@@ -155,7 +155,7 @@ export const CHART_ITEMS = [
   { name: "AreaChart", also: "stacked area graph" },
   { name: "BarChart", also: "column histogram graph" },
   { name: "Heatmap", also: "heat map github contribution graph activity calendar punch card" },
-  { name: "PresenceMap", also: "working hours activity online away status timeline actogram schedule" },
+  { name: "PresenceMap", also: "working hours activity online status timeline actogram schedule" },
   { name: "RadarChart", also: "spider web star hexagon skills stats ability player profile comparison" },
   { name: "ChartPanel", also: "chart card actions export csv expand download view data grafana panel" },
   { name: "Sparkline", also: "trend mini chart" },

@@ -349,8 +349,8 @@ const scenes = {
   },
   // Two weeks of stretches: one past midnight, one in the hour the clocks give back, and one of a minute. Then one still loading.
   presenceMap: () => {
-    const at = (time) => Date.parse(time), span = (start, end, presence = "active") => ({ start: at(start), end: at(end), presence });
-    const data = [span("2026-10-27T10:55:00-07:00", "2026-10-27T11:05:00-07:00"), span("2026-10-27T11:05:00-07:00", "2026-10-27T12:00:00-07:00", "away"), span("2026-10-27T23:30:00-07:00", "2026-10-28T00:30:00-07:00"), span("2026-11-01T01:50:00-07:00", "2026-11-01T01:10:00-08:00"), span("2026-11-02T09:00:00-08:00", "2026-11-02T09:01:00-08:00")];
+    const at = (time) => Date.parse(time), span = (start, end) => ({ start: at(start), end: at(end) });
+    const data = [span("2026-10-27T10:55:00-07:00", "2026-10-27T11:05:00-07:00"), span("2026-10-27T11:30:00-07:00", "2026-10-27T12:25:00-07:00"), span("2026-10-27T23:30:00-07:00", "2026-10-28T00:30:00-07:00"), span("2026-11-01T01:50:00-07:00", "2026-11-01T01:10:00-08:00"), span("2026-11-02T09:00:00-08:00", "2026-11-02T09:01:00-08:00")];
     return <div id="presence" style={{ width: "342px" }}>
       <PresenceMap label="Ada" first="2026-10-26" last="2026-11-04" data={data} timeZone="America/Los_Angeles" />
       <PresenceMap label="Loading" first="2026-10-26" last="2026-11-04" data={undefined} timeZone="America/Los_Angeles" />

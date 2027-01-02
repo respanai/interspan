@@ -29,12 +29,15 @@
 .interspan-presence-day {
   fill: var(--interspan-color-bg-subtle);
 }
-/* The colors of the dot on a person's picture, see-through as a tag's fill. Away is the paler one, so the two differ with no
-   color at all. The stretch in focus is drawn once more over itself. */
-.interspan-presence-span {
-  fill: color-mix(in oklab, var(--interspan-color-success) 42%, transparent);
+/* The green of the dot on a person's picture, see-through as a tag's fill, out of its line and back into it at both ends. The
+   stretch in focus is drawn once more, with its edges. */
+.interspan-presence-fade > stop {
+  stop-color: var(--interspan-color-success);
 }
-.interspan-presence-span[data-presence="away"] {
-  fill: color-mix(in oklab, var(--interspan-color-warning) 24%, transparent);
+.interspan-presence-span {
+  opacity: 0.5;
+}
+.interspan-presence-at {
+  fill: color-mix(in oklab, var(--interspan-color-success) 42%, transparent);
 }
 }

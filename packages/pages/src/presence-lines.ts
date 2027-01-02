@@ -1,14 +1,13 @@
 // The lines of a PresenceMap: a line for each day, midnight to midnight, a gap after each week. No framework, so every build shares them.
 
 import type { Clock } from "./chart-time";
-import type { ChartTone } from "./chart-format";
 import { isTimeZone, say, sayDate, sayWeekdays, zoneNameAt } from "./words";
 
-/** A stretch of time someone was there, in ms. Away: a page was open, and nothing was done. */
-export type PresenceSpan = { start: number; end: number; presence: "active" | "away" };
+/** A stretch of time someone was active, in ms. */
+export type PresenceSpan = { start: number; end: number };
 
 export type PresenceMapProps = {
-  /** When someone was there, in order, no two at once. It may run past midnight. Left out while loading: the chart keeps its box and shows nothing. */
+  /** When someone was active, in order, no two at once. It may run past midnight. Left out while loading: the chart keeps its box and shows nothing. */
   data: readonly PresenceSpan[] | undefined;
   /** The first day and the last, written "2026-12-28". The first is a Monday. */
   first: string;
@@ -24,6 +23,8 @@ const MINUTES = 24 * 60;
 /** Between two days, and between two weeks. */
 const GAP = 2;
 const WEEK_GAP = 8;
+/** The minutes over which a stretch comes up out of its line, and goes back. A shorter one meets in its middle. */
+const FADE = 15;
 /** A pointer this far from a stretch is still on it: one can be a pixel wide. */
 const NEAR = 4;
 
@@ -57,28 +58,38 @@ export function presencePieces(spans: readonly PresenceSpan[], days: readonly st
   });
 }
 
-/** How long each day had of each, for the table behind the chart. */
+/** How long someone was active each day, for the table behind the chart. */
 export function presenceRows(spans: readonly PresenceSpan[], days: readonly string[], clock: Clock) {
   return days.map((day) => {
     const start = clock.timeOf(day);
     const end = clock.timeOf(nextDay(day));
-    const sum = (presence: PresenceSpan["presence"]) => spans.reduce((ms, s) => (s.presence === presence ? ms + Math.max(0, Math.min(s.end, end) - Math.max(s.start, start)) : ms), 0);
-    return { day, active: sum("active"), away: sum("away") };
+    return { day, active: spans.reduce((ms, s) => ms + Math.max(0, Math.min(s.end, end) - Math.max(s.start, start)), 0) };
   });
 }
 
-const TONE = { active: "success", away: "warning" } as const satisfies Record<PresenceSpan["presence"], ChartTone>;
-const wordOf = (presence: PresenceSpan["presence"]) => say(presence === "active" ? "Active" : "Away");
 /** What a screen reader's table counts. */
-export const presenceParts = () => (["active", "away"] as const).map((key) => ({ key, name: wordOf(key) }));
+export const presenceParts = () => [{ key: "active", name: say("Active") }];
 export const presenceDay = (day: string) => sayDate(Date.parse(day), { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
 
 /** What the tooltip says of a stretch: all of it, also where it runs past midnight. */
 export function presenceTip({ span }: PresencePiece, timeZone: string | undefined) {
   const zone = timeZone && isTimeZone(timeZone) ? timeZone : undefined;
   const time = (t: number) => sayDate(t, { hour: "numeric", minute: "2-digit", timeZone: zone });
-  return [{ name: wordOf(span.presence), tone: TONE[span.presence], field: true, value: `${time(span.start)} – ${time(span.end)}${zone ? ` ${zoneNameAt(zone, span.start)}` : ""}` }];
+  return [{ name: say("Active"), tone: "success" as const, field: true, value: `${time(span.start)} – ${time(span.end)}${zone ? ` ${zoneNameAt(zone, span.start)}` : ""}` }];
 }
+
+/** How far into a piece its ends fade, in percent. What goes on past midnight has no end there. */
+function fadeOf({ from, to }: PresencePiece) {
+  const wide = Math.max(1, to - from);
+  const part = (minutes: number) => Math.round((Math.min(minutes, FADE) / wide) * 100);
+  const isCut = { start: from === 0, end: to === MINUTES };
+  const half = isCut.start || isCut.end ? wide : wide / 2;
+  return { up: isCut.start ? 0 : part(half), down: isCut.end ? 100 : 100 - part(half) };
+}
+export type PresenceFade = ReturnType<typeof fadeOf>;
+export const fadeName = ({ up, down }: PresenceFade) => `${up}-${down}`;
+/** Each way to fade once, as few stretches have one of their own. */
+export const fadesOf = (spans: readonly { fade: PresenceFade }[]) => [...new Map(spans.map(({ fade }) => [fadeName(fade), fade])).values()];
 
 /** Where the lines and what is on them stand in a plot of a size presence-map.css sets. */
 export function presenceGrid(pieces: readonly PresencePiece[], days: readonly string[], width: number, height: number) {
@@ -96,7 +107,8 @@ export function presenceGrid(pieces: readonly PresencePiece[], days: readonly st
     boxOf,
     /** The days themselves. Those still to come have no line. */
     lines: pathOf(days.map((_, line) => ({ x: 0, y: yOf(line), width }))),
-    paths: (["away", "active"] as const).map((presence) => ({ presence, d: pathOf(pieces.filter((p) => p.span.presence === presence).map(boxOf)) })),
+    /** What is on them, each with how it fades. */
+    spans: pieces.map((piece) => ({ ...boxOf(piece), fade: fadeOf(piece) })),
     /** The stretch under a point, or the nearest one beside it. */
     pieceAt(x: number, y: number): number | null {
       const line = days.findIndex((_, i) => y < yOf(i) + tall + GAP / 2);

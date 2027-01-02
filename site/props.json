@@ -5436,7 +5436,7 @@
  "PresenceMap": {
   "data": {
    "required": true,
-   "doc": "When someone was there, in order, no two at once. It may run past midnight. Left out while loading: the chart keeps its box and shows nothing.",
+   "doc": "When someone was active, in order, no two at once. It may run past midnight. Left out while loading: the chart keeps its box and shows nothing.",
    "type": ""
   },
   "first": {

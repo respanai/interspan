@@ -4,14 +4,10 @@ const MINUTE = 60_000;
 const spans = Array.from({ length: 26 }, (_, day): PresenceSpan[] => {
   if (day % 7 === 6) return [];
   const midnight = Date.UTC(2026, 11, 7 + day, 8);
-  const starts = [545, 640, 705, 800, 850, 930, 1010, 1085, ...(day % 3 ? [] : [1270, 1330])];
-  return starts.slice(0, day % 7 === 5 ? 3 : undefined).flatMap((minute, i) => {
+  const starts = [545, 650, 760, 850, 960, 1060, ...(day % 3 ? [] : [1290])];
+  return starts.slice(0, day % 7 === 5 ? 3 : undefined).map((minute, i) => {
     const from = midnight + (minute + ((day * 17 + i * 11) % 19)) * MINUTE;
-    const end = from + (12 + ((day * 13 + i * 23) % 26)) * MINUTE;
-    return [
-      { start: from, end, presence: "active" },
-      { start: end, end: end + ((day * 5 + i * 7) % 12) * MINUTE, presence: "away" },
-    ];
+    return { start: from, end: from + (10 + ((day * 29 + i * 37) % 60)) * MINUTE };
   });
 }).flat();
 
