@@ -3,7 +3,7 @@ import { Portal } from "solid-js/web";
 import { flag, passThrough, type ControlPassThroughProps } from "./flag";
 import { EmojiPanel, type EmojiChoice, type EmojiGroup } from "./emoji-picker";
 import { createPlacement, floatingHost } from "./float";
-import { Avatar } from "./avatar";
+import { Avatar, type Presence } from "./avatar";
 import { AfterName, type NameTag } from "./badge";
 import { Anchor } from "./link";
 import type { ButtonSize } from "./button";
@@ -575,11 +575,11 @@ export function AppMenu(props: { items: { name: string; href: string }[]; curren
  * of what the account can do (Settings, Sign out). The menu opens above the row, as wide as it, as an app's sidebar keeps
  * it at its foot. With `href` the picture and name are a link to their own page, and the arrow alone opens the menu.
  */
-export function AccountMenu(props: { name: string; href?: string; avatar?: { src?: string }; tag?: NameTag; items: MenuAction[] }) {
+export function AccountMenu(props: { name: string; href?: string; avatar?: { src?: string; presence?: Presence }; tag?: NameTag; items: MenuAction[] }) {
   const menu = createMenuState();
   const who = () => (
     <>
-      <Show when={props.avatar}>{(avatar) => <span class="interspan-nav-icon"><Avatar name={props.name} src={avatar().src} /></span>}</Show>
+      <Show when={props.avatar}>{(avatar) => <span class="interspan-nav-icon"><Avatar name={props.name} {...avatar()} /></span>}</Show>
       <span class="interspan-account-name">{props.name}</span>
       <AfterName tag={props.tag} />
     </>

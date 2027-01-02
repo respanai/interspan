@@ -11,6 +11,7 @@ export default function Page() {
     <Section name="People and agents"><Example name="avatar/basic" /></Section>
     <Section name="Round"><Example name="avatar/round" /></Section>
     <Section name="Stack"><Example name="avatar/stack" /></Section>
+    <Section name="Presence"><Example name="avatar/presence" /></Section>
     <Section name="What a person wears"><Example name="avatar/marks" /></Section>
     <Section name="Decorations"><Example name="avatar/decorations" /></Section>
     <Section name="Profile"><Example name="avatar/profile" /></Section>
@@ -24,6 +25,7 @@ export default function Page() {
           ["size", "small in a line of text, large beside a name and its description, profile at the head of a person’s page or card."],
           ["round", "A circle, for a face among round ones."],
           ["decoration", "Something earned, hung over the edge: { art, tier }. art is laurel, crown, flame, leaves, bolts or stars in the colors of its tier, an Award’s, or harvest, blossom, fireflies, snowfall, neon, drones, orbit, code, drip, arcade, dragon, train, cat, ribbon, critters or otter in colors of its own. It takes no room. At size profile it moves for five seconds, then under a pointer; smaller, only under a pointer."],
+          ["presence", "Whether they are here now, as a dot on the corner: active, away or offline. The word is read out."],
           ["showName", "Sets the name beside the mark."],
           ["description", "More on it, beside the name: a role, a handle."],
           ["detail", "The older name of description"],

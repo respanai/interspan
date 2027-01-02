@@ -1769,5 +1769,5 @@
 /* The badge takes no height of its own, so a row with one is as tall as a row without. */
 .interspan-nav-badge { display: inline-flex; align-items: center; gap: var(--interspan-space-8); flex: none; margin-block: -1lh; margin-inline-start: auto; }
 /* How much is new: quieter than the name it follows, before the mark, so the marks of all rows stay in one column. */
-.interspan-nav-count { color: var(--interspan-color-text-secondary); font-weight: var(--interspan-font-weight-regular); font-variant-numeric: tabular-nums; }
+.interspan-nav-count { white-space: nowrap; color: var(--interspan-color-text-secondary); font-weight: var(--interspan-font-weight-regular); font-variant-numeric: tabular-nums; }
 }

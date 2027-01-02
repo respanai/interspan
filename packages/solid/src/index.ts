@@ -91,7 +91,7 @@ export { PromptBar } from "./prompt-bar";
 export { TerminalFrame } from "./terminal-frame";
 export { ArtifactFrame } from "./artifact-frame";
 export { Comment, type CommentReply } from "./comment";
-export { Avatar, type AvatarKind } from "./avatar";
+export { Avatar, type AvatarKind, type Presence } from "./avatar";
 export { AvatarStack, type AvatarStackPerson } from "./avatar-stack";
 export { ThemePicker, chooseTheme, createTheme, type ThemeChoice } from "./theme";
 export { DecorationPicker, type DecorationChoice } from "./decoration-picker";
