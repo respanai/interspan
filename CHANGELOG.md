@@ -2,6 +2,12 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.236.1 (2027-01-02)
+
+PresenceMap and Heatmap share one width
+
+- PresenceMap starts where the cells of a Heatmap do and ends where its year does, so an hour stands under the same hour.
+
 ## 0.236.0 (2027-01-02)
 
 A week of hours as wide as a year
