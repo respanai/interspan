@@ -1,106 +1,223 @@
-/* Bracket: every match of a round has a place of one height, so a match stands on the middle of the two that lead to it, and
-   the lines between them meet. */
+/* Bracket: one grid for all rounds. A match takes the rows of the two that lead to it and stands in their middle, so the
+   lines between them meet. Narrow, the rounds follow each other. Wide, two halves meet at the final. */
 @layer interspan.components {
 .interspan-bracket {
-  container-type: inline-size;
+  container: bracket / inline-size;
   --interspan-bracket-side: var(--interspan-space-40);
+  --interspan-bracket-gap: var(--interspan-space-24);
   --interspan-bracket-line: var(--interspan-size-line) solid var(--interspan-color-border);
 }
 .interspan-bracket-rounds {
   display: grid;
-  grid-auto-flow: column;
   /* On a phone two whole rounds show, with half a gap past each: the fade at an edge lies over that, not over a name. */
   grid-auto-columns: minmax(clamp(calc(var(--interspan-space-104) + var(--interspan-space-40)), calc((100cqi - 2 * var(--interspan-space-24)) / 2), calc(var(--interspan-space-168) + var(--interspan-space-8))), 1fr);
-  column-gap: var(--interspan-space-24);
+  grid-template-rows: auto;
+  grid-auto-rows: 1fr;
+  column-gap: var(--interspan-bracket-gap);
 }
-.interspan-bracket-round {
-  display: flex;
-  flex-direction: column;
-  gap: var(--interspan-space-12);
-  min-inline-size: 0;
+/* Never so low that whoever won has no room over the final. */
+[data-champion] .interspan-bracket-rounds {
+  --interspan-bracket-rows: var(--interspan-bracket-first);
+  grid-auto-rows: minmax(calc((2 * var(--interspan-space-168) + 2 * var(--interspan-space-64)) / var(--interspan-bracket-rows)), 1fr);
 }
+.interspan-bracket-round,
+.interspan-bracket ol { display: contents; }
 .interspan-bracket-head {
+  grid-column: var(--interspan-bracket-line-column);
+  grid-row: 1;
+  min-inline-size: 0;
   font: var(--interspan-font-body);
   white-space: nowrap;
 }
+.interspan-bracket-head[data-side="end"] { display: none; }
 .interspan-bracket-note {
   font: var(--interspan-font-label);
   color: var(--interspan-color-text-tertiary);
 }
-.interspan-bracket ol {
-  flex: 1;
-  display: grid;
-  grid-auto-rows: 1fr;
-  list-style: none;
-}
 .interspan-bracket li {
   position: relative;
+  grid-column: var(--interspan-bracket-line-column);
+  grid-row: var(--interspan-bracket-line-row);
   display: flex;
   align-items: center;
-  padding-block: var(--interspan-space-8);
+  min-inline-size: 0;
+  padding-block: var(--interspan-space-12);
+  list-style: none;
+  /* The rows of one lie over the matches of another: only what shows can be pressed. */
+  pointer-events: none;
 }
+.interspan-bracket li > * { pointer-events: auto; }
 .interspan-bracket-match {
+  position: relative;
   box-sizing: border-box;
   inline-size: 100%;
   min-block-size: calc(2 * var(--interspan-bracket-side));
   border: var(--interspan-size-line) solid var(--interspan-color-border);
 }
 /* On a whole pixel in the middle with three, too. */
-.interspan-bracket-match:has(> :nth-child(3)) { min-block-size: calc(3 * var(--interspan-bracket-side)); }
+.interspan-bracket-match:has(> .interspan-bracket-side ~ .interspan-bracket-side ~ .interspan-bracket-side) { min-block-size: calc(3 * var(--interspan-bracket-side)); }
 /* Two lines fill the place exactly, whatever the border and the hairline between them take. */
 .interspan-bracket-side {
   box-sizing: border-box;
   display: flex;
   align-items: center;
   gap: var(--interspan-space-8);
+  inline-size: 100%;
   min-inline-size: 0;
   block-size: calc(var(--interspan-bracket-side) - var(--interspan-size-line));
   padding-inline: var(--interspan-space-8);
   font: var(--interspan-font-label);
+  text-align: start;
 }
-.interspan-bracket-side + .interspan-bracket-side { border-block-start: var(--interspan-size-line) solid var(--interspan-color-border); }
+
+.interspan-bracket-match > .interspan-bracket-side ~ .interspan-bracket-side { border-block-start: var(--interspan-size-line) solid var(--interspan-color-border); }
 /* Alone, they stand in the middle of the place. */
-.interspan-bracket-side:only-child { block-size: calc(2 * (var(--interspan-bracket-side) - var(--interspan-size-line))); }
+.interspan-bracket-side:not(.interspan-bracket-side ~ *):last-child { block-size: calc(2 * (var(--interspan-bracket-side) - var(--interspan-size-line))); }
 .interspan-bracket-side[data-out],
-.interspan-bracket-side[data-out] :is(.interspan-avatar-name, .interspan-text) { color: var(--interspan-color-text-tertiary); }
+.interspan-bracket-side[data-out] :is(.interspan-avatar-name, .interspan-text),
+[data-guess] > .interspan-bracket-side :is(.interspan-avatar-name, .interspan-text) { color: var(--interspan-color-text-tertiary); }
+[data-guess] > .interspan-bracket-side:has(> [data-is="open"]) :is(.interspan-avatar-name, .interspan-text) { color: var(--interspan-color-text-secondary); }
+.interspan-bracket-side[data-struck] .interspan-avatar-name { text-decoration: line-through; }
+.interspan-bracket-value,
+.interspan-bracket-picked:not(.interspan-bracket-value ~ *) { margin-inline-start: auto; }
 .interspan-bracket-value {
-  margin-inline-start: auto;
   font-family: var(--interspan-font-family-mono);
   color: var(--interspan-color-text-secondary);
 }
+.interspan-bracket-picked {
+  flex: none;
+  display: inline-flex;
+  color: var(--interspan-color-text-secondary);
+}
+.interspan-bracket-picked[data-is="right"] { color: var(--interspan-color-success); }
+.interspan-bracket-picked[data-is="wrong"] { color: var(--interspan-color-text-tertiary); }
+/* In the gap over a match. */
+.interspan-bracket-over {
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-8);
+  block-size: var(--interspan-space-24);
+  font: var(--interspan-font-label);
+  white-space: nowrap;
+}
+.interspan-bracket-missed {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--interspan-space-4);
+  min-inline-size: 0;
+  color: var(--interspan-color-text-tertiary);
+}
+.interspan-bracket-missed s {
+  padding-block: var(--interspan-size-ink);
+  margin-block: calc(var(--interspan-size-ink) * -1);
+  overflow: clip;
+  text-overflow: ellipsis;
+}
+.interspan-bracket-special { margin-inline-start: auto; }
+.interspan-bracket-champion {
+  position: absolute;
+  inset-block-end: calc(50% + var(--interspan-bracket-side) + var(--interspan-space-24));
+  inset-inline: 0;
+  display: flex;
+  justify-content: center;
+}
+/* The name under the picture, clear of what hangs on it. */
+.interspan-bracket-champion .interspan-avatar[data-size="profile"] {
+  --interspan-avatar-gap: var(--interspan-space-24);
+  flex-direction: column;
+}
+.interspan-bracket-champion .interspan-avatar[data-size="profile"]::before { content: none; }
+.interspan-bracket-champion .interspan-avatar[data-size="profile"] .interspan-avatar-text { align-items: center; }
+button.interspan-bracket-side {
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.interspan-bracket-match:has(> [aria-pressed="true"]) > [aria-pressed="false"] .interspan-avatar-name { color: var(--interspan-color-text-tertiary); }
+@media (hover: hover) {
+  button.interspan-bracket-side:hover { background: var(--interspan-color-bg-subtle); }
+}
+button.interspan-bracket-side:active { background: var(--interspan-color-bg-subtle-hover); }
 /* From a match half way over, then to the height of the next: down from the first of two, up from the second. */
-.interspan-bracket-round:not(:last-child) li::after,
-.interspan-bracket-round:not(:first-child) li::before {
+.interspan-bracket li:not([data-side="final"])::after,
+.interspan-bracket li:not([data-round="0"])::before {
   content: "";
   position: absolute;
-  inline-size: calc(var(--interspan-space-24) / 2);
+  inline-size: calc(var(--interspan-bracket-gap) / 2);
   pointer-events: none;
 }
-.interspan-bracket-round:not(:last-child) li::after {
+.interspan-bracket li::after {
   inset-inline-start: 100%;
   border-inline-end: var(--interspan-bracket-line);
 }
-.interspan-bracket-round:not(:last-child) li:nth-child(odd)::after {
+.interspan-bracket li:nth-child(odd)::after {
   inset-block: 50% 0;
   border-block-start: var(--interspan-bracket-line);
 }
-.interspan-bracket-round:not(:last-child) li:nth-child(even)::after {
+.interspan-bracket li:nth-child(even)::after {
   inset-block: 0 calc(50% - var(--interspan-size-line));
   border-block-end: var(--interspan-bracket-line);
 }
-.interspan-bracket-round:not(:first-child) li::before {
+.interspan-bracket li::before {
   inset-block-start: 50%;
   inset-inline-end: 100%;
   border-block-start: var(--interspan-bracket-line);
 }
 /* Stronger once someone has gone that way. */
 .interspan-bracket li[data-decided]::after,
-.interspan-bracket li:has(.interspan-bracket-side)::before { --interspan-bracket-line: var(--interspan-size-line) solid var(--interspan-color-border-strong); }
+.interspan-bracket li[data-drawn]::before { --interspan-bracket-line: var(--interspan-size-line) solid var(--interspan-color-border-strong); }
 /* The reader's way, over the lines it shares. */
 .interspan-bracket li[data-decided][data-own-won]::after,
-.interspan-bracket li[data-own]:has(.interspan-bracket-side)::before {
+.interspan-bracket li[data-own][data-drawn]::before {
   --interspan-bracket-line: var(--interspan-size-line) solid var(--interspan-color-blue);
   z-index: 1;
 }
 .interspan-bracket li[data-own] > .interspan-bracket-match { border-color: var(--interspan-color-blue); }
+
+@container bracket (min-width: 832px) {
+  .interspan-bracket-rounds {
+    --interspan-bracket-gap: var(--interspan-space-16);
+    grid-auto-columns: minmax(0, 1fr);
+  }
+  [data-champion] .interspan-bracket-rounds { --interspan-bracket-rows: calc(max(2, var(--interspan-bracket-first)) / 2); }
+  /* Whoever won starts on the line of the first matches. */
+  [data-rounds="4"] .interspan-bracket-champion { inset-block: calc((100% / var(--interspan-bracket-rows) - 2 * var(--interspan-bracket-side)) / 2) auto; }
+  /* The semifinals stand between the two matches before them, a step further in. */
+  [data-rounds="4"] .interspan-bracket-rounds { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) var(--interspan-space-8) minmax(0, 1fr) var(--interspan-space-8) minmax(0, 1fr) minmax(0, 1fr); }
+  .interspan-bracket li,
+  .interspan-bracket-head { grid-column: var(--interspan-bracket-halves-column); }
+  .interspan-bracket li { grid-row: var(--interspan-bracket-halves-row); }
+  [data-rounds="4"] [data-round="2"][data-side="start"] { margin-inline-start: var(--interspan-space-24); }
+  [data-rounds="4"] [data-round="2"][data-side="end"] { margin-inline-end: var(--interspan-space-24); }
+  .interspan-bracket-head[data-side="end"] { display: block; text-align: end; }
+  .interspan-bracket-head[data-side="final"] { text-align: center; }
+  /* Here two rounds share a column, and their names stand at its two edges. */
+  [data-rounds="4"] .interspan-bracket-head[data-round="2"][data-side="start"] { text-align: end; }
+  [data-rounds="4"] .interspan-bracket-head[data-round="2"][data-side="end"] { text-align: start; }
+  .interspan-bracket li[data-side="end"]::after {
+    inset-inline: auto 100%;
+    border-inline-start: var(--interspan-bracket-line);
+    border-inline-end: none;
+  }
+  .interspan-bracket li[data-side="end"]::before { inset-inline: 100% auto; }
+  /* Into the middle it is one straight line. */
+  .interspan-bracket li[data-side="final"]::before,
+  [data-rounds="4"] li[data-round="2"]::before { content: none; }
+  [data-rounds="2"] li[data-round="0"]::after,
+  [data-rounds="3"] li[data-round="1"]::after,
+  [data-rounds="4"] li[data-round="2"]::after {
+    inset-block: 50% auto;
+    inline-size: var(--interspan-bracket-gap);
+    border-block-start: var(--interspan-bracket-line);
+    border-block-end: none;
+    border-inline: none;
+  }
+  /* The lines to the semifinals end at their edge. */
+  [data-rounds="4"] li[data-round="1"]:nth-child(odd)::after { inset-block-end: var(--interspan-bracket-side); }
+  [data-rounds="4"] li[data-round="1"]:nth-child(even)::after { inset-block-start: var(--interspan-bracket-side); }
+}
 }

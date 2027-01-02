@@ -1604,15 +1604,21 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   // It scrolls once React runs, which a slow machine gets to after the page has loaded. If it never does, the check below says so.
   await p.waitForFunction(() => { const scroll = [...document.querySelectorAll(".interspan-bracket")].find((el) => el.checkVisibility()).querySelector(".interspan-scroll"); return scroll.scrollWidth === scroll.clientWidth || scroll.scrollLeft > 0; }, null, { timeout: 5000 }).catch(() => {});
   const knockout = await p.evaluate(() => {
-    const root = [...document.querySelectorAll(".interspan-bracket")].find((el) => el.checkVisibility()), rounds = [...root.querySelectorAll(".interspan-bracket-round")].map((r) => [...r.querySelectorAll("li")]), middle = (li) => { const b = li.firstElementChild.getBoundingClientRect(); return (b.top + b.bottom) / 2; };
+    const root = [...document.querySelectorAll(".interspan-bracket")].find((el) => el.checkVisibility()), rounds = [...root.querySelectorAll(".interspan-bracket-round")].map((r) => [...r.querySelectorAll("li")]), middle = (li) => { const b = li.querySelector(".interspan-bracket-match").getBoundingClientRect(); return (b.top + b.bottom) / 2; };
     const off = rounds.slice(1).flatMap((round, i) => round.map((li, k) => Math.abs(middle(li) - (middle(rounds[i][2 * k]) + middle(rounds[i][2 * k + 1])) / 2)));
-    const scroll = root.querySelector(".interspan-scroll"), at = root.querySelectorAll(".interspan-bracket-round")[1].getBoundingClientRect().left - scroll.getBoundingClientRect().left;
+    const scroll = root.querySelector(".interspan-scroll"), at = root.querySelector('.interspan-bracket-head[data-round="1"]').getBoundingClientRect().left - scroll.getBoundingClientRect().left;
     return { off: Math.max(...off), counts: rounds.map((r) => r.length).join(), at, more: scroll.scrollWidth - scroll.clientWidth, left: scroll.scrollLeft, page: document.documentElement.scrollWidth - document.documentElement.clientWidth };
   });
   eq(at + " bracket matches on the middle", knockout.off, 0);
   eq(at + " bracket rounds halve", knockout.counts, "8,4,2,1");
   if (knockout.more > 0) eq(at + " bracket opens where it has got to", Math.round(knockout.at) === 12 || Math.round(knockout.left) === knockout.more, true);
   eq(at + " bracket keeps the page still", knockout.page, 0);
+  // Whoever won has room between the rounds' names and the final.
+  const crowned = await p.evaluate(() => [...document.querySelectorAll(".interspan-bracket-champion")].filter((el) => el.checkVisibility()).map((el) => {
+    const box = el.getBoundingClientRect(), final = el.parentElement.querySelector(".interspan-bracket-match").getBoundingClientRect(), head = el.closest(".interspan-bracket-rounds").querySelector('.interspan-bracket-head[data-side="final"]').getBoundingClientRect();
+    return box.height > 0 && box.top >= head.bottom && box.bottom <= final.top;
+  }));
+  eq(at + " bracket has room for whoever won", crowned.length > 0 && crowned.every(Boolean), true);
   // What stands after a speaker's name is 12 from it whichever side they speak from, and an honor's plate is on the name's middle.
   await p.goto(base + "/pages/message-run/");
   await p.evaluate(() => document.fonts.ready);

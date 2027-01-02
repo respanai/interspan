@@ -284,11 +284,13 @@
     "bracket": {
       "files": [
         "bracket.tsx",
+        "bracket-place.ts",
         "styles/bracket.css"
       ],
       "needs": [
         "layout",
-        "scroll-area"
+        "scroll-area",
+        "status-icon"
       ]
     },
     "calendar": {

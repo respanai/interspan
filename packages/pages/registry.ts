@@ -41,7 +41,7 @@ export const registry = {
   figure: { files: ["figure.tsx", "styles/figure.css"] },
   tiles: { files: ["tiles.tsx", "image.tsx", "styles/tiles.css"], needs: ["avatar", "figure", "link", "badge", "menu"] },
   "org-chart": { files: ["org-chart.tsx", "styles/org-chart.css"], needs: ["avatar", "link", "scroll-area"] },
-  bracket: { files: ["bracket.tsx", "styles/bracket.css"], needs: ["layout", "scroll-area"] },
+  bracket: { files: ["bracket.tsx", "bracket-place.ts", "styles/bracket.css"], needs: ["layout", "scroll-area", "status-icon"] },
   calendar: { files: ["calendar.tsx", "tab-stops.ts", "styles/calendar.css"] },
   field: { files: ["field.tsx", "textarea.tsx", "field-error.ts", "validity.ts", "validity-words.ts", "date-input.tsx", "tab-stops.ts", "styles/field.css"], needs: ["calendar", "picker"] },
   select: { files: ["select.tsx", "field-error.ts", "validity.ts", "validity-words.ts", "styles/select.css"], needs: ["field"] },

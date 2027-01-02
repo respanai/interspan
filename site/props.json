@@ -779,6 +779,16 @@
    "required": false,
    "doc": "The id of the reader, whose way through is drawn in blue.",
    "type": ""
+  },
+  "champion": {
+   "required": false,
+   "doc": "Over the final: who won, or who someone said will, as an Avatar of size profile with the name. Null keeps its room until then.",
+   "type": ""
+  },
+  "onPick": {
+   "required": false,
+   "doc": "Every line becomes a button to say who goes on, and `pick` is what is pressed.",
+   "type": ""
   }
  },
  "ImageProvider": {
