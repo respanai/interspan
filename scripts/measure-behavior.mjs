@@ -203,8 +203,11 @@ const uses = {
     await is("A decoration not earned cannot be picked", () => window.told.length, 0);
     await p.getByRole("radio", { name: "Leaves" }).click();
     await is("The picker shows what the page holds, not what it refused", held, "bolts");
-    await p.getByRole("radio", { name: "None" }).click();
+    await p.getByRole("radio", { name: "None" }).first().click();
     await is("None takes it off", () => `${window.told.join()} ${document.querySelector(".interspan-decorations input:checked").value}`, "wear leaves,wear null ");
+    const parts = (id) => `${["input:checked", ".interspan-profile-banner", ".interspan-avatar-decoration"].map((part) => document.querySelectorAll(`#${id} ${part}`).length).join()} ${document.querySelector(`#${id} legend`).className}`;
+    await is("A picker of the face has no banner, and no tile is picked for a mix", `(${parts})("face")`, "0,0,1 interspan-visually-hidden");
+    await is("A picker of the banner leaves the face bare", `(${parts})("banner")`, "1,1,0 interspan-visually-hidden");
     await p.evaluate(() => window.poll());
     await crown.click();
     await is("Once earned it can be picked", held, "crown");

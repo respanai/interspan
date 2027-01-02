@@ -39,6 +39,10 @@
 .interspan-decoration-option:has(:disabled) {
   cursor: default;
 }
+/* With no banner over the face, only what hangs on it needs room. */
+.interspan-decorations[data-part="face"] .interspan-decoration-option {
+  padding-block-start: var(--interspan-space-24);
+}
 /* The whole tile is the radio: pressed, focused and read as one. */
 .interspan-decoration-option > input {
   position: absolute;

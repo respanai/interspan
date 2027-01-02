@@ -65,6 +65,10 @@ export function ThemeScene() {
 export function ThemePicker(props: {
   /** The themes offered, in order. */
   items: ThemeChoice[];
+  /** What the app calls it, over the choices. Theme when left out. */
+  label?: string;
+  /** The label is read out but not shown, where a tab or a title over the choices already says it. */
+  hideLabel?: boolean;
 }) {
   const group = useId();
   const current = useTheme();
@@ -81,7 +85,7 @@ export function ThemePicker(props: {
   );
   return (
     <fieldset className="interspan-themes" role="radiogroup">
-      <legend>{say("Theme")}</legend>
+      <legend className={props.hideLabel ? "interspan-visually-hidden" : undefined}>{props.label ?? say("Theme")}</legend>
       {option(null, say("None"))}
       {props.items.filter((item) => item.toEarn === undefined).map((item) => option(item.theme, item.name))}
       {locked.length > 0 ? (
