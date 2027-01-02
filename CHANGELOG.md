@@ -2,6 +2,25 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.221.0 (2027-01-02)
+
+A person's picture as one of the icons
+
+- Avatar: `size="icon"` is as large as an icon, with one letter, so a column of marks that has a person in it keeps one edge.
+- The same in `@interspan/solid`.
+
+## 0.220.0 (2027-01-02)
+
+Tags that say how a thing stands, and two more marks
+
+- MessageRun: under a pointer the whole line of a message with `floatingActions` fills, from edge to edge of what it scrolls in.
+- MessageRun: its actions stand on that line, past the end of the column, at one place for every message. They no longer hang over the message before.
+- MessageRun: without room there, they stand before a bubble, or at the end of a line that leaves them room, over no words.
+- MessageReaction: a reaction moves nothing. It is as tall as the line under a message, and where there is no such line it stands in the gap to the next message, which keeps room for it.
+- Link: `tone` on `variant="tag"`, in the colors of a Badge, such as green for a pull request that is merged. Without it a tag stays blue.
+- BrandMark: `notion` and `figma`.
+- The same in `@interspan/solid`.
+
 ## 0.219.0 (2027-01-02)
 
 Those who lead together share the first row
