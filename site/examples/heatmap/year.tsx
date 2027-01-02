@@ -12,7 +12,7 @@ const days = Array.from({ length: 730 }, (_, i) => {
 });
 
 export default function HeatmapYear() {
-  const [year, setYear] = useState("");
+  const [year, setYear] = useState("last");
   return (
     <Stack gap={24}>
       <Picker
@@ -21,9 +21,9 @@ export default function HeatmapYear() {
         hideLabel
         value={year}
         onChange={setYear}
-        options={[{ value: "", label: "Last 12 months" }, ...["2027", "2026", "2025"].map((value) => ({ value, label: value }))]}
+        options={[{ value: "last", label: "Last 12 months" }, ...["2027", "2026", "2025"].map((value) => ({ value, label: value }))]}
       />
-      <Heatmap label="Messages each day" by="day" data={days} year={year ? Number(year) : undefined} partial />
+      <Heatmap label="Messages each day" by="day" data={days} year={year === "last" ? undefined : Number(year)} partial />
     </Stack>
   );
 }
