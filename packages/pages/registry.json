@@ -713,6 +713,8 @@
     "agent-workspace": {
       "files": [
         "agent-workspace.tsx",
+        "keyboard.ts",
+        "long-press.ts",
         "styles/agent-workspace.css"
       ],
       "needs": [
