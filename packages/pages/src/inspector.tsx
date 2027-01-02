@@ -10,7 +10,8 @@ import { reopen } from "./dialog-place";
 import { isSpent } from "./press";
 import { flag } from "./flag";
 import { keysOf } from "./keys";
-import { hasRoomBeside, keepFocus, openSheet, startOver, stepSheet, watchRoomBeside } from "./sheet-beside";
+import { dragSheet } from "./long-press";
+import { FOOT_LIST, hasRoomBeside, keepFocus, openSheet, startOver, stepSheet, watchRoomBeside } from "./sheet-beside";
 
 /** When an inspector fills the window it owns focus. Leave nested dialogs and body portals usable. */
 function watchInspector(panel: HTMLElement) {
@@ -129,6 +130,8 @@ type Over = Shared & {
   /** Read through a list: from 1100 the page beside the sheet stays in use, with no veil, so a press on another row shows
    * that row. A press on the page then doesn't close it. Under 1100 it lies over the page as it does without. */
   beside?: boolean;
+  /** For a few facts: on a phone it comes up from the window's foot, as tall as what it holds, and a finger drags it away. */
+  foot?: boolean;
 };
 
 export type InspectorProps = Beside | Viewed | Over;
@@ -265,11 +268,15 @@ function OverInspector(props: Over) {
     if (props.open) return openSheet(el, isBeside, () => asking.current());
     if (el.open) el.close();
   }, [props.open, isBeside]);
+  useEffect(() => {
+    if (props.foot && sheet.current) return dragSheet(sheet.current, FOOT_LIST, () => asking.current());
+  }, [props.foot]);
   return (
     <dialog
       ref={sheet}
       className="interspan-inspector-sheet"
       data-beside={flag(isBeside)}
+      data-foot={flag(props.foot)}
       tabIndex={-1}
       aria-labelledby={id}
       onClose={(e) => {

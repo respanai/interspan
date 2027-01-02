@@ -448,7 +448,8 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
           if (!shown(e) || e.closest("pre, .interspan-scroll")) continue;
           const o = getComputedStyle(e).overflowX;
           // An ellipsis is a cut the design asks for: the line says it goes on.
-          if ((o === "hidden" || o === "clip") && !e.matches(".interspan-visually-hidden") && getComputedStyle(e).textOverflow !== "ellipsis" && e.scrollWidth > e.clientWidth + 1 && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) out.push(`text cut: ${name(e)}`);
+          // In a seventh of a phone dots would take one of seven letters, so a title in a month just ends with its day.
+          if ((o === "hidden" || o === "clip") && !e.matches('.interspan-visually-hidden, .interspan-month-week[data-words="1"] .interspan-month-title') && getComputedStyle(e).textOverflow !== "ellipsis" && e.scrollWidth > e.clientWidth + 1 && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) out.push(`text cut: ${name(e)}`);
         }
         if (desktop) {
           for (const sec of document.querySelectorAll("section, main")) {
