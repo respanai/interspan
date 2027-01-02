@@ -4240,6 +4240,11 @@
    "doc": "What hangs on the picture.",
    "type": ""
   },
+  "presence": {
+   "required": false,
+   "doc": "Whether they are here, as a dot on the picture. A line of `facts` says it in words.",
+   "type": "active, away, offline"
+  },
   "scene": {
    "required": false,
    "doc": "The scene over them. Left out, there is none.",

@@ -124,10 +124,19 @@
   outline-offset: calc(var(--interspan-size-focus) * -1);
 }
 .interspan-rows[data-choose] li[aria-selected="true"],
-.interspan-rows[data-open] li > button:is(:active, [aria-current="true"]) {
+.interspan-rows[data-open] li > button[aria-current="true"] {
   background: var(--interspan-color-bg-subtle-hover);
 }
+/* Held by a finger, a row looks as it does under a pointer. */
+@media (hover: none) {
+  .interspan-rows[data-open] li > button:active:not([aria-current="true"]) {
+    background: var(--interspan-color-bg-subtle);
+  }
+}
 @media (hover: hover) {
+  .interspan-rows[data-open] li > button:active {
+    background: var(--interspan-color-bg-subtle-hover);
+  }
   .interspan-rows[data-choose] li:not([aria-selected="true"]):hover,
   .interspan-rows[data-open] li > button:hover:not(:active, [aria-current="true"]) {
     background: var(--interspan-color-bg-subtle);
