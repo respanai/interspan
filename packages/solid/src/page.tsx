@@ -301,7 +301,7 @@ function AccountRows(props: { account: Account }) {
       <ul>
         <Show when={props.account.href}>
           {(href) => (
-            <li>
+            <li class="interspan-menu-me">
               <Anchor href={href()} data-icon={flag(!!props.account.avatar)} data-tag={props.account.tag ? "" : undefined}>
                 <Show when={props.account.avatar}>{(avatar) => <span class="interspan-nav-icon"><Avatar name={props.account.name} src={avatar().src} /></span>}</Show>
                 <span>{props.account.name}</span>
@@ -888,13 +888,18 @@ export function Header(props: {
               <ModeSwitch />
             </div>
           </Show>
-          <Show when={isAtStart() && ("actions" in props || "search" in props)}>
+          <Show when={isAtStart() && ("actions" in props || "search" in props || props.account?.href)}>
             <div class="interspan-menu-foot">
               <Show when={"actions" in props}>
                 <div class="interspan-menu-main" onClick={closeForMain}>{props.actions}</div>
               </Show>
-              <Show when={"search" in props}>
-                <div class="interspan-menu-tools">{props.search}</div>
+              <Show when={"search" in props || props.account?.href}>
+                <div class="interspan-menu-tools">
+                  {props.search}
+                  <Show when={props.account?.href}>
+                    {(href) => <Anchor class="interspan-menu-self" href={href()} aria-label={props.account?.name}><Avatar name={props.account?.name ?? ""} src={props.account?.avatar?.src} /></Anchor>}
+                  </Show>
+                </div>
               </Show>
             </div>
           </Show>

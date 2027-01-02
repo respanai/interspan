@@ -182,8 +182,9 @@ const uses = {
     await is("It stands at the menu's foot, across from the main action and as high", () => {
       const box = (selector) => document.querySelector(`.interspan-menu-foot ${selector}`).getBoundingClientRect();
       const search = box(".interspan-command-trigger"), action = box(".interspan-button");
-      return [search.width, search.height, innerWidth - search.right - action.left, search.top - action.top].map(Math.round).join();
+      return [search.width, search.height, innerWidth - box(".interspan-menu-self").right - action.left, search.top - action.top].map(Math.round).join();
     }, "44,44,0,0");
+    await is("with the account's picture, the one way to their page", (n) => n, 1, await p.getByRole("link", { name: "ada", exact: true }).count());
     await is("The first place has the keyboard", () => document.activeElement.textContent, "Inbox");
     await search.click();
     await p.getByRole("option", { name: "Logs" }).click();

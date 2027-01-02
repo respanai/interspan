@@ -156,6 +156,18 @@
     background: var(--interspan-color-bg-subtle);
     border-radius: var(--interspan-radius);
   }
+  /* Whose account it is stands there too, as their picture, in place of their row in the menu. */
+  .interspan-page[data-phone-header="title"] > .interspan-menu .interspan-menu-me {
+    display: none;
+  }
+  .interspan-page[data-phone-header="title"] > .interspan-menu .interspan-menu-self {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    block-size: var(--interspan-size-target);
+    inline-size: var(--interspan-size-target);
+    text-decoration: none;
+  }
   /* The search is its icon. Its word is still read out. */
   .interspan-page[data-phone-header="title"] > .interspan-menu .interspan-menu-tools > .interspan-command-trigger {
     block-size: var(--interspan-size-target);

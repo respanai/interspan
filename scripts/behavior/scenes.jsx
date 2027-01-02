@@ -80,7 +80,8 @@ const scenes = {
       search={<Command icon={<svg viewBox="0 0 16 16" />} placeholder="Jump to…" items={[{ group: "Pages", title: "Logs", href: "#logs" }]} />}
       actions={<Button variant="primary" leftIcon={<svg viewBox="0 0 16 16" />} onClick={nothing}>New chat</Button>}
       links={[{ name: "Inbox", icon: <svg viewBox="0 0 16 16" />, href: "#inbox" }]}
-      nav={{ groups: [{ name: "Work", items: [{ name: "Logs", href: "#logs" }] }], current: "#logs" }}>
+      nav={{ groups: [{ name: "Work", items: [{ name: "Logs", href: "#logs" }] }], current: "#logs" }}
+      account={{ name: "ada", href: "#ada", avatar: {}, items: [{ name: "Settings", href: "#settings" }] }}>
       <Heading title="Work" />
     </Page>
   ),

@@ -746,10 +746,15 @@ export function Header(props: {
               <ModeSwitch />
             </div>
           ) : null}
-          {isAtStart && (props.actions || props.search) ? (
+          {isAtStart && (props.actions || props.search || props.account?.href) ? (
             <div className="interspan-menu-foot">
               {props.actions ? <div className="interspan-menu-main" onClick={closeForMain}>{props.actions}</div> : null}
-              {props.search ? <div className="interspan-menu-tools">{props.search}</div> : null}
+              {props.search || props.account?.href ? (
+                <div className="interspan-menu-tools">
+                  {props.search}
+                  {props.account?.href ? <Anchor className="interspan-menu-self" href={props.account.href} aria-label={props.account.name}><Avatar name={props.account.name} src={props.account.avatar?.src} /></Anchor> : null}
+                </div>
+              ) : null}
             </div>
           ) : null}
         </div>
@@ -766,7 +771,7 @@ function AccountRows(props: { account: Account }) {
     <nav className="interspan-nav" aria-label={say("Account")}>
       <ul>
         {account.href ? (
-          <li>
+          <li className="interspan-menu-me">
             <Anchor href={account.href} data-icon={flag(!!account.avatar)} data-tag={account.tag ? "" : undefined}>
               {account.avatar ? <span className="interspan-nav-icon"><Avatar name={account.name} src={account.avatar.src} /></span> : null}
               <span>{account.name}</span>

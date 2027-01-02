@@ -1016,10 +1016,11 @@
 .interspan-menu-foot {
   display: none;
 }
-.interspan-menu[data-crowded] > .interspan-menu-foot:has(> .interspan-menu-tools) {
+.interspan-menu[data-crowded] > .interspan-menu-foot:has(.interspan-command-trigger) {
   display: flex;
 }
-.interspan-menu[data-crowded] > .interspan-menu-foot > .interspan-menu-main {
+.interspan-menu[data-crowded] > .interspan-menu-foot > .interspan-menu-main,
+.interspan-menu[data-crowded] .interspan-menu-self {
   display: none;
 }
 @media (max-width: 639px) {

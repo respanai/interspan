@@ -2241,12 +2241,12 @@
   },
   "sidebarSearch": {
    "required": false,
-   "doc": "Put the Command icon at the end of the brand line in a desktop sidebar, and with phoneHeader title in a phone's open menu. The default is a full search row.",
+   "doc": "Put the Command icon at the end of the brand line in a desktop sidebar. The default is a full search row.",
    "type": "row, brand"
   },
   "phoneHeader": {
    "required": false,
-   "doc": "Where the header stands on a phone. bar (the default): over the page, with the logo. title: in the row of the page's title, for an app: the menu's button stands before the title and the main action, as its icon, at the line's end, and both hold there while the work scrolls; the logo is in the open menu. From a tablet down the menu comes in from the start, by its button or a finger drawn across the page, and goes back the same way. Each page then names itself with a Heading, straight in the Page or as a workspace's toolbar.",
+   "doc": "Where the header stands on a phone. bar (the default): over the page, with the logo. title: in the row of the page's title, for an app: the menu's button stands before the title and holds there while the work scrolls. The open menu has the logo at its head, and the main action and the search at its foot, where a thumb is, while the places scroll. From a tablet down the menu comes in from the start, by its button or a finger drawn across the page, and goes back the same way. Each page then names itself with a Heading, straight in the Page or as a workspace's toolbar.",
    "type": "title, bar"
   },
   "secondary": {
