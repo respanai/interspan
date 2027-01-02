@@ -125,7 +125,7 @@
 }
 /* On a phone the logo starts on the page's edge, as the menu's icons do, and its name where the menu's words do. */
 @media (max-width: 1099px) {
-  .interspan-page[data-header="side"]:has(.interspan-menu .interspan-nav-icon) > .interspan-header .interspan-header-home[data-mark] {
+  .interspan-page[data-header="side"]:has(.interspan-menu .interspan-nav-icon) > :is(.interspan-header, .interspan-menu > .interspan-menu-brand) .interspan-header-home[data-mark] {
     --interspan-header-logo: calc((var(--interspan-size-icon) + var(--interspan-space-8) + var(--interspan-text-body) / 12) / var(--interspan-logo-name));
   }
 }
@@ -358,8 +358,14 @@ button.interspan-scope[aria-expanded="true"] {
   padding-inline: var(--interspan-sidebar-inset);
   justify-content: flex-start;
 }
+/* Its key stands in the middle of the column the rows end in. */
 .interspan-sidebar-actions > .interspan-button:only-child .interspan-button-icon[data-side="right"]:has(> .interspan-kbd) {
+  justify-content: center;
+  inline-size: var(--interspan-size-icon);
   margin-inline-start: auto;
+}
+.interspan-sidebar-actions > .interspan-button:only-child .interspan-button-icon[data-side="right"] > .interspan-kbd {
+  flex: none;
 }
 .interspan-sidebar-actions > .interspan-button[data-variant="secondary"] .interspan-kbd {
   background: transparent;

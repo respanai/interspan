@@ -43,7 +43,7 @@ const base = `http://localhost:${server.address().port}`;
 
 const blockNames = ["dashboard", "review", "settings", "sign-in", "verify", "pricing", "article", "assistant", "changelog", "reference"];
 const blockViews = blockNames.map((n) => `/blocks/${n}/view/`);
-const pages = ["/", "/blocks/", "/create/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "agent-workspace", "chat-workspace", "message-run", "message-media", "work-board", "month-calendar", "year-calendar", "chat-reference", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "filters", "toolbar", "checkbox", "radio-group", "segmented", "slider", "switch", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "context-menu", "popover", "toast", "split-button", "badge", "heading", "video", "recap", "award", "profile-banner", "diff-block"].map((n) => `/pages/${n}/`)];
+const pages = ["/", "/blocks/", "/create/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "agent-workspace", "chat-workspace", "message-run", "message-media", "work-board", "month-calendar", "year-calendar", "chat-reference", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "filters", "toolbar", "checkbox", "radio-group", "segmented", "slider", "switch", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "context-menu", "popover", "toast", "split-button", "badge", "heading", "video", "award", "profile-banner", "profile-header", "recap", "diff-block"].map((n) => `/pages/${n}/`)];
 const fails = [];
 let checks = 0;
 const eq = (what, got, want, tol = 0.51) => {
@@ -190,7 +190,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
 {
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
   const p = await ctx.newPage();
-  for (const path of [...pages, ...["line-chart", "area-chart", "bar-chart", "heatmap", "sparkline", "stat", "meter", "progress"].map((n) => `/pages/${n}/`), "/demos/lab/", "/demos/docs/", "/demos/release/", ...blockViews]) {
+  for (const path of [...pages, ...["line-chart", "area-chart", "bar-chart", "heatmap", "radar-chart", "sparkline", "stat", "meter", "progress"].map((n) => `/pages/${n}/`), "/demos/lab/", "/demos/docs/", "/demos/release/", ...blockViews]) {
     await p.goto(base + path);
     const demo = path.startsWith("/demos/") || blockViews.includes(path);
     const bad = await p.evaluate((demo) =>
@@ -353,7 +353,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
   const p = await ctx.newPage();
   for (const [width, height] of [[1440, 900], [390, 844]]) {
     await p.setViewportSize({ width, height });
-    for (const path of [...pages, "/pages/changelog/", ...["line-chart", "area-chart", "bar-chart", "heatmap", "sparkline", "stat", "meter", "progress"].map((n) => `/pages/${n}/`), ...blockViews]) {
+    for (const path of [...pages, "/pages/changelog/", ...["line-chart", "area-chart", "bar-chart", "heatmap", "radar-chart", "sparkline", "stat", "meter", "progress"].map((n) => `/pages/${n}/`), ...blockViews]) {
       await p.goto(base + path);
       // On slow CPUs fonts can settle before React mounts the scrollbar.
       // Wait for the measurement hook to attach, independently of whether
@@ -417,7 +417,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
         for (const stage of document.querySelectorAll(".example-stage")) {
           const box = stage.getBoundingClientRect();
           const off = [...stage.querySelectorAll("*")].find((e) => {
-            if (!shown(e) || e.closest("[popover], dialog, .interspan-visually-hidden, .interspan-scroll, .interspan-tabs-list, .interspan-attachments > *")) return false;
+            if (!shown(e) || e.closest("[popover], dialog, .interspan-visually-hidden, .interspan-scroll, .interspan-tabs-list, .interspan-chart-scroller > *, .interspan-attachments > *")) return false;
             // Words cut with an ellipsis measure their whole length: the box that cuts them is the one to judge.
             if (getComputedStyle(e.parentElement).textOverflow === "ellipsis") return false;
             const r = e.getBoundingClientRect();
@@ -1370,7 +1370,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
       hasGround: ground.content !== "none", ground: red(ground.backgroundColor), ink: red(text.color), isOneColor: getComputedStyle(el.querySelector("path")).fill === text.color,
     };
   }));
-  eq(at + " honors shown", honors.length, 9);
+  eq(at + " honors shown", honors.length, 11);
   for (const [i, honor] of honors.entries()) {
     const it = `${at} honor ${i}`;
     const unit = honor.size !== "large" ? 1 : width >= 640 ? 2 : honor.room >= 320 ? 1.5 : 1;
@@ -1407,7 +1407,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     el.style.display = "";
     return { width: art.width, size: mark.parentElement.dataset.size, off, same: Number(same) };
   }));
-  eq(at + " decorations shown", worn.length, 52);
+  eq(at + " decorations shown", worn.length, 54);
   for (const [i, art] of worn.entries()) {
     eq(`${at} decoration ${i} width`, art.width, { small: 32, large: 48, profile: 120 }[art.size]);
     eq(`${at} decoration ${i} off the middle`, art.off, 0);

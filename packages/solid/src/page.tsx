@@ -8,6 +8,7 @@ import { Avatar } from "./avatar";
 import { Anchor, Link } from "./link";
 import type { ModeName } from "./tokens";
 import { Text } from "./text";
+import { UpdateButton, type PageUpdate } from "./update-button";
 import { Button } from "./button";
 import { ModeSwitch } from "./mode-switch";
 import { ThemeScene } from "./theme";
@@ -15,6 +16,7 @@ import { AccountMenu, AppMenu, Menu, type MenuAction, type MenuItem } from "./me
 import { AfterName, Badge, Method, type BadgeTone, type HttpMethod, type NameTag } from "./badge";
 import { ScopePicker, type ProjectScope } from "./scope-picker";
 import { zoomAt } from "./zoom";
+import { showCurrent, swipeMenu } from "./menu-swipe";
 import { observeAppScroll } from "./page-scroll";
 import type { RenameOptions } from "./rename";
 import { RenameInput } from "./rename-input";
@@ -300,7 +302,7 @@ function AccountRows(props: { account: Account }) {
       <ul>
         <Show when={props.account.href}>
           {(href) => (
-            <li>
+            <li class="interspan-menu-me">
               <Anchor href={href()} data-icon={flag(!!props.account.avatar)} data-tag={props.account.tag ? "" : undefined}>
                 <Show when={props.account.avatar}>{(avatar) => <span class="interspan-nav-icon"><Avatar name={props.account.name} src={avatar().src} /></span>}</Show>
                 <span>{props.account.name}</span>
@@ -429,6 +431,8 @@ function PageSidebar(props: {
   apps?: AppSwitch;
   secondary?: SecondaryLink[];
   card?: SidebarCard;
+  /** A new version of the app waits. */
+  update?: PageUpdate;
   scope?: ProjectScope;
   account?: Account;
 }) {
@@ -465,6 +469,7 @@ function PageSidebar(props: {
         <SecondaryRows items={props.secondary ?? []} current={props.nav?.current} />
       </Show>
       <Show when={props.card}>{(card) => <CardRows card={card()} />}</Show>
+      <Show when={props.update}>{(update) => <UpdateButton update={update()} place="row" />}</Show>
       <Show when={props.account || props.social?.length}>
         <div class="interspan-sidebar-foot">
           <Show when={props.account}>{(account) => <AccountMenu name={account().name} href={account().href} avatar={account().avatar} tag={account().tag} items={account().items} />}</Show>
@@ -666,11 +671,15 @@ export function Header(props: {
   scope?: ProjectScope;
   /** The workspace in brief, in the menu before the account. */
   card?: SidebarCard;
+  /** A new version of the app waits. */
+  update?: PageUpdate;
   /** Who is signed in, at the foot of the menu, with what the account does. */
   account?: Account;
   /** What in the contents waits for this person, in words: "2 need attention". While the contents are in the menu, its
    * button wears an orange mark and reads the words out. */
   attention?: string;
+  /** Where the menu's button stands in the row, and the side its menu comes in from, also under a finger drawn across the page. end is the default; an app whose places are at its start takes start. */
+  menuSide?: "start" | "end";
   children?: JSX.Element;
 }) {
   const id = createUniqueId();
@@ -681,8 +690,11 @@ export function Header(props: {
   holdPage(open);
   // Read once per change: each read of a brand written inline makes its logo again.
   const brand = createMemo(() => props.brand);
+  // The open menu has a logo of its own: an element stands in one place.
+  const isAtStart = () => props.menuSide === "start";
+  const menuBrand = createMemo(() => (isAtStart() ? props.brand : brand()));
   // Whether there is anything for a menu, read without building what is passed: an element is made only where it is shown.
-  const hasMenu = () => Boolean(props.nav || props.links?.length || props.social?.length || "search" in props || "actions" in props || props.apps || props.secondary?.length || props.card || props.account);
+  const hasMenu = () => Boolean(props.nav || props.links?.length || props.social?.length || "search" in props || "actions" in props || props.apps || props.secondary?.length || props.card || props.update || props.account);
   const menuLinks = () => [...(props.links ?? []), ...(props.social ?? []).map((s) => ({ name: s.name, href: s.href }))];
   const query = () => (props.nav ? UNDER_DESKTOP : UNDER_PHONE);
 
@@ -695,6 +707,11 @@ export function Header(props: {
   const closeForLink = (e: MouseEvent) => {
     if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
     if (e.target instanceof Element && e.target.closest('a[href], [role="menuitem"]:not([data-keep-nav-open])')) close(false);
+  };
+
+  // The main action at the menu's foot leads somewhere else, unless it opens a list of its own.
+  const closeForMain = (e: MouseEvent) => {
+    if (e.target instanceof Element && e.target.closest("button:not([aria-haspopup])")) close(false);
   };
 
   // A header whose row does not fit the window takes its phone form at any width: the links, search and switches move into
@@ -744,10 +761,8 @@ export function Header(props: {
       // Everything but the header and the menu is out of reach while it is open, so focus stays in what is in view.
       const behind = page ? Array.from(page.children).filter((el) => !el.matches(".interspan-header, .interspan-menu")) : [];
       behind.forEach((el) => el.setAttribute("inert", ""));
-      Array.from(menu.querySelectorAll<HTMLElement>("a[href], button:not(.interspan-nav-name .interspan-button), input")).find((el) => el.getClientRects().length)?.focus({ preventScroll: true });
-      // The page you are on is in view when the menu opens.
-      const here = Array.from(menu.querySelectorAll<HTMLElement>('[aria-current="page"]')).pop();
-      if (here && here.getBoundingClientRect().bottom > menu.getBoundingClientRect().bottom) menu.scrollTop = here.offsetTop - menu.clientHeight / 2;
+      Array.from(menu.querySelectorAll<HTMLElement>("a[href], button:not(.interspan-nav-name .interspan-button), input")).find((el) => el.getClientRects().length && !el.closest(".interspan-menu-brand"))?.focus({ preventScroll: true });
+      showCurrent(menu);
       const onKey = (e: KeyboardEvent) => {
         if (e.key === "Escape" && !e.defaultPrevented && !document.querySelector("dialog[open]")) close(true);
       };
@@ -763,9 +778,36 @@ export function Header(props: {
     }),
   );
 
+  // A menu at the start also follows a finger drawn across the page.
+  let swipe: ReturnType<typeof swipeMenu> | undefined;
+  onMount(() => {
+    if (!isAtStart() || !sheet || !button) return;
+    swipe = swipeMenu(sheet, button, setOpen);
+    onCleanup(() => swipe?.stop());
+  });
+  createEffect(on(open, () => swipe?.settle()));
+
+  const menuButton = () => (
+    <Show when={hasMenu()}>
+      <button
+        ref={button}
+        class="interspan-header-menu"
+        type="button"
+        aria-label={props.attention ? say("Menu, {attention}", { attention: props.attention }) : say("Menu")}
+        aria-expanded={open()}
+        aria-controls={id}
+        onClick={() => (open() ? close(true) : setOpen(true))}
+      >
+        <Show when={props.attention}>
+          <span class="interspan-header-attention" />
+        </Show>
+      </button>
+    </Show>
+  );
   return (
     <>
-      <header ref={bar} onClick={closeForLink} class="interspan-header" data-menu={hasMenu() ? (props.nav ? "nav" : "phone") : undefined} data-open={flag(open())}>
+      <header ref={bar} onClick={closeForLink} class="interspan-header" data-menu={hasMenu() ? (props.nav ? "nav" : "phone") : undefined} data-menu-side={props.menuSide} data-open={flag(open())}>
+        <Show when={isAtStart()}>{menuButton()}</Show>
         <HomeMark brand={brand()} home={props.home} name={props.name} maker={props.maker} scope={props.scope} />
         <div class="interspan-header-end">
           <Show when={props.links?.length}>
@@ -791,24 +833,11 @@ export function Header(props: {
             </div>
           </Show>
           {props.children}
+          <Show when={props.update}>{(update) => <UpdateButton update={update()} place="header" />}</Show>
           <Show when={"actions" in props}>
             <div class="interspan-header-actions">{props.actions}</div>
           </Show>
-          <Show when={hasMenu()}>
-            <button
-              ref={button}
-              class="interspan-header-menu"
-              type="button"
-              aria-label={props.attention ? say("Menu, {attention}", { attention: props.attention }) : say("Menu")}
-              aria-expanded={open()}
-              aria-controls={id}
-              onClick={() => (open() ? close(true) : setOpen(true))}
-            >
-              <Show when={props.attention}>
-                <span class="interspan-header-attention" />
-              </Show>
-            </button>
-          </Show>
+          <Show when={!isAtStart()}>{menuButton()}</Show>
         </div>
       </header>
       <Show when={hasMenu()}>
@@ -818,10 +847,14 @@ export function Header(props: {
           class="interspan-menu"
           data-open={open() ? "" : undefined}
           data-for={props.nav ? "nav" : "phone"}
+          data-side={props.menuSide}
           onClick={closeForLink}
         >
+          <Show when={isAtStart()}>
+            <div class="interspan-menu-brand"><HomeMark brand={menuBrand()} home={props.home} name={props.name} maker={props.maker} scope={props.scope} /></div>
+          </Show>
           <Show when={props.apps}>{(apps) => <AppRows apps={apps()} />}</Show>
-          <Show when={"search" in props}>
+          <Show when={!isAtStart() && "search" in props}>
             <div class="interspan-menu-phone">{props.search}</div>
           </Show>
           <nav class="interspan-nav" aria-label={say("Menu")}>
@@ -843,6 +876,7 @@ export function Header(props: {
             <SecondaryRows items={props.secondary ?? []} current={props.nav?.current} closeMenu={() => close(true)} />
           </Show>
           <Show when={props.card}>{(card) => <CardRows card={card()} />}</Show>
+      <Show when={props.update}>{(update) => <UpdateButton update={update()} place="row" />}</Show>
           <Show when={props.account}>
             {(account) => (
               <div class="interspan-menu-account">
@@ -860,6 +894,21 @@ export function Header(props: {
           <Show when={props.modeSwitch}>
             <div class="interspan-menu-phone">
               <ModeSwitch />
+            </div>
+          </Show>
+          <Show when={isAtStart() && ("actions" in props || "search" in props || props.account?.href)}>
+            <div class="interspan-menu-foot">
+              <Show when={"actions" in props}>
+                <div class="interspan-menu-main" onClick={closeForMain}>{props.actions}</div>
+              </Show>
+              <Show when={"search" in props || props.account?.href}>
+                <div class="interspan-menu-tools">
+                  {props.search}
+                  <Show when={props.account?.href}>
+                    {(href) => <Anchor class="interspan-menu-self" href={href()} aria-label={props.account?.name}><Avatar name={props.account?.name ?? ""} src={props.account?.avatar?.src} /></Anchor>}
+                  </Show>
+                </div>
+              </Show>
             </div>
           </Show>
         </div>
@@ -1053,6 +1102,7 @@ type PageShape =
       phoneHeader?: never;
       secondary?: never;
       card?: never;
+      update?: never;
       scope?: never;
       account?: never;
     }
@@ -1066,6 +1116,7 @@ type PageShape =
     phoneHeader?: never;
     secondary?: never;
     card?: never;
+    update?: never;
     scope?: never;
     account?: never;
   }
@@ -1080,11 +1131,12 @@ type PageShape =
       /** The apps one sign-in reaches (a console and a gateway): beside the logo, the app you are in by name, opening a menu
        * of the others, which open in place. At the top of the menu under the desktop width. */
       apps?: AppSwitch;
-      /** Put the Command icon at the end of the brand line in a desktop sidebar, and with phoneHeader title in a phone's open menu. The default is a full search row. */
+      /** Put the Command icon at the end of the brand line in a desktop sidebar. The default is a full search row. */
       sidebarSearch?: "row" | "brand";
       /** Where the header stands on a phone. bar (the default): over the page, with the logo. title: in the row of the page's
-       * title, for an app: the main action, as its icon, and the menu stand at the end of the title's line and hold there while
-       * the work scrolls, and the logo is in the open menu. Each page then names itself with a Heading, straight in the Page or
+       * title, for an app: the menu's button stands before the title and holds there while the work scrolls. The open menu has
+       * the logo at its head, and the main action and the search at its foot, where a thumb is, while the places scroll. From a tablet down the menu comes in from the start, by its
+       * button or a finger drawn across the page, and goes back the same way. Each page then names itself with a Heading, straight in the Page or
        * as a workspace's toolbar. */
       phoneHeader?: "bar" | "title";
       /** Rows that leave the work for a moment (Docs, Support), at the sidebar's foot above the account. One off the site ends in ↗; one with `onSelect` is a button. */
@@ -1094,6 +1146,8 @@ type PageShape =
       scope?: ProjectScope;
       /** The workspace in brief above the account: its balance or spend, and the way to the other app. In the menu under the desktop width. */
       card?: SidebarCard;
+      /** A new version of the app waits: one blue button with a rocket, over the account in the sidebar and the menu, and in the header under the desktop width. With phoneHeader title it stands at the end of the title's row, as the rocket alone where the title needs the room. */
+      update?: PageUpdate;
       /** Who is signed in and what the account does (Settings, Sign out), the last row of the sidebar, its menu opening above. */
       account?: Account;
     }
@@ -1111,6 +1165,7 @@ type PageShape =
       phoneHeader?: never;
       secondary?: SecondaryLink[];
       card?: SidebarCard;
+      update?: never;
       /** The workspace and project shown, beside the logo: one control, opening the workspaces and the projects of each. With it, `brand` is the mark alone. */
       scope?: ProjectScope;
       account?: Account;
@@ -1155,6 +1210,9 @@ export function Page(props: PageShape & {
   /** The reader's theme stands along the foot of the page, behind the work: for a page with little on it, such as an app's
    * home. In no theme there is nothing. */
   scene?: boolean;
+  /** While what the page opens with is on its way: all of it is laid out but not shown, then fades in whole instead of part
+   * by part. For the first load alone, and never for long: show the page as it is after a second. PageProgress stands outside it. */
+  waiting?: boolean;
   /** For a marketing page: on a desktop every size grows with the window, as the lab does, so a wide screen reads at a
    * laptop's proportion. Leave it out for an app or docs, where a part is the same size on every screen. */
   fluid?: boolean;
@@ -1218,7 +1276,7 @@ export function Page(props: PageShape & {
       data-frame={flag(!!props.nav && !isSide())}
       data-rail={props.rail?.width}
       data-footer={props.footer?.position}
-      data-layout={props.layout ?? "document"} data-width={props.width}
+      data-layout={props.layout ?? "document"} data-width={props.width} data-waiting={flag(props.waiting)}
       data-interspan-fluid={flag(props.fluid || props.layout === "door")}
     >
       <Show when={isSide()}>
@@ -1241,6 +1299,7 @@ export function Page(props: PageShape & {
           apps={props.apps}
           secondary={props.secondary}
           card={props.card}
+          update={props.update}
           scope={props.scope}
           account={props.account}
         />
@@ -1259,9 +1318,11 @@ export function Page(props: PageShape & {
         apps={props.apps}
         secondary={props.secondary}
         card={props.card}
+        update={props.update}
         scope={props.scope}
         account={props.account}
         attention={props.attention}
+        menuSide={props.phoneHeader === "title" ? "start" : undefined}
       >
         <Show when={props.layout === "app" && back()}>{(to) => <Anchor class="interspan-heading-back interspan-header-back" href={to().href} aria-label={to().name}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12" /></svg></Anchor>}</Show>
       </Header>
@@ -1271,6 +1332,7 @@ export function Page(props: PageShape & {
           nav={props.nav}
           secondary={props.secondary}
           card={props.card}
+          update={props.update}
           account={props.account}
         />
       </Show>

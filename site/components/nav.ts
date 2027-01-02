@@ -82,6 +82,7 @@ const GROUPS_AS_WRITTEN: { name: string; items: Item[] }[] = [
     items: [
       { name: "ScrollArea", also: "scroll overflow fade" },
       { name: "Avatar", also: "person agent initials picture image group stack facepile decoration frame" },
+      { name: "ProfileHeader", also: "player card user header person title level streak stats" },
       { name: "Recap", also: "report card summary daily weekly monthly wrapped digest versus compare" },
       { name: "ProfileBanner", also: "cover header scene pixel animated profile person card" },
       { name: "Award", also: "badge achievement medal trophy earned profile" },
@@ -147,6 +148,7 @@ export const CHART_ITEMS = [
   { name: "AreaChart", also: "stacked area graph" },
   { name: "BarChart", also: "column histogram graph" },
   { name: "Heatmap", also: "heat map github contribution graph activity calendar punch card" },
+  { name: "RadarChart", also: "spider web star hexagon skills stats ability player profile comparison" },
   { name: "ChartPanel", also: "chart card actions export csv expand download view data grafana panel" },
   { name: "Sparkline", also: "trend mini chart" },
   { name: "Stat", also: "kpi metric number change delta" },

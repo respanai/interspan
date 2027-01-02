@@ -2241,12 +2241,12 @@
   },
   "sidebarSearch": {
    "required": false,
-   "doc": "Put the Command icon at the end of the brand line in a desktop sidebar, and with phoneHeader title in a phone's open menu. The default is a full search row.",
+   "doc": "Put the Command icon at the end of the brand line in a desktop sidebar. The default is a full search row.",
    "type": "row, brand"
   },
   "phoneHeader": {
    "required": false,
-   "doc": "Where the header stands on a phone. bar (the default): over the page, with the logo. title: in the row of the page's title, for an app: the main action, as its icon, and the menu stand at the end of the title's line and hold there while the work scrolls, and the logo is in the open menu. Each page then names itself with a Heading, straight in the Page or as a workspace's toolbar.",
+   "doc": "Where the header stands on a phone. bar (the default): over the page, with the logo. title: in the row of the page's title, for an app: the menu's button stands before the title and holds there while the work scrolls. The open menu has the logo at its head, and the main action and the search at its foot, where a thumb is, while the places scroll. From a tablet down the menu comes in from the start, by its button or a finger drawn across the page, and goes back the same way. Each page then names itself with a Heading, straight in the Page or as a workspace's toolbar.",
    "type": "title, bar"
   },
   "secondary": {
@@ -2257,6 +2257,11 @@
   "card": {
    "required": false,
    "doc": "The workspace in brief above the account: its balance or spend, and the way to the other app. In the menu under the desktop width.",
+   "type": ""
+  },
+  "update": {
+   "required": false,
+   "doc": "A new version of the app waits: one blue button with a rocket, over the account in the sidebar and the menu, and in the header under the desktop width. With phoneHeader title it stands at the end of the title's row, as the rocket alone where the title needs the room.",
    "type": ""
   },
   "scope": {
@@ -2337,6 +2342,11 @@
   "scene": {
    "required": false,
    "doc": "The reader's theme stands along the foot of the page, behind the work: for a page with little on it, such as an app's home. In no theme there is nothing.",
+   "type": "boolean"
+  },
+  "waiting": {
+   "required": false,
+   "doc": "While what the page opens with is on its way: all of it is laid out but not shown, then fades in whole instead of part by part. For the first load alone, and never for long: show the page as it is after a second. PageProgress stands outside it.",
    "type": "boolean"
   },
   "fluid": {
@@ -2431,6 +2441,11 @@
    "doc": "The workspace in brief, in the menu before the account.",
    "type": ""
   },
+  "update": {
+   "required": false,
+   "doc": "A new version of the app waits.",
+   "type": ""
+  },
   "account": {
    "required": false,
    "doc": "Who is signed in, at the foot of the menu, with what the account does.",
@@ -2440,6 +2455,11 @@
    "required": false,
    "doc": "What in the contents waits for this person, in words: \"2 need attention\". While the contents are in the menu, its button wears an orange mark and reads the words out.",
    "type": ""
+  },
+  "menuSide": {
+   "required": false,
+   "doc": "Where the menu's button stands in the row, and the side its menu comes in from, also under a finger drawn across the page. end is the default; an app whose places are at its start takes start.",
+   "type": "start, end"
   },
   "children": {
    "required": false,
@@ -3968,6 +3988,68 @@
    "type": ""
   }
  },
+ "ProfileHeader": {
+  "name": {
+   "required": true,
+   "doc": "",
+   "type": ""
+  },
+  "src": {
+   "required": false,
+   "doc": "Their picture. Initials stand in where it is missing.",
+   "type": ""
+  },
+  "decoration": {
+   "required": false,
+   "doc": "What hangs on the picture.",
+   "type": ""
+  },
+  "scene": {
+   "required": false,
+   "doc": "The scene over them. Left out, there is none.",
+   "type": ""
+  },
+  "tag": {
+   "required": false,
+   "doc": "Right after the name: what to know before writing to them, as a Badge that says OOO.",
+   "type": ""
+  },
+  "titles": {
+   "required": false,
+   "doc": "What they are called for now: an Award or more.",
+   "type": ""
+  },
+  "facts": {
+   "required": false,
+   "doc": "What they do and where they are, a line each.",
+   "type": ""
+  },
+  "about": {
+   "required": false,
+   "doc": "Their own words.",
+   "type": ""
+  },
+  "links": {
+   "required": false,
+   "doc": "Ways to reach them, under that: a Row of Buttons.",
+   "type": ""
+  },
+  "actions": {
+   "required": false,
+   "doc": "Buttons for what the page is for. One primary at most, and what is seldom used in a Menu at the end.",
+   "type": ""
+  },
+  "stats": {
+   "required": false,
+   "doc": "Up to four.",
+   "type": ""
+  },
+  "back": {
+   "required": false,
+   "doc": "Where the page was opened from: an arrow over all of it.",
+   "type": ""
+  }
+ },
  "Recap": {
   "label": {
    "required": true,
@@ -4080,7 +4162,7 @@
   "art": {
    "required": true,
    "doc": "The picture, one of the honors' own.",
-   "type": "honorGoat, honorTen, honorCrown, honorOne"
+   "type": "honorGoat, honorTen, honorCrown, honorOne, honorCup, honorStar"
   },
   "showName": {
    "required": false,
@@ -5002,6 +5084,11 @@
    "doc": "A row for each day. One left out counts as 0. Left out while loading: the chart keeps its box and shows nothing.",
    "type": ""
   },
+  "year": {
+   "required": false,
+   "doc": "A calendar year, January to December, in place of the last year. `data` can hold more than one.",
+   "type": ""
+  },
   "partial": {
    "required": false,
    "doc": "The latest day is still running: it is outlined, and called so far.",
@@ -5009,7 +5096,7 @@
   },
   "onSelect": {
    "required": false,
-   "doc": "A cell pressed, or Enter on the one in focus. A cell with no row chooses nothing.",
+   "doc": "A cell clicked, or Enter on the one in focus. A cell with no row chooses nothing, and a finger only shows its numbers.",
    "type": ""
   }
  },
@@ -5092,6 +5179,33 @@
   "note": {
    "required": false,
    "doc": "A few words beside the change: \"in 30 days\".",
+   "type": ""
+  }
+ },
+ "RadarChart": {
+  "data": {
+   "required": true,
+   "doc": "The six, from the top clockwise. Alike ones side by side make a shape that can be recognized.",
+   "type": ""
+  },
+  "label": {
+   "required": true,
+   "doc": "What the chart is, for screen readers.",
+   "type": ""
+  },
+  "names": {
+   "required": true,
+   "doc": "Whose shape it is, and what the dashed hexagon halfway out stands for.",
+   "type": ""
+  },
+  "value": {
+   "required": false,
+   "doc": "The name of the one chosen.",
+   "type": ""
+  },
+  "onChange": {
+   "required": false,
+   "doc": "Given, each name is a button.",
    "type": ""
   }
  },

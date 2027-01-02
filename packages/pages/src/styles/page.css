@@ -74,11 +74,24 @@
   color: var(--interspan-color-text-tertiary);
 }
 /* Opening another place in an app, its work fades in under the title, which is there from the click. Only an opacity, so
-   nothing moves and a sheet or dialog kept in the page has its own way in. */
+   nothing moves and a sheet or dialog kept in the page has its own way in. On a screen the title stands in the frame's
+   bar, so there the work in the canvas fades in: when the screen opens, and again when what it waited for arrives. */
 @media (prefers-reduced-motion: no-preference) {
-  .interspan-page[data-layout="app"] .interspan-page-main > :not(.interspan-heading, dialog, [popover]) {
+  .interspan-page[data-layout="app"] .interspan-page-main > :not(.interspan-heading, dialog, [popover]),
+  .interspan-page[data-layout="screen"] .interspan-page-main > :not(.interspan-heading, .interspan-app-frame, :has(.interspan-app-frame), dialog, [popover]),
+  .interspan-page[data-layout="screen"] .interspan-app-frame-work > :not(.interspan-agent-workspace-content, dialog, [popover]),
+  .interspan-page[data-layout="screen"] .interspan-agent-workspace-content > :not(dialog, [popover]) {
     animation: interspan-page-fade var(--interspan-duration-arrive) var(--interspan-ease-arrive) backwards;
   }
+  .interspan-page {
+    transition: opacity var(--interspan-duration-arrive) var(--interspan-ease-arrive);
+  }
+}
+/* What a page opens with is on its way (waiting): everything has its place already and shows at once, when it is whole. Only
+   unseen, not hidden, so a field that takes the focus as the page opens gets it. */
+.interspan-page[data-waiting] {
+  pointer-events: none;
+  opacity: 0;
 }
 /* An app holds its top. The page's title, with its words, actions and tools, stays where it stands while the work scrolls
    under it, from a tablet up: it sticks at the very place it rests, so it never moves, and paper fills the page's top
@@ -573,6 +586,12 @@
   min-block-size: var(--interspan-size-header);
   background: var(--interspan-color-bg);
 }
+/* Safari has clip without its margin, and cuts what hangs past the row: the menu's mark of what waits, and half of a target. */
+@supports not (overflow-clip-margin: var(--interspan-layout-margin)) {
+  .interspan-header {
+    overflow: visible;
+  }
+}
 /* The logo, a hairline, then the site's name: each its own link. The logo is the one large thing; the name is body size in ink.
    Logo, hairline and name share one center line, the middle of the logo's capitals. */
 .interspan-header-home {
@@ -902,6 +921,14 @@
   align-self: center;
 }
 
+/* A menu at the start: its button leads the row, its mark on the margin, and the rest keeps to the end. */
+.interspan-header[data-menu-side="start"] > .interspan-header-menu {
+  margin-inline: calc((var(--interspan-size-mark) - var(--interspan-size-target)) / 2);
+}
+.interspan-header[data-menu-side="start"] > .interspan-header-end {
+  margin-inline-start: auto;
+}
+
 /* The menu: paper from under the header to the bottom of the window, scrolling on its own. The page behind holds still. */
 .interspan-menu {
   position: fixed;
@@ -955,7 +982,58 @@
     display: flex;
   }
 }
+/* At the start it comes in from that side and leaves by it. While a finger draws it (menu-swipe.ts) it stands where the finger
+   has it, with a hairline at its edge. */
+.interspan-menu[data-side="start"] {
+  --interspan-menu-away: -100%;
+  opacity: 1;
+  translate: var(--interspan-menu-away) 0;
+  outline: var(--interspan-size-line) solid var(--interspan-color-border);
+  pointer-events: none;
+  transition:
+    translate var(--interspan-duration-arrive) var(--interspan-ease-arrive),
+    display var(--interspan-duration-arrive) allow-discrete;
+}
+.interspan-menu[data-side="start"]:dir(rtl) {
+  --interspan-menu-away: 100%;
+}
+.interspan-menu[data-side="start"][data-open] {
+  translate: 0;
+  pointer-events: auto;
+}
+@starting-style {
+  .interspan-menu[data-side="start"][data-open] {
+    opacity: 1;
+    translate: var(--interspan-menu-away) 0;
+  }
+}
+.interspan-menu[data-side="start"][data-drawn] {
+  display: flex;
+  translate: var(--interspan-menu-drawn) 0;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .interspan-menu[data-side="start"] {
+    transition: none;
+  }
+}
+/* Its own logo is for a header that leaves it to the menu (phone-header.css). */
+.interspan-menu-brand {
+  display: none;
+}
 .interspan-menu-phone {
+  display: none;
+}
+/* The main action and the search at the foot of a menu at the start: on a phone under no bar (phone-header.css), and where a
+   crowded row let the search go. */
+.interspan-menu-foot {
+  display: none;
+}
+.interspan-menu[data-crowded] > .interspan-menu-foot:has(.interspan-command-trigger) {
+  display: flex;
+}
+.interspan-menu[data-crowded] > .interspan-menu-foot > .interspan-menu-main,
+.interspan-menu[data-crowded] .interspan-menu-self {
   display: none;
 }
 @media (max-width: 639px) {
@@ -1043,7 +1121,7 @@
   }
 }
 .interspan-menu .interspan-nav :is(a, .interspan-nav-folder > button, li > button)::after {
-  inset-block: calc((1cap - var(--interspan-size-target)) / 2);
+  inset-block: calc((100% - var(--interspan-size-target)) / 2);
   inset-inline: 0;
 }
 .interspan-menu .interspan-nav-fold::after {
@@ -1115,24 +1193,33 @@
   justify-content: space-between;
   gap: var(--interspan-space-8);
   block-size: auto;
+  padding-inline-end: 0;
 }
 .interspan-menu .interspan-nav-name { overflow-wrap: anywhere; }
 .interspan-menu .interspan-nav-name:has(.interspan-button) {
   margin-bottom: calc(var(--interspan-nav-step) / 2);
-  padding-inline-end: var(--interspan-space-4);
 }
 .interspan-nav-name:has(.interspan-button) > .interspan-text {
   min-inline-size: 0;
   overflow-wrap: anywhere;
 }
-.interspan-sidebar .interspan-nav-name:has(.interspan-button) {
-  padding-inline-end: var(--interspan-space-4);
-}
 /* Closed with nothing kept in view, a name keeps no room for rows. */
 .interspan-nav .interspan-nav-name[data-alone] {
   margin-bottom: 0;
 }
-:is(.interspan-sidebar, .interspan-menu) .interspan-nav { --nav-action: var(--interspan-size-target); }
+/* Every row ends in one column, an icon wide: a group's buttons, a row's menu and its unread mark share its middle, and words
+   such as a tag end on its edge. --nav-end is that middle, from the row's end. No kind of row has an end of its own. */
+.interspan-nav {
+  --nav-action: var(--interspan-size-target);
+  --nav-end: calc(var(--interspan-space-4) + var(--nav-action) / 2);
+}
+.interspan-sidebar .interspan-nav { --nav-end: calc(var(--interspan-sidebar-inset) + var(--interspan-size-icon) / 2); }
+.interspan-menu .interspan-nav { --nav-end: calc(var(--interspan-size-icon) / 2); }
+.interspan-nav .interspan-nav-name .interspan-button:not(.interspan-nav-actions *),
+.interspan-nav .interspan-nav-name > .interspan-nav-actions:last-child,
+.interspan-nav li > .interspan-nav-actions {
+  margin-inline-end: calc(var(--nav-end) - var(--nav-action) / 2);
+}
 :is(.interspan-sidebar, .interspan-menu) :is(.interspan-nav-name, .interspan-nav-actions) .interspan-button[data-size="small"] {
   --interspan-control-height: var(--nav-action);
 }
@@ -1165,7 +1252,7 @@
 .interspan-page:is([data-layout="app"], [data-layout="screen"])
   .interspan-menu
   :is(
-    .interspan-nav-name > .interspan-text,
+    .interspan-nav-name > .interspan-text:not(:has(> :is(a, .interspan-nav-fold))),
     .interspan-nav-fold > span:first-child,
     .interspan-nav :is(a, li > button, .interspan-nav-folder > button):not([data-icon], [data-badge]),
     .interspan-nav :is(a, li > button, .interspan-nav-folder > button) > span:not(.interspan-nav-icon, .interspan-nav-badge, .interspan-nav-folder-arrow, .interspan-after-name)
@@ -1174,6 +1261,10 @@
   overflow-x: clip;
   text-overflow: ellipsis;
   white-space: nowrap;
+  /* What clips a name holds all of its ink: a box trimmed to the capitals leaves the tail of a p outside, and Safari can
+     leave it undrawn when the row moves. The line takes a capital's height in the list all the same. */
+  padding-block: calc((1lh - 1cap) / 2);
+  margin-block: calc((1cap - 1lh) / 2);
 }
 /* Keep the menu beside the link, never inside it. Match the link's original
    height in both a dense sidebar and the mobile menu's full touch rows. */
@@ -1189,21 +1280,16 @@
 .interspan-nav-actions {
   grid-area: 1 / 1;
 }
-/* A row with no menu leaves the same room after its mark, so all marks stand in one column. */
-.interspan-nav:has(li[data-actions]) ul > li > a[data-badge],
-.interspan-nav ul > li[data-actions] > a,
-.interspan-sidebar .interspan-nav li[data-actions] > a {
-  padding-inline-end: calc(var(--nav-action, var(--interspan-size-target)) + var(--interspan-space-8));
+.interspan-nav li[data-actions] > a {
   min-inline-size: 0;
   max-inline-size: 100%;
   overflow-wrap: anywhere;
 }
-/* No button stands there where a resting finger opens the menu. */
-@media (hover: none), (pointer: coarse) {
-  .interspan-nav:has(li[data-actions]) ul > li > a[data-badge],
-  .interspan-nav ul > li[data-actions] > a,
-  .interspan-sidebar .interspan-nav li[data-actions] > a {
-    padding-inline-end: var(--interspan-space-8);
+/* A name ends before its row's menu. A badge keeps that room itself, and under a resting finger no button stands there. */
+@media (hover: hover) and (pointer: fine) {
+  .interspan-nav ul > li[data-actions] > a:not([data-badge]),
+  .interspan-sidebar .interspan-nav li[data-actions] > a:not([data-badge]) {
+    padding-inline-end: calc(var(--nav-end) + var(--nav-action) / 2 + var(--interspan-space-4));
   }
 }
 .interspan-nav-actions {
@@ -1213,7 +1299,6 @@
   display: flex;
   align-items: center;
   block-size: 0;
-  margin-inline-end: var(--interspan-space-4);
   transition: opacity var(--interspan-duration-fast);
 }
 .interspan-nav-actions > .interspan-button[data-size="small"] {
@@ -1222,12 +1307,16 @@
 /* A group's menu stands at the end of its name, before its add button, and gives the name its height where there is none. */
 .interspan-nav-name > .interspan-nav-actions {
   block-size: auto;
-  margin-inline: auto 0;
+  margin-inline-start: auto;
 }
 @media (hover: hover) and (pointer: fine) {
   :is(.interspan-sidebar, .interspan-menu) .interspan-nav { --nav-action: var(--interspan-space-24); }
   .interspan-nav-name:not(:hover, :focus-within, :has(> .interspan-nav-actions [aria-expanded="true"])) > .interspan-nav-actions,
-  .interspan-nav li[data-actions]:not(:hover, :focus-within, :has(> .interspan-nav-actions [aria-expanded="true"])) > .interspan-nav-actions {
+  .interspan-nav li[data-actions]:not(:has(> :is(a, .interspan-nav-actions):is(:hover, :focus-within), > .interspan-nav-actions [aria-expanded="true"])) > .interspan-nav-actions {
+    opacity: 0;
+  }
+  /* A row's badge and its menu take turns in the column. */
+  .interspan-nav li[data-actions]:has(> :is(a, .interspan-nav-actions):is(:hover, :focus-within), > .interspan-nav-actions [aria-expanded="true"]) > a > .interspan-nav-badge {
     opacity: 0;
   }
 }
@@ -1754,7 +1843,10 @@
 .interspan-nav a[data-tag] > span:not(.interspan-nav-icon, .interspan-nav-badge, .interspan-after-name) { flex: 0 1 auto; min-inline-size: 0; text-box: trim-both cap alphabetic; }
 .interspan-sidebar .interspan-nav :is(a, .interspan-nav-folder > button)[data-tag] > span:not(.interspan-nav-icon, .interspan-nav-badge, .interspan-after-name) { flex: 0 1 auto; overflow-x: clip; white-space: nowrap; text-overflow: ellipsis; text-box: none; }
 /* The badge takes no height of its own, so a row with one is as tall as a row without. */
-.interspan-nav-badge { display: inline-flex; align-items: center; gap: var(--interspan-space-8); flex: none; margin-block: -1lh; margin-inline-start: auto; }
+.interspan-nav-badge { display: inline-flex; align-items: center; gap: var(--interspan-space-8); flex: none; margin-block: -1lh; margin-inline-start: auto; transition: opacity var(--interspan-duration-fast); }
+/* The mark stands in the middle of the column. A folder's arrow comes before it. */
+.interspan-nav-badge > .interspan-badge[data-tone="unread"] { margin-inline: calc((var(--interspan-size-icon) - var(--interspan-size-square)) / 2); }
+.interspan-nav-folder > button > .interspan-nav-badge { order: 1; }
 /* How much is new: quieter than the name it follows, before the mark, so the marks of all rows stay in one column. */
 .interspan-nav-count { color: var(--interspan-color-text-secondary); font-weight: var(--interspan-font-weight-regular); font-variant-numeric: tabular-nums; }
 }
