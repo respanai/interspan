@@ -1370,7 +1370,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
       hasGround: ground.content !== "none", ground: red(ground.backgroundColor), ink: red(text.color), isOneColor: getComputedStyle(el.querySelector("path")).fill === text.color,
     };
   }));
-  eq(at + " honors shown", honors.length, 9);
+  eq(at + " honors shown", honors.length, 11);
   for (const [i, honor] of honors.entries()) {
     const it = `${at} honor ${i}`;
     const unit = honor.size !== "large" ? 1 : width >= 640 ? 2 : honor.room >= 320 ? 1.5 : 1;
@@ -1407,7 +1407,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     el.style.display = "";
     return { width: art.width, size: mark.parentElement.dataset.size, off, same: Number(same) };
   }));
-  eq(at + " decorations shown", worn.length, 52);
+  eq(at + " decorations shown", worn.length, 54);
   for (const [i, art] of worn.entries()) {
     eq(`${at} decoration ${i} width`, art.width, { small: 32, large: 48, profile: 120 }[art.size]);
     eq(`${at} decoration ${i} off the middle`, art.off, 0);
