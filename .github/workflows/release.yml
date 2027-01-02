@@ -2,8 +2,9 @@
 # npm. The version comes from packages/pages/package.json and the notes from its section in CHANGELOG.md. The docs send
 # SolidJS readers to the release's interspan-solid tarball while that package is not on npm.
 # Pull requests leave their notes in .changes. "version" gives what waits there the next version, in a commit on
-# release/next, and has Check run on it. When that passes, Check itself puts the commit on main and starts this again.
-# No pull request is opened for it, as the organization doesn't let Actions open one.
+# release/next, which Check runs on. When that passes, Check itself puts the commit on main and starts this again. It is
+# pushed with RELEASE_KEY, a deploy key of this repository: what the workflow's own token pushes or starts never counts
+# as a required check, and the organization doesn't let Actions open a pull request.
 # No build tool ever runs beside a credential: "build" runs the repository's code with a read-only token, "publish" only
 # uploads the finished tarballs, and "version" runs one script of main's that needs nothing installed.
 name: release
@@ -19,8 +20,8 @@ jobs:
   version:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
-      actions: write
+      contents: read
+      actions: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -47,17 +48,23 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          RELEASE_KEY: ${{ secrets.RELEASE_KEY }}
         run: |
+          if [ -z "$RELEASE_KEY" ]; then echo "::warning::There is no RELEASE_KEY, so the version waits for a pull request opened by hand"; exit 0; fi
           # A commit can only go straight on top of main. One that is being checked on top of this same main stands, and one
           # from before the last merge can't land any more, so a new one takes its place.
           if sha=$(gh api "repos/$GH_REPO/git/ref/heads/release/next" --jq .object.sha 2>/dev/null); then
             parent=$(gh api "repos/$GH_REPO/commits/$sha" --jq '.parents[0].sha')
-            running=$(gh api "repos/$GH_REPO/actions/workflows/check.yml/runs?event=workflow_dispatch&head_sha=$sha" --jq '[.workflow_runs[] | select(.status != "completed")] | length')
+            running=$(gh api "repos/$GH_REPO/actions/workflows/check.yml/runs?event=push&head_sha=$sha" --jq '[.workflow_runs[] | select(.status != "completed")] | length')
             if [ "$parent" = "$(git rev-parse HEAD^)" ] && [ "$running" -gt 0 ]; then echo "$sha is being checked"; exit 0; fi
           fi
-          gh auth setup-git
-          git push --force "https://github.com/$GH_REPO.git" HEAD:refs/heads/release/next
-          gh workflow run check.yml --ref release/next
+          key="$RUNNER_TEMP/release-key"
+          hosts="$RUNNER_TEMP/known-hosts"
+          trap 'rm -f "$key"' EXIT
+          (umask 077 && printf '%s\n' "$RELEASE_KEY" > "$key")
+          # GitHub's own host key, from api.github.com/meta.
+          echo "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl" > "$hosts"
+          GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o UserKnownHostsFile=$hosts" git push --force "git@github.com:$GH_REPO.git" HEAD:refs/heads/release/next
   build:
     runs-on: ubuntu-latest
     permissions:
