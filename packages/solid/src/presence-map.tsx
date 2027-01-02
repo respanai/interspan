@@ -1,14 +1,15 @@
-import { createMemo, For, Show } from "solid-js";
+import { createMemo, createUniqueId, For, Show } from "solid-js";
 import { ChartFrame, ChartTable, ChartTip, clockOf, createActive, createPlotSize, seriesOf, tableSeries } from "./chart";
-import { presenceDay, presenceDays, presenceGrid, presenceParts, presencePieces, presenceRoom, presenceRows, presenceTip, presenceWeeks, type PresenceMapProps } from "./presence-lines";
+import { fadeName, fadesOf, presenceDay, presenceDays, presenceGrid, presenceParts, presencePieces, presenceRoom, presenceRows, presenceTip, presenceWeeks, type PresenceMapProps } from "./presence-lines";
 import { useTimeZone } from "./time-zone";
 
 /**
- * When someone was active or away, to the minute: a line for each day from midnight to midnight, the weeks apart. The colors
- * are those of the dot on an Avatar, see-through as a tag's, so hours that repeat read as one band. Nothing is written on it:
- * a stretch says its times under the pointer, at a tap or with the arrow keys.
+ * When someone was active, to the minute: a line for each day from midnight to midnight, the weeks apart. The color is that
+ * of the dot on an Avatar, see-through as a tag's, so hours that repeat read as one band. Nothing is written on it: a
+ * stretch says its times under the pointer, at a tap or with the arrow keys.
  */
 export function PresenceMap(props: PresenceMapProps) {
+  const id = createUniqueId();
   const around = useTimeZone();
   const zone = () => props.timeZone ?? around();
   const clock = () => clockOf(props.timeZone, around());
@@ -53,8 +54,20 @@ export function PresenceMap(props: PresenceMapProps) {
       <Show when={plot().width && plot().height}>
         <svg class="interspan-chart-svg" width={plot().width} height={plot().height} viewBox={`0 0 ${plot().width} ${plot().height}`} aria-hidden="true">
           <path class="interspan-presence-day" d={grid().lines} />
-          <For each={grid().paths}>{(path) => <Show when={path.d}><path class="interspan-presence-span" data-presence={path.presence} d={path.d} /></Show>}</For>
-          <Show when={aimed()}>{(a) => <rect class="interspan-presence-span" data-presence={a().piece.span.presence} {...a().box} />}</Show>
+          <defs>
+            <For each={fadesOf(grid().spans)}>
+              {(fade) => (
+                <linearGradient id={`${id}-${fadeName(fade)}`} class="interspan-presence-fade">
+                  <stop offset="0" stop-opacity={fade.up ? 0 : undefined} />
+                  <stop offset={`${fade.up}%`} />
+                  <stop offset={`${fade.down}%`} />
+                  <stop offset="1" stop-opacity={fade.down < 100 ? 0 : undefined} />
+                </linearGradient>
+              )}
+            </For>
+          </defs>
+          <For each={grid().spans}>{(span) => <rect class="interspan-presence-span" x={span.x} y={span.y} width={span.width} height={span.height} fill={`url(#${id}-${fadeName(span.fade)})`} />}</For>
+          <Show when={aimed()}>{(a) => <rect class="interspan-presence-at" {...a().box} />}</Show>
         </svg>
       </Show>
     </ChartFrame>
