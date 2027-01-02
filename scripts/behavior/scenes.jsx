@@ -29,6 +29,16 @@ const asSafari = () => {
 const panelRows = Array.from({ length: 120 }, (_, i) => ({ route: `route-${i + 1}`, cost: (i * 37) % 120, calls: i === 3 ? null : i + 0.25 }));
 panelRows[0].route = "=SUM(A1)";
 
+const update = (title) => (
+  <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title"
+    actions={<Button variant="secondary" leftIcon={<svg viewBox="0 0 16 16" />} onClick={nothing}>New chat</Button>}
+    links={[{ name: "Inbox", href: "/inbox" }]}
+    update={{ name: "Reload to update", short: "Update", onSelect: tell("update") }}
+    account={{ name: "Ada", items: [{ name: "Settings", href: "/settings" }] }}>
+    <Heading title={title} />
+    <Text>Text</Text>
+  </Page>
+);
 const scenes = {
   // An app with no bar over its work on a phone: the action and the menu stand in the title's row.
   phoneHeader: () => (
@@ -65,6 +75,9 @@ const scenes = {
       <Heading title="Work" actions={<><Button variant="plain" label="Search" icon={<svg viewBox="0 0 16 16" />} onClick={nothing} /><Button variant="plain" label="More" icon={<svg viewBox="0 0 16 16" />} onClick={nothing} /></>} />
     </Page>
   ),
+  // A new version waits, on a page with a short title and on one with a long one.
+  updateButton: () => update("Work"),
+  updateButtonTight: () => update("Recall on the very longest calls"),
   // A primary action alone over the places: a filled row on a desk, at the foot of the open menu on a phone.
   primaryAction: () => (
     <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title"

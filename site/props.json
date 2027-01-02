@@ -2259,6 +2259,11 @@
    "doc": "The workspace in brief above the account: its balance or spend, and the way to the other app. In the menu under the desktop width.",
    "type": ""
   },
+  "update": {
+   "required": false,
+   "doc": "A new version of the app waits: one blue button with a rocket, over the account in the sidebar and the menu, and in the header under the desktop width. With phoneHeader title it stands at the end of the title's row, as the rocket alone where the title needs the room.",
+   "type": ""
+  },
   "scope": {
    "required": false,
    "doc": "The workspace and project shown: one control over the search, or beside the logo in the header under the desktop width. It opens the workspaces and the projects of each, with a search once there are many. Not with `apps` or a `name`.",
@@ -2434,6 +2439,11 @@
   "card": {
    "required": false,
    "doc": "The workspace in brief, in the menu before the account.",
+   "type": ""
+  },
+  "update": {
+   "required": false,
+   "doc": "A new version of the app waits.",
    "type": ""
   },
   "account": {
