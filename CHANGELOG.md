@@ -2,6 +2,24 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.197.0 (2027-01-02)
+
+One edge for every title
+
+- Badge, Status, StatusMark, Rows and Callout: the tone `attention`, in blue, for what waits on the person. `warning` stays for what changes or is out of reach.
+- Page: the mark on a phone's menu button, for what waits in the menu, is blue too.
+- Rows: `kind` puts a small mark right before the title, for what a row is, such as the agent of a chat, so the status can lead. It is read after the title.
+- Rows on a phone: unread stands in the page's edge, in one column down every list, no longer after each title.
+- StatusIcon: the icons of every status, named after what they show: `circle-half`, `circle-check`, `circle-alert` and the rest.
+- StatusMark, Badge and Rows: `mark` takes those names now, `circle-half` where it was `waiting`.
+- WorkStatus and WorkBoard: an issue's status is drawn in the same icons, as an outline, no longer as a filled disc.
+- Page with an AgentWorkspace or a ChatWorkspace: while a phone's keyboard is up the work takes the room over it, so the prompt stands on the keyboard and the title stays in view.
+- SidePanel, Inspector and the panel of an AppFrame stand over the keyboard too.
+- PromptBox: a button in it pressed by a finger leaves the field its focus, so after Send the keyboard stays up and the box stays where it is.
+- The same in `@interspan/solid`.
+- Rows: a face, an icon, a brand and a status stand centered in one column of 20, 8 before the title, so lists stacked on a page start their titles on one line. Faces are 20, they were 24.
+- Rows: a part steps in with its title, and the rows over it keep the page's edge.
+
 ## 0.196.0 (2027-01-02)
 
 Status as a mark
