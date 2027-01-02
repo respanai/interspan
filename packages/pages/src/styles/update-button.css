@@ -1,4 +1,4 @@
-/* UpdateButton: a new version waits (Page update). The one filled blue on a page, with a rocket in pixels at its end. */
+/* UpdateButton: a new version waits (Page update). The one filled blue on a page, with a pickaxe at work in pixels at its end. */
 .interspan-update {
   --interspan-pixel: calc(var(--interspan-size-icon) / 8);
   position: relative;
@@ -7,7 +7,7 @@
   align-items: center;
   box-sizing: border-box;
   margin: 0;
-  /* The rocket's room, at the end. */
+  /* The pickaxe and its block, at the end. */
   padding-inline: 0 calc(var(--interspan-pixel) * 16);
   border: 0;
   border-radius: var(--interspan-radius);
@@ -43,7 +43,7 @@
   image-rendering: pixelated;
   pointer-events: none;
 }
-/* No star passes behind the words, where it would read as an accent. */
+/* No chip flies behind the words, where it would read as an accent. */
 .interspan-update-name {
   position: relative;
   display: flex;

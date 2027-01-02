@@ -13,6 +13,8 @@ const areas = new WeakSet<Element>();
 
 /** How long a finger rests before it counts as a right click. */
 export const LONG_PRESS = 500;
+/** How long it rests before what is under it fills: less is a tap, or the start of a scroll. */
+const TOUCH = 80;
 /** How far a resting finger may slip. */
 const SLIP = 10;
 /** Whether a finger that came down at `from` moved on, to scroll or to swipe. */
@@ -66,6 +68,9 @@ export function scrollsIn(el: Element): Element | null {
   return view === document.body || view === document.documentElement ? null : view;
 }
 
+/** How many fill a run's line the same way: the finger that is still down, and the sheet that came up under it. */
+const filled = new WeakMap<Element, Record<string, number>>();
+
 /** Fills the line of a message, from edge to edge of what it scrolls in: with `data-pressed` for a finger, `data-hovered` under a pointer. */
 export function fillMessage(item: Element, as: "data-pressed" | "data-hovered"): () => void {
   const run = item.closest<HTMLElement>(RUN);
@@ -74,10 +79,34 @@ export function fillMessage(item: Element, as: "data-pressed" | "data-hovered"):
   const left = view ? view.getBoundingClientRect().left + view.clientLeft : 0, right = left + (view ?? document.documentElement).clientWidth;
   const inset = [messageAt(run, box.top) === item ? 0 : own.top - box.top, box.right - right, box.bottom - own.bottom, left - box.left];
   run.style.setProperty("--interspan-message-filled", inset.map((by) => `${by}px`).join(" "));
+  const fills = filled.get(run) ?? {};
+  filled.set(run, fills);
+  fills[as] = (fills[as] ?? 0) + 1;
   run.toggleAttribute(as, true);
+  let isFilled = true;
   return () => {
+    if (!isFilled) return;
+    isFilled = false;
+    fills[as] = (fills[as] ?? 1) - 1;
+    if (fills[as]) return;
     run.removeAttribute(as);
     if (!run.matches("[data-pressed], [data-hovered]")) run.style.removeProperty("--interspan-message-filled");
+  };
+}
+
+/** Fills what a finger came down on as a pointer over it does. Returns what ends it. */
+export function fillTouched(el: Element): () => void {
+  let unfill: (() => void) | undefined;
+  const timer = setTimeout(() => {
+    if (el.matches(ITEM)) unfill = fillMessage(el, "data-pressed");
+    else {
+      el.toggleAttribute("data-touched", true);
+      unfill = () => el.removeAttribute("data-touched");
+    }
+  }, TOUCH);
+  return () => {
+    clearTimeout(timer);
+    unfill?.();
   };
 }
 
@@ -98,12 +127,18 @@ export function onLongPress(button: HTMLElement, open: () => void): () => void {
   let timer: ReturnType<typeof setTimeout> | undefined;
   let from: { x: number; y: number } | undefined;
   let isFinger = false;
-  const leave = () => {
+  let unfill: (() => void) | undefined;
+  const stop = () => {
     clearTimeout(timer);
     from = undefined;
   };
+  const leave = () => {
+    stop();
+    unfill?.();
+  };
+  // Stays filled until the finger lifts: by then the open menu fills it.
   const fire = () => {
-    leave();
+    stop();
     spendClick();
     open();
   };
@@ -112,6 +147,7 @@ export function onLongPress(button: HTMLElement, open: () => void): () => void {
     isFinger = e.pointerType === "touch";
     if (!isFinger || !e.isPrimary || !isMine(e)) return;
     from = { x: e.clientX, y: e.clientY };
+    unfill = fillTouched(item ?? area);
     timer = setTimeout(fire, LONG_PRESS);
   };
   const move = (e: PointerEvent) => {

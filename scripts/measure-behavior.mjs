@@ -94,6 +94,89 @@ const uses = {
     await p.waitForFunction(() => document.querySelector(".interspan-header").dataset.title);
     await is("Past it, the row holds the name", title, "Maya Patel");
   },
+  // What a finger fills is what a pointer fills: the same box in the same color, from the first touch until the menu closes.
+  async rowFills(p, is) {
+    const same = (it) => it, kinds = [
+      ["a link", true, 'a[href="#Inbox"]'], ["a group's name", true, ".interspan-nav-name .interspan-text"], ["a place", true, 'a[href="#general"]'], ["a place with a count", true, 'a[href="#random"]'],
+      ["a page under it", true, 'a[href="#thread"]'], ["one under that", true, 'a[href="#subthread"]'],
+      ["a row", false, ".interspan-rows li > button"], ["a table's row", false, "tbody td"], ["a card with a right click", false, "#card"], ["a tile", false, ".interspan-tiles a"],
+      ["the first message", false, ".interspan-message-run-item"], ["the next message", false, ".interspan-message-run-item + .interspan-message-run-item"],
+    ];
+    const open = async (hasTouch) => {
+      const page = await p.context().browser().newPage({ viewport: { width: 390, height: 1000 }, hasTouch, isMobile: hasTouch });
+      await page.goto(p.url());
+      await page.evaluate(() => window.show("rowFills"));
+      // The veil and the sheet stand over the row: out of the way, so that what is left is the row.
+      await page.addStyleTag({ content: "*, ::before, ::after { transition: none !important; animation: none !important } [data-sheet], [data-sheet]::backdrop, .interspan-message-run-actions { opacity: 0 !important }" });
+      return page;
+    };
+    /** Where two pictures differ, from the top of what was filled, and the color in the first spot of it, which no word reaches. */
+    const filled = (page, from, before, after) => page.evaluate(async ([from, ...shots]) => {
+      const [a, b] = await Promise.all(shots.map(async (shot) => {
+        const image = await createImageBitmap(await (await fetch(`data:image/png;base64,${shot}`)).blob()), canvas = new OffscreenCanvas(image.width, image.height).getContext("2d");
+        canvas.drawImage(image, 0, 0);
+        return canvas.getImageData(0, 0, image.width, image.height);
+      }));
+      let [left, top, right, bottom] = [Infinity, Infinity, -1, -1];
+      for (let i = 0; i < a.data.length; i += 4) {
+        if (a.data[i] === b.data[i] && a.data[i + 1] === b.data[i + 1] && a.data[i + 2] === b.data[i + 2]) continue;
+        const x = (i / 4) % a.width, y = Math.floor(i / 4 / a.width);
+        [left, top, right, bottom] = [Math.min(left, x), Math.min(top, y), Math.max(right, x), Math.max(bottom, y)];
+      }
+      if (right < 0) return "nothing";
+      const at = ((top + 1) * a.width + left + 1) * 4;
+      return `${left},${top - from} ${right - left + 1}x${bottom - top + 1} rgb ${[...b.data.slice(at, at + 3)].join(" ")}`;
+    }, [from, before.toString("base64"), after.toString("base64")]);
+    const laptop = await open(false), phone = await open(true), cdp = await phone.context().newCDPSession(phone);
+    const touch = (type, ...touchPoints) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints });
+    for (const page of [laptop, phone]) await page.getByRole("button", { name: "Menu", exact: true }).click();
+    for (const [name, isInMenu, selector] of kinds) {
+      if (!isInMenu && await phone.locator(".interspan-menu[data-open]").count()) for (const page of [laptop, phone]) {
+        await page.keyboard.press("Escape");
+        await page.evaluate(() => document.activeElement.blur());
+      }
+      const over = (page) => page.locator(`${isInMenu ? ".interspan-menu" : ".interspan-page-main"} ${selector}`).first();
+      const middle = async (page) => { const box = await over(page).boundingBox(); return { x: box.x + 40, y: box.y + box.height / 2, top: Math.round(box.y) }; };
+      await laptop.mouse.move(389, 999);
+      let rest = await laptop.screenshot();
+      const pointer = await middle(laptop);
+      await laptop.mouse.move(pointer.x, pointer.y);
+      await laptop.waitForTimeout(50);
+      let hovered = await filled(laptop, pointer.top, rest, await laptop.screenshot());
+      // A card fills under a pointer only where it says so itself.
+      const isPlain = selector === "#card";
+      await is(`A pointer fills ${name}`, same, isPlain, hovered === "nothing");
+      rest = await phone.screenshot();
+      const finger = await middle(phone);
+      await touch("touchStart", { x: finger.x, y: finger.y });
+      await phone.waitForTimeout(200);
+      const touched = await filled(phone, finger.top, rest, await phone.screenshot());
+      if (isPlain) hovered = touched;
+      await is(`A finger fills ${name}`, same, true, touched !== "nothing");
+      await is(`as a pointer does ${name}`, same, hovered, touched);
+      await phone.locator("[data-sheet]").waitFor();
+      await touch("touchEnd");
+      await phone.waitForTimeout(100);
+      await is(`and ${name} stays so while its menu is open`, same, hovered, await filled(phone, finger.top, rest, await phone.screenshot()));
+      await phone.touchscreen.tap(195, 4);
+      await phone.locator("[data-sheet]").waitFor({ state: "detached" });
+      await phone.evaluate(() => document.activeElement.blur());
+      await is(`and not after that, ${name}`, same, "nothing", await filled(phone, finger.top, rest, await phone.screenshot()));
+    }
+    // The sidebar has a ground of its own, and the fill shows on that too, from edge to edge.
+    await laptop.setViewportSize({ width: 1280, height: 1000 });
+    await laptop.mouse.move(900, 999);
+    const rest = await laptop.screenshot(), edges = [];
+    for (const name of ["general", "thread", "subthread"]) {
+      await laptop.locator(`.interspan-sidebar a[href="#${name}"]`).hover();
+      await laptop.waitForTimeout(50);
+      const box = await filled(laptop, 0, rest, await laptop.screenshot());
+      edges.push(box.replace(/,-?\d+ /, " "));
+    }
+    await is("In a sidebar too, and every row's fill has the same edges", same, [edges[0], edges[0], edges[0], false].join(), [...edges, edges[0] === "nothing"].join());
+    await laptop.close();
+    await phone.close();
+  },
   async menuSwipe(p, is) {
     const phone = await p.context().browser().newPage({ viewport: { width: 390, height: 800 }, hasTouch: true });
     await phone.goto(p.url());
@@ -255,7 +338,7 @@ const uses = {
   },
   async updateButtonTight(p, is) {
     await p.setViewportSize({ width: 390, height: 800 });
-    await is("Beside a long title it is the rocket alone", () => {
+    await is("Beside a long title it is the picture alone", () => {
       const b = document.querySelector(".interspan-header .interspan-update"), title = document.querySelector(".interspan-heading-title").getBoundingClientRect();
       return [b.querySelector("span").checkVisibility(), b.offsetWidth === b.offsetHeight, title.right <= b.getBoundingClientRect().left].join();
     }, "false,true,true");
@@ -1668,6 +1751,97 @@ const uses = {
     await is("A tap still picks", (it) => it, "picked 19", await phone.evaluate(() => window.told.join()));
     await phone.context().close();
   },
+  async endlessCalendar(p, is) {
+    const phone = await (await p.context().browser().newContext({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true, reducedMotion: "reduce" })).newPage();
+    await phone.goto(p.url());
+    await phone.evaluate(() => window.show("endlessCalendar"));
+    const list = phone.locator(".interspan-endless"), title = phone.locator("h1"), cdp = await phone.context().newCDPSession(phone);
+    await list.waitFor();
+    const see = (wanted) => phone.waitForFunction((text) => document.querySelector("h1").textContent === text, wanted).then(() => wanted, async () => await title.textContent());
+    /** The days in view from the top, and how far the first is over it. */
+    const top = () => list.evaluate((el) => { const edge = el.getBoundingClientRect().top; const row = [...el.querySelectorAll(".interspan-endless-row")].find((one) => one.getBoundingClientRect().bottom > edge + 1); return [(row.querySelector("time") ?? row.querySelector("h2")).textContent, Math.round(row.getBoundingClientRect().top - edge)].join(); });
+    const scroll = (by, speed = 800) => cdp.send("Input.synthesizeScrollGesture", { x: 195, y: by < 0 ? 600 : 200, yDistance: by, speed });
+    /** Keeps the worst of every frame: rows that do not touch each other, rows that moved against what is scrolled, and room without a row. */
+    const watch = () => list.evaluate((el) => {
+      const worst = (window.worst = { gap: 0, moved: 0, bare: 0 }), places = new Map();
+      const look = () => {
+        const box = el.getBoundingClientRect(), rows = [...el.querySelectorAll(".interspan-endless-row")].map((one) => [one.style.getPropertyValue("--interspan-endless-at"), one.getBoundingClientRect()]);
+        rows.forEach(([at, r], i) => {
+          const place = r.top - box.top + el.scrollTop;
+          worst.moved = Math.max(worst.moved, Math.abs(place - (places.get(at) ?? place)));
+          places.set(at, place);
+          if (i) worst.gap = Math.max(worst.gap, Math.abs(r.top - rows[i - 1][1].bottom));
+        });
+        worst.bare = Math.max(worst.bare, rows[0][1].top - box.top, box.bottom - rows.at(-1)[1].bottom);
+        window.looking = requestAnimationFrame(look);
+      };
+      look();
+    });
+    const held = () => phone.evaluate(() => Object.values(window.worst).every((n) => n <= 1) || JSON.stringify(window.worst));
+    await is("It opens on the month's first week", (it) => it, "28,0", await top());
+    const tall = () => list.evaluate((el) => [...new Set([...el.querySelectorAll(".interspan-endless-row")].map((one) => Math.round(one.getBoundingClientRect().height * 2)))].length);
+    await is("Every week is as tall", (it) => it, 1, await tall());
+    await watch();
+    await scroll(-130);
+    const between = await top();
+    await phone.waitForTimeout(300);
+    await is("It rests where the finger left it", (it) => it, true, between === (await top()) && !between.endsWith(",0"));
+    await is("In the same month the title stays", (it) => it, "2027-01", await title.textContent());
+    await phone.getByRole("button", { name: "Today" }).tap();
+    await phone.waitForTimeout(300);
+    await is("Today brings its first week back", (it) => it, "28,0", await top());
+    await scroll(-450);
+    await is("The title follows", (it) => it, "2027-02", await see("2027-02"));
+    for (let i = 0; i < 8; i++) await scroll(-500, 6000);
+    await is("Months on, no week has moved and none was missing", (it) => it, true, await held());
+    for (let i = 0; i < 20; i++) await scroll(500, 6000);
+    await is("And the same back into the year before", (it) => it, "true 2026", `${await held()} ${(await title.textContent()).slice(0, 4)}`);
+    await phone.getByRole("button", { name: "Today" }).tap();
+    await see("2027-01");
+    await is("Today comes back from there", (it) => it, "28,0", await top());
+    await phone.evaluate(() => (window.told.length = 0));
+    await phone.locator('[data-day="2027-01-20"]').tap();
+    await is("A tap opens the day", (it) => it, "day 2027-01-20", await phone.evaluate(() => window.told.join()));
+    await scroll(-450);
+    await see("2027-02");
+    const middle = async (day) => { const r = await phone.locator(`[data-day="${day}"]`).boundingBox(); return { x: r.x + r.width / 2, y: r.y + 14 + 24 }; };
+    const finger = (type, at) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: at ? [at] : [] });
+    await phone.evaluate(() => (window.told.length = 0));
+    await finger("touchStart", await middle("2027-02-17"));
+    await phone.locator("[data-held]").first().waitFor();
+    await finger("touchMove", await middle("2027-02-09"));
+    await finger("touchEnd");
+    await is("A finger that rests moves an entry in a month scrolled to", (it) => it, "move demo 2027-02-09 2027-02-09", await phone.evaluate(() => window.told.join()));
+    await phone.setViewportSize({ width: 390, height: 700 });
+    await phone.getByRole("button", { name: "Today" }).tap();
+    await phone.waitForTimeout(200);
+    await phone.setViewportSize({ width: 390, height: 820 });
+    await phone.waitForTimeout(200);
+    await is("The view keeps its place as the window changes", (it) => it, "28,0", await top());
+    await phone.evaluate(() => { cancelAnimationFrame(window.looking); window.calendar.year(true); });
+    await phone.locator(".interspan-years").waitFor();
+    const january = () => list.evaluate((el) => Math.round(el.querySelector('[aria-label="2027"] > button').getBoundingClientRect().top - el.getBoundingClientRect().top));
+    const inset = await january();
+    await is("The year opens on its months, its own name out of view", (it) => it, true, inset >= 0 && inset < 20);
+    await watch();
+    await scroll(-300);
+    await is("The next year comes up with its name, and the title waits for it", (it) => it, "2027 true", `${await title.textContent()} ${await list.evaluate((el) => { const r = [...el.querySelectorAll("h2")].find((one) => one.textContent === "2028").getBoundingClientRect(); return r.top > el.getBoundingClientRect().top && r.bottom < el.getBoundingClientRect().bottom; })}`);
+    await scroll(-500);
+    await is("Past it, the title takes it over", (it) => it, "2028", await see("2028"));
+    for (let i = 0; i < 6; i++) await scroll(-500, 6000);
+    await is("Years on, none has moved and none was missing", (it) => it, true, await held());
+    await phone.getByRole("button", { name: "Today" }).tap();
+    await see("2027");
+    await is("Today comes back to this year", (it) => it, inset, await january());
+    await phone.context().close();
+    await p.setViewportSize({ width: 1440, height: 900 });
+    await p.evaluate(() => window.calendar.year(true));
+    await p.locator(".interspan-years").hover();
+    await p.mouse.wheel(0, 900);
+    await is("On a laptop the wheel scrolls on into the next year", () => document.querySelector("h1").textContent, "2028");
+    await p.getByRole("group", { name: "2028" }).getByRole("button", { name: /^March/ }).click();
+    await is("A month opens, and a laptop's stands alone", () => [document.querySelector("h1").textContent, document.querySelectorAll(".interspan-month-week").length].join(), "2028-03,6");
+  },
   async accountMenu(p, is) {
     await p.setViewportSize({ width: 390, height: 800 });
     await p.locator(".interspan-header-menu").click();
@@ -1724,9 +1898,9 @@ const uses = {
     const plot = (i) => p.locator(".interspan-chart-plot").nth(i);
     const tip = () => [...document.querySelectorAll(".interspan-chart-tip")].map((e) => [...e.children].map((part) => part.textContent).join(": ")).join();
     const steps = (i) => [...document.querySelectorAll("figure")[i].querySelectorAll(".interspan-chart-heat:not([data-band])")].map((e) => `${e.dataset.step}×${e.getAttribute("d").split("M").length - 1}`).join(" ");
-    await is("A huge day is of the best few and leaves the rest as they were", steps, "0×40 1×111 2×73 3×72 4×72", 0);
+    await is("A huge day is of the best few and leaves the rest as they were", steps, "0×39 1×111 2×73 3×72 4×72", 0);
     await is("The best are drawn in three bands", () => [...document.querySelectorAll("figure")[0].querySelectorAll("[data-band]")].map((e) => e.dataset.band).join(), "0,1,2");
-    await is("Days all alike are all the first step", steps, "0×367 1×2", 1);
+    await is("Days all alike are all the first step", steps, "0×366 1×2", 1);
     await is("A chart that loads is as tall as one that is drawn", () => [3, 4].map((i) => document.querySelectorAll(".interspan-chart-plot")[i].offsetHeight - document.querySelector(".interspan-chart-plot").offsetHeight).join(), "0,0");
     await plot(0).focus();
     await p.keyboard.press("End");
@@ -1744,13 +1918,12 @@ const uses = {
     const box = await plot(0).boundingBox();
     await p.mouse.move(box.x + box.width - 5, box.y + box.height - 8);
     await is("A day still to come says nothing", tip, "");
-    await p.mouse.click(box.x + box.width - 5, box.y + box.height * 4.5 / 7);
+    await p.mouse.click(box.x + box.width - 5, box.y + box.height * 3.5 / 7);
     await is("A press chooses the day under it", () => window.told.at(-1), "day 364");
     await plot(2).focus();
     await p.keyboard.press("Home");
-    await p.keyboard.press("ArrowDown");
     for (let i = 0; i < 14; i++) await p.keyboard.press("ArrowRight");
-    await is("An hour is read with its weekday and zone", tip, "Monday, 2:00 PM UTC: 2");
+    await is("A week of hours starts on Monday, and an hour is read with its weekday and zone", tip, "Monday, 2:00 PM UTC: 2");
     await p.keyboard.press("ArrowRight");
     await p.keyboard.press("Enter");
     await is("An hour with no row is 0 and chooses nothing", () => window.told.length, 2);
@@ -1784,6 +1957,16 @@ const uses = {
     await is("And a new year takes the place of a December too close to it", heads, "Aug Sep Oct Nov 2027");
     await p.keyboard.press("End");
     await is("And the latest day stands at the end", () => { const ring = document.querySelector(".interspan-chart-ring").getBoundingClientRect(); return Math.round(document.querySelector(".interspan-chart-plot").getBoundingClientRect().right - ring.right + 2) <= 1; }, true);
+  },
+  async datePicker(p, is) {
+    await p.getByRole("combobox").click();
+    await is("A month starts its weeks on Monday", () => [...document.querySelectorAll(".interspan-calendar-days th")].map((e) => e.abbr.slice(0, 3)).join(" "), "Mon Tue Wed Thu Fri Sat Sun");
+    await is("A month that begins on a Sunday has it at its first row's end", () => [...document.querySelector(".interspan-calendar-days tbody tr").cells].map((e) => e.textContent || "-").join(" "), "- - - - - - 1");
+    await p.locator('[data-day="2026-11-12"]').focus();
+    await p.keyboard.press("Home");
+    await is("Home goes to the week's Monday", () => document.activeElement.dataset.day, "2026-11-09");
+    await p.keyboard.press("End");
+    await is("End goes to its Sunday", () => document.activeElement.dataset.day, "2026-11-15");
   },
   async heatStandard(p, is) {
     const steps = (id) => p.evaluate((id) => [...document.querySelectorAll(`#${id} .interspan-chart-heat`)].map((e) => `${e.dataset.step}${e.dataset.band ? "" : ":" + (e.getAttribute("d").split("M").length - 1)}`).filter((step) => !step.startsWith("0")).join(" "), id);

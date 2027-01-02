@@ -617,15 +617,15 @@
 }
 /* Under the thin part a filled row stays filled, and its pinned cell lies over the others. The fill there is the ground's, so
    only what lies over the two lines is drawn again. */
-.interspan-table-frame[data-pin] > .interspan-table-wrap > .interspan-table > tbody > tr:is([data-press], [data-selected], [data-current]) {
+.interspan-table-frame[data-pin] > .interspan-table-wrap > .interspan-table > tbody > tr:is([data-press], [data-selected], [data-current], [data-touched], [data-pointed]) {
   background: var(--interspan-table-fill, none);
 }
-.interspan-table-frame[data-pin="first"] > .interspan-table-wrap > .interspan-table > tbody > tr:is([data-selected], [data-current], [data-press]:is(:hover, :active)) > :first-child:not(:last-child, [data-state]),
-.interspan-table-frame[data-pin="last"] > .interspan-table-wrap > .interspan-table > tbody > tr:is([data-selected], [data-current], [data-press]:is(:hover, :active)) > :last-child:not(:first-child, [data-state]) {
+.interspan-table-frame[data-pin="first"] > .interspan-table-wrap > .interspan-table > tbody > tr:is([data-selected], [data-current], [data-touched], [data-pointed], [data-press]:is(:hover, :active)) > :first-child:not(:last-child, [data-state]),
+.interspan-table-frame[data-pin="last"] > .interspan-table-wrap > .interspan-table > tbody > tr:is([data-selected], [data-current], [data-touched], [data-pointed], [data-press]:is(:hover, :active)) > :last-child:not(:first-child, [data-state]) {
   z-index: 2;
 }
-.interspan-table-frame[data-pin="first"] > .interspan-table-wrap > .interspan-table > tbody > tr:is([data-press], [data-selected], [data-current]) > :first-child:not(:last-child, [data-state])::before,
-.interspan-table-frame[data-pin="last"] > .interspan-table-wrap > .interspan-table > tbody > tr:is([data-press], [data-selected], [data-current]) > :last-child:not(:first-child, [data-state])::before {
+.interspan-table-frame[data-pin="first"] > .interspan-table-wrap > .interspan-table > tbody > tr:is([data-press], [data-selected], [data-current], [data-touched], [data-pointed]) > :first-child:not(:last-child, [data-state])::before,
+.interspan-table-frame[data-pin="last"] > .interspan-table-wrap > .interspan-table > tbody > tr:is([data-press], [data-selected], [data-current], [data-touched], [data-pointed]) > :last-child:not(:first-child, [data-state])::before {
   border-block: calc(2 * var(--interspan-size-line)) solid var(--interspan-table-fill, transparent);
   background: none;
 }
@@ -805,19 +805,31 @@ button.interspan-table-arrow::before {
     color: var(--interspan-color-text);
   }
 }
-.interspan-table > tbody > tr:is([data-current], [data-press]:active:not(:has(button:active, a:active, label:active, [role="button"]:active))) {
+/* A finger on a row, and the menu that it or a right click opened, fill it as a pointer does. */
+.interspan-table > tbody > tr:is([data-touched], [data-pointed]) {
+  --interspan-table-fill: var(--interspan-color-bg-subtle);
+}
+.interspan-table > tbody > tr[data-selected]:is([data-touched], [data-pointed]) {
   --interspan-table-fill: var(--interspan-color-bg-subtle-hover);
 }
-.interspan-table > tbody > tr:is([data-press], [data-selected], [data-current]) > td {
+@media (hover: hover) {
+  .interspan-table > tbody > tr[data-press]:active:not(:has(button:active, a:active, label:active, [role="button"]:active)) {
+    --interspan-table-fill: var(--interspan-color-bg-subtle-hover);
+  }
+}
+.interspan-table > tbody > tr:is([data-current], [data-current][data-touched]) {
+  --interspan-table-fill: var(--interspan-color-bg-subtle-hover);
+}
+.interspan-table > tbody > tr:is([data-press], [data-selected], [data-current], [data-touched], [data-pointed]) > td {
   position: relative;
   border-color: var(--interspan-table-fill, var(--interspan-color-border));
   background: var(--interspan-table-fill, none);
 }
 /* Over the next row, which draws the line below. */
-.interspan-table > tbody > tr:is([data-selected], [data-current], [data-press]:is(:hover, :active)) > td {
+.interspan-table > tbody > tr:is([data-selected], [data-current], [data-touched], [data-pointed], [data-press]:is(:hover, :active)) > td {
   z-index: 1;
 }
-.interspan-table > tbody > tr:is([data-press], [data-selected], [data-current]) > td::before {
+.interspan-table > tbody > tr:is([data-press], [data-selected], [data-current], [data-touched], [data-pointed]) > td::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -826,10 +838,10 @@ button.interspan-table-arrow::before {
   inset-inline: 0 calc(var(--interspan-size-line) * -1);
   background: var(--interspan-table-fill, none);
 }
-.interspan-table > tbody > tr:is([data-press], [data-selected], [data-current]) > td:first-child::before {
+.interspan-table > tbody > tr:is([data-press], [data-selected], [data-current], [data-touched], [data-pointed]) > td:first-child::before {
   inset-inline-start: calc(var(--interspan-table-edge) * -1);
 }
-.interspan-table > tbody > tr:is([data-press], [data-selected], [data-current]) > td:last-child::before {
+.interspan-table > tbody > tr:is([data-press], [data-selected], [data-current], [data-touched], [data-pointed]) > td:last-child::before {
   inset-inline-end: calc(var(--interspan-table-edge) * -1);
 }
 .interspan-table-frame[data-pin="last"] > .interspan-table-wrap > .interspan-table > tbody > tr > td:last-child:not(:first-child)::before {
@@ -838,23 +850,23 @@ button.interspan-table-arrow::before {
 /* Where a column stands under the rest, a row's cells are each as tall as their own words, and its room is the row's. So the
    row draws the fill, once, out to the same edges and over the same lines. */
 @media (max-width: 639px) {
-  .interspan-table[data-under] > tbody > tr:is([data-press], [data-selected], [data-current]) {
+  .interspan-table[data-under] > tbody > tr:is([data-press], [data-selected], [data-current], [data-touched], [data-pointed]) {
     position: relative;
   }
-  .interspan-table[data-under] > tbody > tr:is([data-selected], [data-current], [data-press]:is(:hover, :active)) {
+  .interspan-table[data-under] > tbody > tr:is([data-selected], [data-current], [data-touched], [data-pointed], [data-press]:is(:hover, :active)) {
     z-index: 1;
   }
-  .interspan-table[data-under] > tbody > tr:is([data-press], [data-selected], [data-current])::before {
+  .interspan-table[data-under] > tbody > tr:is([data-press], [data-selected], [data-current], [data-touched], [data-pointed])::before {
     content: "";
     position: absolute;
     inset-block: calc(var(--interspan-size-line) * -1);
     inset-inline: calc(var(--interspan-table-edge) * -1);
     background: var(--interspan-table-fill, none);
   }
-  .interspan-table[data-under] > tbody > tr:is([data-press], [data-selected], [data-current]) > td {
+  .interspan-table[data-under] > tbody > tr:is([data-press], [data-selected], [data-current], [data-touched], [data-pointed]) > td {
     background: none;
   }
-  .interspan-table[data-under] > tbody > tr:is([data-press], [data-selected], [data-current]) > td::before {
+  .interspan-table[data-under] > tbody > tr:is([data-press], [data-selected], [data-current], [data-touched], [data-pointed]) > td::before {
     content: none;
   }
 }

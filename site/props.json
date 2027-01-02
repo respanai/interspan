@@ -1070,7 +1070,7 @@
   },
   "fit": {
    "required": false,
-   "doc": "The work draws itself for any width, as a list or a timeline with a phone's form. Without it the canvas keeps a working width under 1100 and scrolls sideways. window: on a phone too the screen is as tall as the window and its status line holds at the foot, for work that fills what it is given.",
+   "doc": "The work draws itself for any width, as a list or a timeline with a phone's form. Without it the canvas keeps a working width under 1100 and scrolls sideways. window: under 1100 too the screen is as tall as the window and its status line holds at the foot, for work that fills what it is given.",
    "type": ""
   },
   "children": {
@@ -2342,7 +2342,7 @@
   },
   "update": {
    "required": false,
-   "doc": "A new version of the app waits: one blue button with a rocket, over the account in the sidebar and the menu, and in the header under the desktop width. With phoneHeader title it stands at the end of the title's row, as the rocket alone where the title needs the room.",
+   "doc": "A new version of the app waits: one blue button with a pickaxe that breaks a block, over the account in the sidebar and the menu, and in the header under the desktop width. With phoneHeader title it stands at the end of the title's row, as the picture alone where the title needs the room.",
    "type": ""
   },
   "scope": {
@@ -2880,14 +2880,19 @@
   },
   "onMonth": {
    "required": false,
-   "doc": "On a phone, lets a finger turn to the month before or after, which follow under it. Gets the month to show, yyyy-mm.",
+   "doc": "On a phone, lets the weeks scroll on without an end. Gets the month that came into view, yyyy-mm, to give back as `month`.",
+   "type": ""
+  },
+  "returns": {
+   "required": false,
+   "doc": "Counted up, it brings `month` back to its first week, as Today does after a scroll that stayed in the month.",
    "type": ""
   }
  },
  "YearCalendar": {
   "label": {
    "required": true,
-   "doc": "Names the year for a screen reader.",
+   "doc": "Names the calendar for a screen reader: the year, or with `onYear` all of them, such as \"Years\".",
    "type": ""
   },
   "year": {
@@ -2912,7 +2917,12 @@
   },
   "onYear": {
    "required": false,
-   "doc": "On a phone, lets a finger turn to the year before or after. Gets the year to show, yyyy.",
+   "doc": "Lets the years scroll on without an end, in the height it is given. Gets the year that came into view, yyyy, to give back as `year`.",
+   "type": ""
+  },
+  "returns": {
+   "required": false,
+   "doc": "Counted up, it brings `year` back to its first month, as Today does after a scroll that stayed in the year.",
    "type": ""
   }
  },
@@ -4229,6 +4239,11 @@
    "required": false,
    "doc": "What hangs on the picture.",
    "type": ""
+  },
+  "presence": {
+   "required": false,
+   "doc": "Whether they are here, as a dot on the picture. A line of `facts` says it in words.",
+   "type": "active, away, offline"
   },
   "scene": {
    "required": false,

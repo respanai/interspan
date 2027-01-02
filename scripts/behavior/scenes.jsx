@@ -5,7 +5,7 @@ import * as I from "interspan-under-test";
 import { BarChart, ChartPanel, Heatmap, LineChart, RadarChart, Sparkline, Stat, Summary, TopLists } from "interspan-under-test/charts";
 import { mount, once, useValue } from "framework";
 
-const { Button, Checkbox, Command, Dialog, Field, FieldError, Heading, Menu, Nav, OneTimeCode, Page, Picker, PictureCrop, Popover, RadioGroup, Rows, Segmented, Select, Slider, Stack, Steps, Stepper, Switch, Table, Tabs, Text } = I;
+const { Button, Checkbox, Command, Dialog, Field, FieldError, Heading, Menu, Nav, OneTimeCode, Page, Picker, PictureCrop, Popover, RadioGroup, Row, Rows, Segmented, Select, Slider, Stack, Steps, Stepper, Switch, Table, Tabs, Text } = I;
 
 /** What the page was told, in order. */
 window.told = [];
@@ -70,6 +70,27 @@ const scenes = {
       {Array.from({ length: 80 }, (_, i) => <Text>{`Step ${i + 1}`}</Text>)}
     </Page>
   ),
+  // Every kind of row that a long press answers on, and a pointer fills.
+  rowFills: () => {
+    const icon = () => <svg viewBox="0 0 16 16"><path d="M2 2h12v12H2z" /></svg>, menu = [{ name: "Mute", onSelect: nothing }], row = (name, more) => ({ name, href: `#${name}`, icon: icon(), actions: menu, ...more });
+    return (
+      <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title"
+        links={[{ name: "Inbox", href: "#Inbox", icon: icon(), actions: menu }]}
+        nav={{ groups: [
+          { name: "Channels", open: true, onOpenChange: nothing, actions: menu, items: [row("general", { open: true, items: [{ name: "thread", href: "#thread", actions: menu, open: true, items: [{ name: "subthread", href: "#subthread", actions: menu }] }] }), row("random", { badge: { label: "3", tone: "unread" } })] },
+        ], current: "#Logs" }}>
+        <Heading title="Work" />
+        <Rows label="Chats" items={[{ id: "one", title: "Row one", description: "First words", trail: "9:02 AM", onOpen: nothing, actions: [{ label: "Archive", icon: icon(), onSelect: nothing }], menu }]} />
+        <Table label="People" columns={[{ name: "Name" }, { name: "Role" }]} rows={[{ id: "a", cells: ["Ada", "Editor"], onOpen: nothing, menu }]} />
+        <I.Tiles columns={3} ratio="16:9" items={[{ href: "#tile", src: "data:image/gif;base64,R0lGODlhAQABAAAAACw=", title: "Tile", menu }]} />
+        <I.ContextMenu label="Card" items={menu}><div id="card" style={{ padding: "16px" }}>Card</div></I.ContextMenu>
+        <I.MessageRun role="user" author="Bo">
+          <I.MessageRunItem floatingActions actions={<Menu longPress label="Actions" icon={icon()} items={menu} />}>First message</I.MessageRunItem>
+          <I.MessageRunItem floatingActions actions={<Menu longPress label="Actions" icon={icon()} items={menu} />}>Second message</I.MessageRunItem>
+        </I.MessageRun>
+      </Page>
+    );
+  },
   // Everything a page can do beside its title: words on a desktop, icons on a phone.
   pageActions: () => {
     const all = [{ value: "all", label: "Everyone" }, { value: "me", label: "Me" }];
@@ -323,6 +344,7 @@ const scenes = {
       <RadarChart label="Loading" names={{ own: "You", middle: "Typical" }} data={parts.map((p) => ({ name: p.name, value: undefined }))} />
     </div>;
   },
+  datePicker: () => <div id="day"><Field label="Day" type="date" name="day" defaultValue="2026-11-12" /></div>,
   // Two years of days, and one of them at a time.
   heatStandard: () => {
     const week = (best) => [0, best / 10, best / 8, best / 4, best * 0.4, best / 2, best].map((value, i) => ({ day: `2026-11-0${i + 1}`, value }));
@@ -884,6 +906,24 @@ const scenes = {
         {list(["status"], { status: { mark: "circle-half", tone: "attention", label: "Waiting on you" } })}
         {list(["avatar", "icon", "brand"], { description: "Words as long as the row is wide, or nearly", trail: "7 nights" })}
       </div>
+    );
+  },
+  // A calendar that scrolls on without an end, with the title and Today of its page.
+  endlessCalendar() {
+    const [at, setAt] = useValue({ month: "2027-01", returns: 0 });
+    const [isYear, setYear] = useValue(false);
+    const see = (month) => (tell("see")(month), setAt((was) => ({ ...was, month })));
+    const events = [{ id: "trip", title: "Trip", first: "2027-01-28", last: "2027-02-03", drag: "ends" }, { id: "demo", title: "Demo", first: "2027-02-17", last: "2027-02-17", tone: "success", drag: "day" }];
+    window.calendar = { year: setYear, today: () => setAt((was) => ({ month: "2027-01", returns: was.returns + 1 })) };
+    const title = () => (isYear() ? at().month.slice(0, 4) : at().month);
+    return (
+      <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title" nav={{ groups: [{ name: "Work", items: [{ name: "Calendar", href: "/calendar" }] }], current: "/calendar" }}>
+        <I.AppFrame fit="window" label="Calendar" toolbar={<Heading size="title" as="h1" title={title()} />} status={<Row><Button onClick={() => window.calendar.today()}>Today</Button></Row>}>
+          {isYear()
+            ? <I.YearCalendar label="Calendar" year={title()} returns={at().returns} today="2027-01-02" events={events} onOpen={(month) => (setAt((was) => ({ ...was, month })), setYear(false))} onYear={(year) => see(year + at().month.slice(4))} />
+            : <I.MonthCalendar label="Calendar" month={at().month} returns={at().returns} today="2027-01-02" events={events} onOpen={tell("open")} onDay={tell("day")} onAdd={(first, last) => tell("add")(`${first} ${last}`)} onMove={(id, first, last) => tell("move")(`${id} ${first} ${last}`)} onMonth={see} />}
+        </I.AppFrame>
+      </Page>
     );
   },
   // Its styles read what the page is off attributes the components set, so each must be there in both.
