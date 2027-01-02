@@ -219,9 +219,10 @@
         "styles/command.css"
       ],
       "needs": [
-        "badge",
         "kbd",
-        "code"
+        "code",
+        "badge",
+        "status-icon"
       ]
     },
     "list": {

@@ -1,5 +1,5 @@
 /** What a line is found by. The icon and what choosing it does belong to the component. */
-type Findable = { group: string; title: string; detail?: string; trail?: string; keywords?: string; href?: string; copy?: string };
+type Findable = { group: string; title: string; status?: { label: string }; detail?: string; trail?: string; keywords?: string; href?: string; copy?: string };
 
 export type Hit<T> = { item: T; score: number; at: number; length: number };
 export type HitGroup<T> = { name: string; hits: Hit<T>[] };
@@ -11,7 +11,7 @@ export type HitGroup<T> = { name: string; hits: Hit<T>[] };
 function match<T extends Findable>(item: T, query: string): Hit<T> | null {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   const title = item.title.toLowerCase();
-  const all = `${title} ${item.detail ?? ""} ${item.trail ?? ""} ${item.keywords ?? ""}`.toLowerCase();
+  const all = `${title} ${item.status?.label ?? ""} ${item.detail ?? ""} ${item.trail ?? ""} ${item.keywords ?? ""}`.toLowerCase();
   if (!words.every((w) => all.includes(w))) {
     // A short slip still finds a name: "btn" finds Button. The letters come in order,
     // from the name's first letter, within twice their own length. Sentences never match this way.
