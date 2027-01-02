@@ -61,9 +61,14 @@ const uses = {
     await is("There is no logo over the work", logo, false);
     const shown = () => getComputedStyle(document.querySelector(".interspan-header"), "::before").visibility;
     await is("At the top the title is the page's own", shown, "hidden");
+    await is("and no paper lies over it", () => getComputedStyle(document.querySelector(".interspan-header")).borderImageSource, "none");
     await p.evaluate(() => window.scrollTo(0, 600));
     await p.waitForFunction(() => document.querySelector(".interspan-header").hasAttribute("data-scrolled"));
     await is("Scrolled, the row holds the title", () => [getComputedStyle(document.querySelector(".interspan-header"), "::before").visibility, document.querySelector(".interspan-header").dataset.title].join(), "visible,Recall on the very longest calls");
+    await is("Its paper and its fade reach the window's edges, over what hangs out of the column", () => {
+      const header = document.querySelector(".interspan-header"), box = header.getBoundingClientRect(), reaches = (part) => { const s = getComputedStyle(header, part); return parseFloat(s.left) === -box.left && parseFloat(s.right) === -box.left; };
+      return [box.left > 0, reaches("::before"), reaches("::after"), document.documentElement.scrollWidth <= window.innerWidth].join();
+    }, "true,true,true,true");
     await is("and its way back, where it stood", () => { const b = document.querySelector(".interspan-header-back").getBoundingClientRect(); return [b.left === document.querySelector(".interspan-page-main .interspan-heading-back").getBoundingClientRect().left, b.top >= 0 && b.bottom <= 64].join(); }, "true,true");
     await p.getByRole("button", { name: "Menu" }).click();
     await is("The open menu has the logo at its head", logo, true);
@@ -1554,6 +1559,11 @@ const uses = {
     await is("And a new year takes the place of a December too close to it", heads, "Aug Sep Oct Nov 2027");
     await p.keyboard.press("End");
     await is("And the latest day stands at the end", () => { const ring = document.querySelector(".interspan-chart-ring").getBoundingClientRect(); return Math.round(document.querySelector(".interspan-chart-plot").getBoundingClientRect().right - ring.right + 2) <= 1; }, true);
+  },
+  async heatStandard(p, is) {
+    const steps = (id) => p.evaluate((id) => [...document.querySelectorAll(`#${id} .interspan-chart-heat`)].map((e) => `${e.dataset.step}${e.dataset.band ? "" : ":" + (e.getAttribute("d").split("M").length - 1)}`).filter((step) => !step.startsWith("0")).join(" "), id);
+    await is("Against a standard, someone's own best day is no more than it is", (it) => it, "1:5 2:1", await steps("low"));
+    await is("A step begins at each third of the standard, and the bands at all of it", (it) => it, "1:1 2:2 3:2 4 4 4", await steps("high"));
   },
   async heatYears(p, is) {
     const phone = await p.context().browser().newPage({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true });

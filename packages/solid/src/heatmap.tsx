@@ -13,7 +13,7 @@ export function Heatmap<D extends HeatDay, H extends HeatHour>(props: HeatmapPro
   const format = () => props.format ?? "count";
   const around = useTimeZone();
   const [plotRef, box] = createPlotSize();
-  const cells = createMemo(() => heatCells(props.by, props.data ?? [], props.year));
+  const cells = createMemo(() => heatCells(props.by, props.data ?? [], props.year, props.standard));
   const rows = createMemo(() => heatRows(cells()));
   const grid = createMemo(() => heatGrid(props.by, cells(), box().width, box().height, props.year));
   let scroller: HTMLDivElement | undefined;
