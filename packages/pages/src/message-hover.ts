@@ -3,6 +3,8 @@ import { fillMessage, messageAt, scrollsIn } from "./long-press";
 
 const RUN = ".interspan-message-run";
 const BAR = ".interspan-message-run-actions";
+/** Where comments stand beside the messages, the room past the column is theirs. */
+const COMMENTS = ".interspan-message-comments-column[data-on]";
 /** What is in a message beside its words, and may not lie under the actions either. */
 const THINGS = "img, video, iframe, canvas, svg, pre, table, button, a";
 /** Between the actions and what they stand beside. */
@@ -42,6 +44,7 @@ function takenIn(parts: Element[]): Box[] {
 function place({ item, run, bar, view }: Shown): void {
   const own = item.getBoundingClientRect(), column = run.getBoundingClientRect();
   const window = { left: 0, top: 0, right: innerWidth, bottom: innerHeight }, seen = view?.getBoundingClientRect() ?? window;
+  const comments = view?.querySelector(COMMENTS)?.getBoundingClientRect(), room = Math.min(seen.right, comments?.left ?? Infinity);
   const width = bar.offsetWidth, height = bar.offsetHeight;
   const body = item.querySelector(":scope > .interspan-message-run-body") ?? item, foot = item.querySelector(":scope > .interspan-message-run-foot");
   const head = messageAt(run, column.top) === item ? run.querySelector(".interspan-message-run-head") : null;
@@ -50,12 +53,12 @@ function place({ item, run, bar, view }: Shown): void {
   const line = (box: Box) => box.bottom - box.top > height * 1.5 ? box.top + height / 2 : (box.top + box.bottom) / 2;
   const isIn = (middle: number) => Math.min(Math.max(middle, seen.top + FADE + height / 2), Math.max(own.bottom - height / 2, line(first)));
   let middle = isIn(line(first)), left = column.right + GAP;
-  if (left + width + GAP > seen.right) {
+  if (left + width + GAP > room) {
     const isBubble = run.dataset.variant === "bubble", box = body.getBoundingClientRect(), before = Math.max(seen.left, box.left - GAP - width);
     const atBubble = isIn(Math.max(box.top + height / 2, line(takenIn([body])[0] ?? box)));
     if (isBubble && before + width + GAP / 2 <= box.left) [middle, left] = [atBubble, before];
     else {
-      const end = Math.min(seen.right - GAP / 2, column.right + GAP), taken = takenIn([head, body, foot].filter((part) => part !== null));
+      const end = Math.min(room - GAP / 2, column.right + GAP), taken = takenIn([head, body, foot].filter((part) => part !== null));
       const isFree = (at: number, from: number) => !taken.some((box) =>
         box.right > from - GAP / 2 && box.left < from + width && box.bottom - LEADING > at - height / 2 && box.top + LEADING < at + height / 2);
       const lines = [...new Set(taken.map((box) => Math.round(line(box))))].filter((at) => isIn(at) === at).sort((a, b) => a - b);

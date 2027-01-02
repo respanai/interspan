@@ -4,6 +4,7 @@ import { Avatar, type AvatarKind } from "./avatar";
 import { AfterName, Badge, type BadgeTone, type NameTag } from "./badge";
 import type { AvatarDecoration } from "./decoration-art";
 import type { MessageRole } from "./message";
+import { MessageComments, type MessageCommentsPlace } from "./message-comments";
 import { flag } from "./flag";
 import { MessageWatch } from "./message-watch";
 import { PartCard } from "./tooltip";
@@ -124,6 +125,9 @@ export type MessageRunItemProps = {
   plain?: boolean;
   /** Its pictures and videos, a MessageMedia. They stand over the words, outside the bubble. */
   media?: JSX.Element;
+  /** What people say about it, apart from the conversation. In a workspace with `comments` it stands beside the message, and under it
+   * where there is no room. The function hears which, so a long talk can fold under a message. */
+  comments?: (place: MessageCommentsPlace) => JSX.Element;
   children?: JSX.Element;
 };
 
@@ -142,6 +146,7 @@ export function MessageRunItem(props: MessageRunItemProps) {
         <Show when={inlineActions()}><span class="interspan-message-run-actions">{props.actions}</span></Show>
       </div></Show>
       <Show when={props.floatingActions && props.actions}><span class="interspan-message-run-actions" role="group" aria-label={say("Message actions")}>{props.actions}</span><MessageWatch /></Show>
+      <Show when={props.comments}>{(comments) => <MessageComments>{comments()}</MessageComments>}</Show>
     </div>
   );
 }
@@ -165,6 +170,8 @@ export type MessageThreadReply = {
 export type MessageThreadProps = {
   /** How many replies it has. */
   count: number;
+  /** What they are called. Comments are what people say about a message, where the conversation itself is with an agent. */
+  of?: "replies" | "comments";
   /** The newest reply. Leave it out where nobody needs it, as on a resolved thread: a line then stands in for the card. */
   last?: MessageThreadReply;
   /** What to know before opening it, such as Resolved or Unread. */
@@ -180,7 +187,7 @@ export function MessageThread(props: MessageThreadProps) {
   return (
     <button type="button" class="interspan-message-thread" onClick={() => props.onOpen()}>
       <span class="interspan-message-thread-head">
-        <strong>{props.count === 1 ? say("1 reply") : say("{count} replies", { count: props.count })}</strong>
+        <strong>{props.of === "comments" ? props.count === 1 ? say("1 comment") : say("{count} comments", { count: props.count }) : props.count === 1 ? say("1 reply") : say("{count} replies", { count: props.count })}</strong>
         <For each={states()}>{(state) => <Badge tone={state.tone}>{state.label}</Badge>}</For>
       </span>
       <Show when={props.last}>

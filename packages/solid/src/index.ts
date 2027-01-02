@@ -114,6 +114,7 @@ export { PromptBox, type PromptBoxVariant, type PromptBoxTextareaProps, type Pro
 export { DiffBlock, DiffStat, type DiffMaxHeight, type DiffBlockProps } from "./diff-block";
 export { AgentWorkspace, type AgentWorkspaceFit, type AgentWorkspaceProps } from "./agent-workspace";
 export { ChatWorkspace, type ChatWorkspaceProps } from "./chat-workspace";
+export type { MessageCommentsPlace } from "./message-comments";
 export { MessageRun, MessageRunItem, MessageStamp, MessageThread, type MessageThreadProps, type MessageThreadReply, type MessageThreadStatus, MessageQuote, type MessageQuoteProps, MessageReaction, type MessageRunProps, type MessageRunItemProps, type MessageReactionProps } from "./message-run";
 export { MessageMedia, Attachments, type MessageMediaItem, type MessageMediaProps, type Attachment, type AttachmentsProps } from "./message-media";
 export { ChatReference, type ChatReferenceProps } from "./chat-reference";
