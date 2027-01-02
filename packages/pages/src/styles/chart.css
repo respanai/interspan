@@ -104,8 +104,9 @@
   max-inline-size: 100%;
   overflow-x: clip;
   text-overflow: ellipsis;
-  /* Centered on its bar by its own height, so the same room over and under moves nothing. */
-  padding-block: var(--interspan-size-ink);
+  /* Centered on its bar by its own height, so the same room over and under moves nothing. It is a face's, which is taller
+     than the letters. */
+  padding-block: max(var(--interspan-size-ink), (var(--interspan-size-icon-large) - 1cap) / 2);
 }
 .interspan-chart-plot {
   position: relative;
