@@ -142,10 +142,12 @@ function watch() {
     };
     if (clip) {
       style(clip, "overflow", "clip");
-      // The words fade out under the title. That holds still while they move.
-      if (!/^(none)?$/.test(getComputedStyle(scroller).maskImage)) {
+      // The words fade out under the title, as far as they are scrolled. That holds still while they move. Over the box they
+      // fade too, and that end rides with them.
+      const { maskImage, animationName } = getComputedStyle(scroller);
+      if (!/^(none)?$/.test(maskImage) && /scroll-before/.test(animationName)) {
         const depth = Math.min(24, scroller.scrollTop);
-        style(scroller, "mask-image", "none");
+        style(scroller, "animation", "none");
         if (depth) style(clip, "mask-image", `linear-gradient(transparent, black ${depth}px)`);
       }
     }

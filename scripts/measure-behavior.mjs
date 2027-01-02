@@ -1255,6 +1255,12 @@ const uses = {
     const box = (label) => { const at = (e) => Math.round(e.getBoundingClientRect().bottom); return at(document.querySelector(`[aria-label="${label}"]`).closest(".interspan-promptbox")); };
     const title = () => Math.round(document.querySelector(".interspan-heading-title").getBoundingClientRect().top);
     const [low, high] = [await p.evaluate(box, "Message"), await p.evaluate(title)];
+    await is("The words run down to the prompt, and end clear of their fade", () => {
+      const scroller = document.querySelector("[data-interspan-canvas]");
+      scroller.scrollTop = 1e4;
+      const top = document.querySelector(".interspan-promptbox").getBoundingClientRect().top;
+      return `${Math.round(top - scroller.getBoundingClientRect().bottom)} ${top - scroller.querySelector(".interspan-agent-workspace-content > div").getBoundingClientRect().bottom >= 24}`;
+    }, "0 true");
     await keyboard(460, 0);
     await is("The prompt stands on the keyboard", box, low - 340, "Message");
     await is("The title stays where it was", title, high);
@@ -1294,9 +1300,11 @@ const uses = {
         scroller.scrollTop = 1e4;
         act?.();
         const seen = [];
+        window.fades = true;
         const until = performance.now() + 600;
         window.setTimeout(() => window.keyboard(height), 320);
         while (performance.now() < until) {
+          window.fades &&= /100% - 24px/.test(getComputedStyle(scroller).maskImage);
           seen.push([".interspan-promptbox", "[data-interspan-canvas] div", ".interspan-heading-title"].map(top));
           await new Promise(requestAnimationFrame);
         }
@@ -1311,6 +1319,7 @@ const uses = {
     await iphone.getByLabel("Message", { exact: true }).tap();
     await is("On an iPhone box and words rise as one piece", same, "-340 apart 0 title 0 ways 1 steps true", await riding);
     await is("And the browser has no reason to slide the page", same, true, await iphone.evaluate(() => window.looked));
+    await is("The words fade over the box all the way", same, true, await iphone.evaluate(() => window.fades));
     await is("They come down as one, before it says so", same, "340 apart 0 title 0 ways 1 steps true", await iphone.evaluate(() => window.ride(() => document.activeElement.blur(), 800)));
     riding = iphone.evaluate(() => window.ride(null, 800));
     await iphone.getByLabel("Message", { exact: true }).tap();
