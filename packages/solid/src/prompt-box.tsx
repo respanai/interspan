@@ -55,6 +55,8 @@ export type PromptBoxProps = {
   textareaProps?: PromptBoxTextareaProps;
   /** Anchored popover or floating pill rendered in the outer wrapper without clipping. */
   popover?: JSX.Element;
+  /** What the message answers, a MessageQuote with `cancel`. It is the first line of the box. */
+  quote?: JSX.Element;
   /** Top strip inside the frame for attached files, images or chips. */
   attachments?: JSX.Element;
   /** Live formatted draft, inside the composer. Only supply it for rich content. */
@@ -142,6 +144,7 @@ export function PromptBox(props: PromptBoxProps) {
           isPressing = false;
         }}
       >
+        {props.quote}
         <Show when={props.attachments}>
           <div class="interspan-promptbox-attachments">{props.attachments}</div>
         </Show>
