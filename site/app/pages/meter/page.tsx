@@ -22,6 +22,12 @@ export default function Page() {
       <Section name="Against a goal">
         <Example name="meter/goal" />
       </Section>
+      <Section name="Two people">
+        <Example name="meter/versus" />
+      </Section>
+      <Section name="The next level">
+        <Example name="meter/next-level" />
+      </Section>
       <Section name="Props">
         <Part name="Meter">
           <Props
@@ -43,6 +49,28 @@ export default function Page() {
               ["value", "The row’s part"],
               ["of", "The whole"],
               ["goal", "The whole is a goal: the percent goes past 100, green once reached and orange before"],
+            ]}
+          />
+        </Part>
+        <Part name="Versus">
+          <Props
+            of="Versus"
+            rows={[
+              ["label", "What is compared, for screen readers"],
+              ["own", "Who stands at the start, in blue: name, and src for their picture"],
+              ["other", "Who stands at the end, in ink"],
+              ["rows", "A line each: name, and own and other from 0 to 100. null: not measured. Left out while loading"],
+            ]}
+          />
+        </Part>
+        <Part name="NextLevel">
+          <Props
+            of="NextLevel"
+            rows={[
+              ["label", "What it is"],
+              ["value", "Where it stands, from 0 to 100"],
+              ["next", "The next level"],
+              ["how", "What takes it there, with the amount then and now"],
             ]}
           />
         </Part>

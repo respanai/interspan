@@ -186,8 +186,10 @@ import messagerun_stamps from "./messagerun/stamps";
 import messagerun_thread from "./messagerun/thread";
 import meter_basic from "./meter/basic";
 import meter_goal from "./meter/goal";
+import meter_next_level from "./meter/next-level";
 import meter_pace from "./meter/pace";
 import meter_share from "./meter/share";
+import meter_versus from "./meter/versus";
 import mode_setting from "./mode/setting";
 import modeswitch_basic from "./modeswitch/basic";
 import monthcalendar_basic from "./monthcalendar/basic";
@@ -242,6 +244,7 @@ import providerlogo_all from "./providerlogo/all";
 import providerlogo_inline from "./providerlogo/inline";
 import providerlogo_pictures from "./providerlogo/pictures";
 import quote_basic from "./quote/basic";
+import radarchart_against from "./radarchart/against";
 import radarchart_basic from "./radarchart/basic";
 import radarchart_choose from "./radarchart/choose";
 import radiogroup_basic from "./radiogroup/basic";
@@ -526,8 +529,10 @@ export const examples = {
   "messagerun/thread": messagerun_thread,
   "meter/basic": meter_basic,
   "meter/goal": meter_goal,
+  "meter/next-level": meter_next_level,
   "meter/pace": meter_pace,
   "meter/share": meter_share,
+  "meter/versus": meter_versus,
   "mode/setting": mode_setting,
   "modeswitch/basic": modeswitch_basic,
   "monthcalendar/basic": monthcalendar_basic,
@@ -582,6 +587,7 @@ export const examples = {
   "providerlogo/inline": providerlogo_inline,
   "providerlogo/pictures": providerlogo_pictures,
   "quote/basic": quote_basic,
+  "radarchart/against": radarchart_against,
   "radarchart/basic": radarchart_basic,
   "radarchart/choose": radarchart_choose,
   "radiogroup/basic": radiogroup_basic,

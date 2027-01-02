@@ -1,4 +1,5 @@
-import { Show } from "solid-js";
+import { For, Show } from "solid-js";
+import { Avatar } from "./avatar";
 import { compact, type ChartFormat } from "./chart-format";
 import { flag } from "./flag";
 import { say } from "./words";
@@ -92,5 +93,90 @@ export function Share(props: {
         <span class="interspan-share-fill" style={{ "inline-size": `${part() * 100}%` }} />
       </span>
     </span>
+  );
+}
+
+/** One thing measured of two people, each from 0 to 100. null: not measured. Left out while loading. */
+export type VersusRow = { name: string; own: number | null | undefined; other: number | null | undefined };
+/** One of the two: their name, and their picture. */
+export type VersusSide = { name: string; src?: string };
+
+/**
+ * Two people side by side, one line for each thing measured: their numbers at the ends, and bars that grow from the middle.
+ * The higher number is in ink. Beside a RadarChart with `against`, in the same colors.
+ */
+export function Versus(props: {
+  /** What is compared, for screen readers. */
+  label: string;
+  /** Who stands at the start, in blue. */
+  own: VersusSide;
+  /** Who stands at the end, in ink. */
+  other: VersusSide;
+  /** A line each, in order. */
+  rows: readonly VersusRow[];
+}) {
+  const words = (n: number | null | undefined) => (typeof n === "number" ? String(Math.round(n)) : say("Not counted"));
+  const Value = (own: { n: number | null | undefined; against: number | null | undefined }) => (
+    <span class="interspan-versus-value" data-behind={flag(typeof own.n !== "number" || (typeof own.against === "number" && Math.round(own.n) < Math.round(own.against)))}>
+      {typeof own.n === "number" ? Math.round(own.n) : own.n === null ? "—" : "\u00a0"}
+    </span>
+  );
+  const Bar = (own: { n: number | null | undefined }) => (
+    <span class="interspan-versus-track">
+      <span class="interspan-versus-fill" style={{ "inline-size": `${Math.min(100, Math.max(0, own.n ?? 0))}%` }} />
+    </span>
+  );
+  return (
+    <figure class="interspan-versus" aria-label={props.label}>
+      <figcaption class="interspan-versus-heads">
+        <Avatar {...props.own} showName />
+        <Avatar {...props.other} showName />
+      </figcaption>
+      <ul class="interspan-versus-rows">
+        <For each={props.rows}>
+          {(row) => (
+            <li>
+              <span class="interspan-visually-hidden">{`${row.name}: ${props.own.name} ${words(row.own)}, ${props.other.name} ${words(row.other)}`}</span>
+              <span class="interspan-versus-row" aria-hidden="true">
+                <Value n={row.own} against={row.other} />
+                <span class="interspan-meter-label">{row.name}</span>
+                <Value n={row.other} against={row.own} />
+                <Bar n={row.own} />
+                <Bar n={row.other} />
+              </span>
+            </li>
+          )}
+        </For>
+      </ul>
+    </figure>
+  );
+}
+
+/** Where something stands from 0 to 100, how far its next level is, and what takes it there. The step is the blue part of the bar. */
+export function NextLevel(props: {
+  /** What it is, in a word or two. */
+  label: string;
+  /** Where it stands. */
+  value: number;
+  /** The next level. */
+  next: number;
+  /** What takes it there, in a few words, with the amount now and then. */
+  how: string;
+}) {
+  const at = (n: number) => `${Math.min(100, Math.max(0, n))}%`;
+  return (
+    <div class="interspan-next-level">
+      <div class="interspan-meter-head">
+        <span class="interspan-meter-label">{props.label}</span>
+        <span class="interspan-versus-value">
+          {Math.round(props.value)} → <span class="interspan-next-level-to">{Math.round(props.next)}</span>
+        </span>
+      </div>
+      <div class="interspan-versus-track" aria-hidden="true">
+        <span class="interspan-next-level-step" style={{ "inline-size": at(props.next) }} />
+        <span class="interspan-next-level-fill" style={{ "inline-size": at(props.value) }} />
+      </div>
+      <p class="interspan-next-level-how">{props.how}</p>
+    </div>
   );
 }

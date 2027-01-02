@@ -2,7 +2,7 @@
 // another component. Written once and built for React and Solid. scripts/measure-behavior.mjs uses each with a real
 // pointer and keyboard, and says what must be true.
 import * as I from "interspan-under-test";
-import { BarChart, ChartPanel, Heatmap, LineChart, RadarChart, Sparkline, Stat, Summary, TopLists } from "interspan-under-test/charts";
+import { BarChart, ChartPanel, Heatmap, LineChart, NextLevel, RadarChart, Sparkline, Stat, Summary, TopLists, Versus } from "interspan-under-test/charts";
 import { mount, once, useValue } from "framework";
 
 const { Button, Checkbox, Command, Dialog, Field, FieldError, Heading, Menu, Nav, OneTimeCode, Page, Picker, PictureCrop, Popover, RadioGroup, Row, Rows, Segmented, Select, Slider, Stack, Steps, Stepper, Switch, Table, Tabs, Text } = I;
@@ -342,6 +342,9 @@ const scenes = {
       <RadarChart label="All" names={{ own: "You", middle: "Typical" }} data={parts} value={chosen()} onChange={(name) => choose(() => name)} />
       <RadarChart label="Open" names={{ own: "You", middle: "Typical" }} data={parts.map((p) => (p.name === "C" ? { ...p, value: null } : p))} />
       <RadarChart label="Loading" names={{ own: "You", middle: "Typical" }} data={parts.map((p) => ({ name: p.name, value: undefined }))} />
+      <RadarChart label="Against" names={{ own: "You", middle: "Ken" }} data={parts} against={parts.map((p) => ({ name: p.name, value: p.name === "C" ? null : 50 }))} />
+      <Versus label="Two" own={{ name: "You" }} other={{ name: "Ken" }} rows={[{ name: "A", own: 80, other: 40 }, { name: "B", own: 50, other: 50 }, { name: "C", own: 20, other: null }]} />
+      <NextLevel label="Speed" value={50} next={60} how="Merge in 4h, now 5h" />
     </div>;
   },
   datePicker: () => <div id="day"><Field label="Day" type="date" name="day" defaultValue="2026-11-12" /></div>,
