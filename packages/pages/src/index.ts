@@ -100,6 +100,8 @@ export { AvatarStack, type AvatarStackPerson } from "./avatar-stack";
 export { ThemePicker, chooseTheme, useTheme, type ThemeChoice } from "./theme";
 export { DecorationPicker, type DecorationChoice } from "./decoration-picker";
 export { ProfileBanner } from "./profile-banner";
+export { PressCard } from "./press-card";
+export { ProfileCard } from "./profile-card";
 export { ProfileHeader, type ProfileStat } from "./profile-header";
 export type { AvatarDecoration, DecorationArt } from "./decoration-art";
 export { Award, NewAwards } from "./award";

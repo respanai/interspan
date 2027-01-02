@@ -1,15 +1,10 @@
-import { createComputed, createEffect, createSignal, createUniqueId, onCleanup, Show, type JSX } from "solid-js";
-import { Portal } from "solid-js/web";
+import { createComputed, createSignal, createUniqueId, Show, type JSX } from "solid-js";
 import type { ButtonSize } from "./button";
 import { Clearable } from "./clearable";
 import { flag, passThrough, type ControlPassThroughProps } from "./flag";
-import { createPlacement, floatingHost } from "./float";
-import { isSpent, spendPress } from "./press";
-import { ScrollThumb } from "./scroll-thumb";
-import { firstStop, tabStops } from "./tab-stops";
+import { PopoverPanel, type PopoverWidth } from "./popover-panel";
 
-/** panel: one width, 320, for fields and lists, so it never changes as they do. fit: as wide as its words, up to that. */
-export type PopoverWidth = "panel" | "fit";
+export type { PopoverWidth } from "./popover-panel";
 
 type Look =
   | {
@@ -152,108 +147,5 @@ export function Popover(
         )}
       </Show>
     </>
-  );
-}
-
-/** The open panel. It is made when the popover opens and gone when it closes, so its fields start fresh each time. */
-function PopoverPanel(props: {
-  id: string;
-  trigger: HTMLButtonElement;
-  name: string;
-  title?: string;
-  width: PopoverWidth;
-  alignEnd: boolean;
-  onClose: () => void;
-  children: JSX.Element | ((close: () => void) => JSX.Element);
-}) {
-  const trigger = props.trigger;
-  const [panel, setPanel] = createPlacement(() => true, () => trigger, "bottom", false, props.alignEnd);
-
-  // Focus goes in when it opens.
-  createEffect(() => {
-    const el = panel();
-    if (!el || el.contains(document.activeElement)) return;
-    const start = firstStop(el);
-    start.focus({ preventScroll: true });
-    // What is already filled in is chosen whole, so typing replaces it.
-    if (start instanceof HTMLInputElement) start.select();
-  });
-
-  // What the panel opens itself (a Picker's list, a Menu) sits inside it, so a press or focus there is not outside. Nor is
-  // a toast, which may answer what the panel just did.
-  const isInside = (target: EventTarget | null) =>
-    !(target instanceof Node) || trigger.contains(target) || panel()?.contains(target) || (target instanceof Element && target.closest(".interspan-toaster") !== null);
-  // One open inside this one is on top of it, and closes first.
-  const hasInner = () => panel()?.querySelector(".interspan-popover") != null;
-  // A press that closed what is on top has done its work, and so has the focus it moves.
-  let isPressSpent = false;
-  const onPress = (e: Event) => {
-    isPressSpent = isSpent(e) || hasInner();
-    if (isPressSpent || isInside(e.target)) return;
-    spendPress(e);
-    props.onClose();
-  };
-  const onFocus = (e: Event) => {
-    if (!isPressSpent && !isInside(e.target)) props.onClose();
-  };
-  const onRelease = () => (isPressSpent = false);
-  // Whatever is open inside takes Escape first and marks it as used.
-  const onKey = (e: KeyboardEvent) => {
-    if (e.key !== "Escape" || e.defaultPrevented || hasInner()) return;
-    e.preventDefault();
-    props.onClose();
-    trigger.focus({ preventScroll: true });
-  };
-  document.addEventListener("pointerdown", onPress, true);
-  document.addEventListener("pointerup", onRelease, true);
-  document.addEventListener("focusin", onFocus);
-  addEventListener("keydown", onKey);
-  onCleanup(() => {
-    document.removeEventListener("pointerdown", onPress, true);
-    document.removeEventListener("pointerup", onRelease, true);
-    document.removeEventListener("focusin", onFocus);
-    removeEventListener("keydown", onKey);
-  });
-
-  // The panel is drawn at the end of the page but belongs after its button: Tab past its last stop goes on from the
-  // button, and Shift Tab before its first goes back to it.
-  const onKeyDown = (e: KeyboardEvent) => {
-    const el = panel();
-    if (e.key !== "Tab" || e.defaultPrevented || !el) return;
-    const stops = tabStops(el);
-    const at = document.activeElement;
-    const isLeaving = stops.length === 0 || (e.shiftKey ? at === stops[0] || at === el : at === stops[stops.length - 1]);
-    if (!isLeaving) return;
-    if (e.shiftKey) e.preventDefault();
-    trigger.focus({ preventScroll: true });
-    props.onClose();
-  };
-
-  const host = floatingHost(trigger, true);
-  return (
-    <Portal mount={host.container ?? undefined}>
-      <div
-        ref={setPanel}
-        id={props.id}
-        popover="manual"
-        class="interspan interspan-picker-panel interspan-popover"
-        data-mode={host.mode}
-        data-width={props.width}
-        role="dialog"
-        aria-label={props.name}
-        tabIndex={-1}
-        onKeyDown={onKeyDown}
-        // Solid hands a portal's events to what holds the button: a press in the panel is not a press on the row it sits in.
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div class="interspan-popover-body interspan-sized interspan-scroll" data-axis="y" data-size="small">
-          <Show when={props.title}>
-            <p class="interspan-popover-title">{props.title}</p>
-          </Show>
-          {typeof props.children === "function" ? props.children(props.onClose) : props.children}
-        </div>
-        <ScrollThumb axis="y" />
-      </div>
-    </Portal>
   );
 }
