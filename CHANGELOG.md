@@ -2,6 +2,20 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.192.0 (2027-01-02)
+
+Pictures in a chat as a messenger shows them
+
+- MessageMedia: the pictures and videos of a message in their own shape, with no box around them. Two stand whole, more are one block, and the fourth counts the rest.
+- Attachments: what goes with the message being written, in one row, each with its cross in the corner. One still on its way stands back.
+- MessageRunItem: `media` stands over the words, outside the bubble. Without words there is no bubble.
+- The same in `@interspan/solid`.
+- Rows: `level` marks a row as a part of the one before it: its mark steps in and a thin line leads to it from that row's mark. In a list with statuses, titles keep their one edge.
+- Rows: a link takes a `tone`, which colors its mark and its words, and a `name` to read out when only its mark says how it stands.
+- Rows: on touch, links stand as close to their row and to each other as with a pointer.
+- Rows: a small mark keeps to the line of its tag and its title when the end moves under the title.
+- AgentWorkspace and ChatWorkspace: under 1100 the work scrolls up and down only. A finger no longer drags or bounces it sideways.
+
 ## 0.191.0 (2027-01-01)
 
 A tag beside a row's title
