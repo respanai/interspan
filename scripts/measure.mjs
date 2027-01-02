@@ -1340,7 +1340,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     const steps = el.querySelectorAll(".interspan-award-steps > span");
     return { size: el.dataset.size, level: el.dataset.level, width: el.querySelector(".interspan-award-art").getBoundingClientRect().width, steps: steps.length, filled: [...steps].filter((step) => "filled" in step.dataset).length };
   }));
-  eq(at + " awards shown", awards.length, 52);
+  eq(at + " awards shown", awards.length, 55);
   for (const award of awards) eq(`${at} ${award.size} award picture`, award.width, award.size === "large" ? 64 : 16);
   for (const [i, [level, filled, steps]] of [[1, 2, 5], [2, 12, 15], [3, 15, 15], [0, 0, 5]].entries()) {
     eq(`${at} award ${i} level`, Number(awards[i].level), level);
@@ -1488,6 +1488,24 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     const plate = meta.querySelector(".interspan-award-plate"), name = (el.querySelector(".interspan-message-run-name") ?? el).getBoundingClientRect(), box = (plate ?? meta).getBoundingClientRect();
     return [{ gap: Math.max(box.left - name.right, name.left - box.right), off: plate ? Math.abs(box.top + box.height / 2 - name.top - name.height / 2) : 0, isUnder: box.top >= name.bottom }];
   }));
+  // A person's line stays one line however short it is: the name, what they wear with a streak's days beside its flame, and the time.
+  await p.goto(base + "/pages/award/");
+  await p.evaluate(() => document.fonts.ready);
+  eq(at + " a person's line never parts", await p.evaluate(() => {
+    const run = [...document.querySelectorAll(".interspan-message-run")].find((el) => el.checkVisibility() && el.querySelector(".interspan-award-beside")), apart = [];
+    const middle = (el) => { const box = el.getBoundingClientRect(); return box.top + box.height / 2; };
+    for (let width = 400; width >= 232; width -= 12.3) {
+      run.style.inlineSize = `${width}px`;
+      const parts = [...run.querySelectorAll(".interspan-message-run-name, .interspan-avatar-marks .interspan-award-art, .interspan-award-beside, .interspan-message-run-meta")];
+      if (parts.some((el) => Math.abs(middle(el) - middle(parts[0])) > 1.5) || run.scrollWidth > run.clientWidth + 1) apart.push(Math.round(width));
+    }
+    // A hair too short, as fractions of a pixel make it in some windows.
+    const streak = run.querySelector(".interspan-award:has(> .interspan-award-beside)");
+    streak.style.inlineSize = `${streak.getBoundingClientRect().width - 0.5}px`;
+    if (Math.abs(middle(streak.querySelector(".interspan-award-beside")) - middle(streak.querySelector("svg"))) > 1.5) apart.push("a hair");
+    return apart.join(", ");
+  }), "");
+  await p.goto(base + "/pages/message-run/");
   // What a message answers is one line over its run, outside the bubble, and ends within the column however long its words are.
   const quotes = await p.evaluate(() => [...document.querySelectorAll(".interspan-message-run > .interspan-message-quote")].map((el) => {
     const box = el.getBoundingClientRect(), run = el.parentElement.getBoundingClientRect();

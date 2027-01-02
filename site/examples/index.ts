@@ -21,6 +21,7 @@ import award_inline from "./award/inline";
 import award_new from "./award/new";
 import award_once from "./award/once";
 import award_pictures from "./award/pictures";
+import award_streak from "./award/streak";
 import award_tiers from "./award/tiers";
 import badge_basic from "./badge/basic";
 import badge_mark from "./badge/mark";
@@ -335,6 +336,7 @@ export const examples = {
   "award/new": award_new,
   "award/once": award_once,
   "award/pictures": award_pictures,
+  "award/streak": award_streak,
   "award/tiers": award_tiers,
   "badge/basic": badge_basic,
   "badge/mark": badge_mark,
