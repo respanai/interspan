@@ -38,6 +38,12 @@
   stroke-width: var(--interspan-size-line);
   stroke-dasharray: 3 3;
 }
+/* Someone else's shape is a line alone, so the two never mix into a third color. */
+.interspan-radar-middle[data-other] {
+  stroke: var(--interspan-color-text);
+  stroke-dasharray: none;
+  stroke-linejoin: round;
+}
 .interspan-radar-field {
   fill: color-mix(in oklab, var(--interspan-radar-color) 16%, transparent);
 }
@@ -170,5 +176,9 @@ button.interspan-radar-part[aria-pressed="true"] > .interspan-radar-name {
 .interspan-radar-key[data-middle]::before {
   background: none;
   box-shadow: inset 0 0 0 var(--interspan-size-line) var(--interspan-color-text-quaternary);
+}
+.interspan-radar-key[data-middle="other"]::before {
+  background: var(--interspan-color-text);
+  box-shadow: none;
 }
 }

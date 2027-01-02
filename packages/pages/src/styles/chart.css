@@ -832,6 +832,95 @@ a.interspan-stat:focus-visible {
   color: var(--interspan-color-warning-text);
 }
 
+/* Versus and NextLevel: numbers as at a RadarChart's corners, over bars twice as high as a meter's, since they are what is read. */
+.interspan-versus,
+.interspan-next-level {
+  margin: 0;
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+}
+.interspan-versus-heads {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--interspan-space-16);
+  margin-block-end: var(--interspan-space-24);
+}
+.interspan-versus-rows {
+  display: grid;
+  row-gap: var(--interspan-space-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.interspan-versus-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: baseline;
+  row-gap: var(--interspan-gap-label);
+}
+.interspan-versus-value {
+  font: var(--interspan-font-heading);
+  letter-spacing: var(--interspan-tracking-heading);
+  font-variant-numeric: tabular-nums;
+  color: var(--interspan-color-text);
+  text-box: trim-both cap alphabetic;
+}
+.interspan-versus-value[data-behind] {
+  color: var(--interspan-color-text-tertiary);
+}
+.interspan-versus-row > .interspan-versus-value:nth-of-type(3) {
+  text-align: end;
+}
+.interspan-versus-track {
+  position: relative;
+  display: flex;
+  block-size: calc(2 * var(--interspan-size-meter));
+  background: var(--interspan-color-border);
+}
+/* The two bars share one line under the three words, and meet in its middle. */
+.interspan-versus-row > .interspan-versus-track {
+  grid-row: 2;
+}
+.interspan-versus-row > .interspan-versus-track:nth-of-type(4) {
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+  margin-inline-end: calc(50% + var(--interspan-size-line));
+}
+.interspan-versus-row > .interspan-versus-track:nth-of-type(5) {
+  grid-column: 1 / -1;
+  margin-inline-start: calc(50% + var(--interspan-size-line));
+}
+.interspan-versus-fill {
+  background: var(--interspan-color-series-1);
+}
+.interspan-versus-track:nth-of-type(5) > .interspan-versus-fill {
+  background: var(--interspan-color-bg-inverse);
+}
+.interspan-next-level {
+  display: grid;
+  row-gap: var(--interspan-gap-label);
+}
+.interspan-next-level-to {
+  color: var(--interspan-color-series-1);
+}
+.interspan-next-level-step,
+.interspan-next-level-fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  background: var(--interspan-color-series-1);
+}
+.interspan-next-level-fill {
+  background: var(--interspan-color-text-secondary);
+}
+.interspan-next-level-how {
+  margin: 0;
+  font: var(--interspan-font-body);
+  letter-spacing: var(--interspan-tracking-body);
+  color: var(--interspan-color-text);
+  text-box: trim-both cap alphabetic;
+}
+
 /* Progress: a meter's head, one bar of parts from ink to soft, and a key of counts under it. Gray by default: how far
    work has come is not good or bad. The head and the key each stand a label's step off the bar; the key's lines stand
    closer, an item's step apart, so they read as one key. */

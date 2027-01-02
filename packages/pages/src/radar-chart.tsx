@@ -1,10 +1,12 @@
 "use client";
 import { RADAR_FRAME, RADAR_HEIGHT, RADAR_WIDTH, radarShape, type RadarChartProps, type RadarPart } from "./radar";
+import { flag } from "./flag";
 import { say } from "./words";
 
 /**
  * Six things measured on one scale, as one shape: what someone or something is strong at, and where it is not. The dashed
- * hexagon halfway out is what it is read against, such as the typical teammate. What is not measured leaves the shape open.
+ * hexagon halfway out is what it is read against, such as the typical teammate, or with `against` someone else's shape is.
+ * What is not measured leaves the shape open.
  */
 export function RadarChart(props: RadarChartProps) {
   const { data, onChange } = props;
@@ -32,7 +34,7 @@ export function RadarChart(props: RadarChartProps) {
           <path className="interspan-radar-grid" d={RADAR_FRAME.rings + RADAR_FRAME.spokes} />
           <path className="interspan-radar-grid" data-edge="" d={RADAR_FRAME.edge} />
           {shape.field ? <path className="interspan-radar-field" d={shape.field} /> : null}
-          <path className="interspan-radar-middle" d={RADAR_FRAME.middle} />
+          <path className="interspan-radar-middle" data-other={flag(Boolean(props.against))} d={props.against ? radarShape(props.against).edge : RADAR_FRAME.middle} />
           <path className="interspan-radar-edge" d={shape.edge} />
           {shape.points.map(({ name, at: [x, y] }) => (
             <path key={name} className="interspan-radar-point" data-chosen={name === props.value ? "" : undefined} d={`M${x} ${y}h0`} />
@@ -52,7 +54,7 @@ export function RadarChart(props: RadarChartProps) {
       </div>
       <figcaption className="interspan-radar-keys">
         <span className="interspan-radar-key">{props.names.own}</span>
-        <span className="interspan-radar-key" data-middle="">
+        <span className="interspan-radar-key" data-middle={props.against ? "other" : ""}>
           {props.names.middle}
         </span>
       </figcaption>

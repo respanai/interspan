@@ -1964,6 +1964,12 @@ const uses = {
     await is("A name at a side stands level with its corner", () => { const box = (e) => e.getBoundingClientRect(), svg = box(document.querySelector(".interspan-radar-svg")), part = box(document.querySelectorAll(".interspan-radar-part")[1]); return Math.abs(svg.top + svg.height / 4 - (part.top + part.bottom) / 2) < 8; }, true);
     await p.getByRole("button", { name: "C" }).click();
     await is("A name pressed is the one chosen", () => [...document.querySelectorAll('.interspan-radar-part[aria-pressed="true"]')].map((e) => e.textContent).join(), "C0");
+    await is("Someone else's shape takes the place of the dashed hexagon, open where it has no corner", () => { const line = [...document.querySelectorAll(".interspan-radar")].at(-1).querySelector(".interspan-radar-middle"); return `${line.getAttribute("d").split("M").length - 1} ${getComputedStyle(line).strokeDasharray}`; }, "4 none");
+    await is("And the corners keep their own numbers", () => { const numbers = (e) => [...e.querySelectorAll(".interspan-radar-value")].map((v) => v.textContent).join(); const all = [...document.querySelectorAll(".interspan-radar")]; return numbers(all.at(-1)) === numbers(all[0]); }, true);
+    await is("Two bars meet in the middle and are as long as their numbers", (row) => { const [[a, af], [b, bf]] = [...document.querySelectorAll(".interspan-versus-row")[row].querySelectorAll(".interspan-versus-track")].map((e) => [e.getBoundingClientRect(), e.firstElementChild.getBoundingClientRect()]); return [Math.round(b.left - a.right), a.top === b.top, Math.round(a.right - af.right), Math.round(bf.left - b.left), Math.round((100 * af.width) / a.width), Math.round((100 * bf.width) / b.width)].join(); }, "2,true,0,0,80,40", 0);
+    await is("The lower number steps back", () => [...document.querySelectorAll(".interspan-versus-value[data-behind]")].map((e) => e.textContent).join(), "40,—");
+    await is("A screen reader hears both by name", () => document.querySelectorAll(".interspan-versus-rows .interspan-visually-hidden")[1].textContent, "B: You 50, Ken 50");
+    await is("A next level reaches past the one now", () => { const w = (part) => document.querySelector(`.interspan-next-level-${part}`).getBoundingClientRect().width, all = document.querySelector(".interspan-next-level").offsetWidth; return [Math.round((100 * w("fill")) / all), Math.round((100 * w("step")) / all)].join(); }, "50,60");
   },
   async heat(p, is) {
     const plot = (i) => p.locator(".interspan-chart-plot").nth(i);

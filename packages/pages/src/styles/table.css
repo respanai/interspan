@@ -229,6 +229,11 @@
 .interspan-table-mark > :is(svg, .interspan-provider-logo, .interspan-avatar) {
   flex: none;
 }
+/* The mark stands for the name, so it is what the button holds. */
+.interspan-table-mark > button:has(> svg) {
+  display: inline-flex;
+  flex: none;
+}
 /* The mark has the place beside the name, so the sort's goes before it. */
 .interspan-table th[data-align="end"] .interspan-table-mark > .interspan-table-sort::after {
   inset-inline-end: calc(100% + var(--interspan-size-icon) + var(--interspan-space-8));

@@ -106,7 +106,7 @@ export const registry = {
   stat: { files: ["stat.tsx"], needs: ["amount", "button", "change", "chart", "link", "sparkline", "tooltip"] },
   "top-lists": { files: ["top-lists.tsx", "styles/top-lists.css"], needs: ["amount", "name"] },
   summary: { files: ["summary.tsx", "styles/summary.css"], needs: ["amount", "inspector", "link", "name", "sparkline", "stat", "top-lists"] },
-  meter: { files: ["meter.tsx"], needs: ["chart"] },
+  meter: { files: ["meter.tsx"], needs: ["avatar", "chart"] },
   progress: { files: ["progress.tsx"], needs: ["chart"] },
   heading: { files: ["heading.tsx", "heading-level.ts", "rename.ts", "rename-input.tsx", "styles/rename.css", "styles/heading.css"], needs: ["issue-key", "link"] },
   "page-actions": { files: ["page-actions.tsx", "styles/page-actions.css"], needs: ["button", "field", "heading", "menu", "picker", "segmented"] },

@@ -50,8 +50,8 @@ export function cutLetters() {
         if (line.base < top + 1 || line.cap > bottom - 1) continue;
         held++;
         const cut = Math.max(line.bottom - bottom, top - line.top);
-        // Words that run on past a box which only clips sideways are longer than it is: nothing cuts them there.
-        if (cut <= 0.5 || (s.overflowY === "visible" && cut > line.bottom - line.cap)) continue;
+        // Past a box that only clips sideways, more than a tail out is a line that runs on below it, seen in full.
+        if (cut <= 0.5 || (s.overflowY === "visible" && cut > (line.bottom - line.base) * 1.5)) continue;
         const name = (b) => `${b.tagName.toLowerCase()}${b.classList.length ? "." + [...b.classList].join(".") : ""}`;
         const key = `${name(box)}${box === element ? "" : " > " + name(element)}`;
         if (!(cuts.get(key)?.cut >= cut)) cuts.set(key, { cut, said: `${key} by ${cut.toFixed(1)}, "${node.data.trim().slice(0, 20)}"` });

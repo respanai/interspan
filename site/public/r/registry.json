@@ -2898,6 +2898,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/avatar.json",
         "https://interspan.respan.ai/r/chart.json"
       ],
       "docs": "Import once, in the root layout: .",
