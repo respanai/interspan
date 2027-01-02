@@ -2,6 +2,15 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.212.0 (2027-01-02)
+
+An issue's key before a title
+
+- IssueKey: how urgent an issue is, as bars, then its key in mono.
+- Rows, Command, ChatReference, Heading, Inspector and a page's nav: `issue` stands before the title. A rename leaves it out.
+- WorkBoard draws an issue's key in mono.
+- The same in `@interspan/solid`.
+
 ## 0.211.1 (2027-01-02)
 
 A panel with tabs scrolls again
