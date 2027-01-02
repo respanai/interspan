@@ -241,7 +241,7 @@ function UnreadAt(props: { where: keyof UnreadAway; list: () => HTMLElement | un
             if (list) showUnread(list, props.where, event.detail === 0);
           }}
         >
-          {say("{count} unread", { count: count() })}
+          {say("{count} new", { count: count() })}
         </Button>
       </Show>
     </div>
