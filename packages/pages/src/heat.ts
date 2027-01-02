@@ -146,8 +146,9 @@ export function heatName(cell: HeatCell, clock: Clock, timeZone: string | undefi
 export type HeatGrid = ReturnType<typeof heatGrid>;
 
 /**
- * Where the cells stand in a plot of a size chart.css sets. A year that fits fills the width. Where it doesn't, the cells keep
- * their least size, and the grid is wider than its plot, which scrolls to the rest. Of a calendar `year` the days to come are drawn too. In a wide week of hours the cells are wider than tall. Edges fall on whole pixels of the screen, so every cell is as large.
+ * Where the cells stand in a plot of a size heatmap.css sets. Its height says how large a square is, the same for every chart on a page. A year or a week of hours that
+ * fits fills the width. One that doesn't keeps its squares, and the grid is wider than its plot, which scrolls to the rest. Of a calendar `year` the days to come are drawn too. One week is a line of cells wider than tall.
+ * Edges fall on whole pixels of the screen, so every cell is as large.
  */
 export function heatGrid(by: HeatBy, cells: readonly HeatCell[], width: number, height: number, year?: number) {
   const isDay = by === "day";
@@ -158,13 +159,13 @@ export function heatGrid(by: HeatBy, cells: readonly HeatCell[], width: number, 
   const whole = isWeek && count ? 7 : year === undefined || !count ? count : (Date.UTC(year, 11, 31) - firstDay) / DAY + 1;
   const weeks = Math.max(WEEKS, Math.ceil(whole / 7));
   const most = isDay ? weeks : isWeek ? 7 : HOURS;
-  const isWhole = !isDay || !height || width / height > WEEKS / 7 - 0.05;
-  /** How many fit at once. */
-  const columns = isWhole ? most : Math.max(1, Math.min(most, Math.floor((width + GAP) / ((height + GAP) / 7) + 0.01)));
   const dots = globalThis.devicePixelRatio || 1;
-  const size = Math.max(1, Math.floor(((width + GAP) / columns - GAP) * dots + 0.01) / dots);
-  const tall = isDay || !height ? size : isWeek ? height : Math.min(size, Math.max(1, Math.floor(((height + GAP) / 7 - GAP) * dots + 0.01) / dots));
-  const pitch = columns > 1 ? (width - size) / (columns - 1) : 0;
+  const sizeIn = (v: number, parts: number) => Math.max(1, Math.floor(((v + GAP) / parts - GAP) * dots + 0.01) / dots);
+  const size = isWeek || !height ? sizeIn(width, most) : sizeIn(height, 7);
+  const tall = isWeek && height ? height : size;
+  /** All fit at once, where the gaps lose no more than a quarter. */
+  const isWhole = isWeek || !height || width >= most * (size + GAP * 0.75);
+  const pitch = isWhole ? (width - size) / (most - 1) : (height - size) / 6;
   const snap = (v: number) => Math.round(v * dots) / dots;
   const xOf = (column: number) => snap(column * pitch);
   const linePitch = Math.min(pitch, (height - tall) / 6);
@@ -205,7 +206,7 @@ export function heatGrid(by: HeatBy, cells: readonly HeatCell[], width: number, 
   return {
     full,
     /** How far it is scrolled at first: to the latest day at the end, or not at all where a year has only begun. */
-    rest: Math.max(0, Math.min(full, placeOf(Math.max(0, count - 1)).x + size) - width),
+    rest: by === "hour" ? 0 : Math.max(0, Math.min(full, placeOf(Math.max(0, count - 1)).x + size) - width),
     /** How far to scroll so that a cell stands in the plot, from where it is. */
     reveal: (i: number, left: number) => Math.max(placeOf(i).x + size - width, Math.min(left, placeOf(i).x)),
     /** How wide a cell is, and how tall. */

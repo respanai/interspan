@@ -2034,6 +2034,9 @@ const uses = {
     const plot = (i) => p.locator(".interspan-chart-plot").nth(i);
     const tip = () => [...document.querySelectorAll(".interspan-chart-tip")].map((e) => [...e.children].map((part) => part.textContent).join(": ")).join();
     const steps = (i) => [...document.querySelectorAll("figure")[i].querySelectorAll(".interspan-chart-heat:not([data-band])")].map((e) => `${e.dataset.step}×${e.getAttribute("d").split("M").length - 1}`).join(" ");
+    // As a Page's own column does, it says how wide the page is.
+    await p.locator("#heat").evaluate((el) => (el.style.containerType = "inline-size"));
+    await p.waitForTimeout(100);
     await is("A huge day is of the best few and leaves the rest as they were", steps, "0×39 1×111 2×73 3×72 4×72", 0);
     await is("The best are drawn in three bands", () => [...document.querySelectorAll("figure")[0].querySelectorAll("[data-band]")].map((e) => e.dataset.band).join(), "0,1,2");
     await is("Days all alike are all the first step", steps, "0×366 1×2", 1);
@@ -2084,7 +2087,15 @@ const uses = {
     await p.keyboard.press("ArrowUp");
     await is("A day off with nothing on it says no 0", tip, "Dec 30, 2026 · Away");
     await is("And it alone is crossed out", () => [...[...document.querySelectorAll("figure")].at(-1).querySelectorAll(".interspan-chart-off")].map((e) => e.getAttribute("d").split("M").length - 1).join(), "1");
-    await p.locator("#heat").evaluate((el) => (el.style.width = "342px"));
+    const squares = () => [0, 2].map((i) => document.querySelectorAll("figure")[i].querySelector(".interspan-chart-heat").getAttribute("d").match(/h[\d.]+v[\d.]+/)[0]);
+    for (const wide of [1400, 900, 342]) {
+      await p.locator("#heat").evaluate((el, wide) => (el.style.width = `${wide}px`), wide);
+      // The hours in half of the page, as in a Grid.
+      await p.locator("figure").nth(2).evaluate((el, wide) => (el.style.width = wide > 600 ? "50%" : ""), wide);
+      await p.waitForTimeout(100);
+      const [day, hour] = await p.evaluate(squares);
+      await is(`Days and hours have squares of one size on a page of ${wide}`, (it) => it, true, day === hour && /^h([\d.]+)v\1$/.test(day));
+    }
     await plot(0).focus();
     await p.keyboard.press("Home");
     const cell = () => { const d = document.querySelector(".interspan-chart-heat").getAttribute("d"); return Number(/h([\d.]+)/.exec(d)[1]) >= 10; };
