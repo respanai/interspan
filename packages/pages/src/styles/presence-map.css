@@ -1,0 +1,32 @@
+/* A presence map, in the frame of a chart with nothing beside it: a line for each day, as wide as its surroundings. Its box
+   follows from its weeks alone, so nothing moves once it is drawn. */
+@layer interspan.components {
+.interspan-chart[data-kind="presence"] {
+  display: block;
+  block-size: auto;
+}
+.interspan-chart[data-kind="presence"] > :is(.interspan-chart-values, .interspan-chart-axis) {
+  display: none;
+}
+/* Seven lines of 12 for each week, their gap with them, and 8 between two weeks. */
+.interspan-chart[data-kind="presence"] > .interspan-chart-plot {
+  block-size: calc(var(--interspan-chart-weeks) * (7 * var(--interspan-space-12) + var(--interspan-space-8) - var(--interspan-size-outline)) - var(--interspan-space-8));
+  /* A finger only taps a stretch, so a drag either way is the page's. */
+  touch-action: manipulation;
+}
+/* What a stretch says stands over it, so the days around it stay in view. */
+.interspan-chart[data-kind="presence"] .interspan-chart-tip[data-down] {
+  translate: -50% calc(-100% - var(--interspan-space-16));
+}
+.interspan-presence-day {
+  fill: var(--interspan-color-bg-subtle);
+}
+/* The colors of the dot on a person's picture, see-through as a tag's fill. Away is the paler one, so the two differ with no
+   color at all. The stretch in focus is drawn once more over itself. */
+.interspan-presence-span {
+  fill: color-mix(in oklab, var(--interspan-color-success) 42%, transparent);
+}
+.interspan-presence-span[data-presence="away"] {
+  fill: color-mix(in oklab, var(--interspan-color-warning) 24%, transparent);
+}
+}

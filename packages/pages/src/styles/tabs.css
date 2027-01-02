@@ -54,6 +54,20 @@ a.interspan-tab {
   text-decoration: none;
   white-space: nowrap;
 }
+/* An emoji or a logo in place of the name, in the middle of its count's line. */
+.interspan-tab:has(> .interspan-tab-icon) {
+  display: inline-flex;
+  align-items: center;
+}
+.interspan-tab-icon {
+  display: inline-grid;
+  place-items: center;
+  line-height: 1;
+}
+.interspan-tab-icon > :is(svg, img) {
+  inline-size: var(--interspan-size-icon);
+  block-size: var(--interspan-size-icon);
+}
 .interspan-tab-count {
   margin-inline-start: var(--interspan-space-8);
   color: var(--interspan-color-text-tertiary);

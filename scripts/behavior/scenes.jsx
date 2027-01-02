@@ -2,7 +2,7 @@
 // another component. Written once and built for React and Solid. scripts/measure-behavior.mjs uses each with a real
 // pointer and keyboard, and says what must be true.
 import * as I from "interspan-under-test";
-import { BarChart, ChartPanel, Heatmap, LineChart, RadarChart, Sparkline, Stat, Summary, TopLists } from "interspan-under-test/charts";
+import { BarChart, ChartPanel, Heatmap, LineChart, PresenceMap, RadarChart, Sparkline, Stat, Summary, TopLists } from "interspan-under-test/charts";
 import { mount, once, useValue } from "framework";
 
 const { Button, Checkbox, Command, Dialog, Field, FieldError, Heading, Menu, Nav, OneTimeCode, Page, Picker, PictureCrop, Popover, RadioGroup, Row, Rows, Segmented, Select, Slider, Stack, Steps, Stepper, Switch, Table, Tabs, Text } = I;
@@ -333,6 +333,15 @@ const scenes = {
       <Heatmap label="Empty" by="day" data={[]} />
       <Heatmap label="Week" by="week" data={[{ day: "2026-12-27", value: 9 }, { day: "2026-12-28", value: 4 }, { day: "2026-12-30", value: 1 }, { day: "2026-12-31", value: 0, off: "Away" }]} standard={4} partial onSelect={(row) => tell("week")(row.day)} />
       <Heatmap label="New year" by="day" data={[{ day: "2026-12-30", value: 0, off: "Away" }, { day: "2026-12-31", value: 2, messages: 2, commits: 0, off: "Away" }, { day: "2027-01-01", value: 5, messages: 4, commits: 1 }]} parts={[{ key: "messages", name: "Messages" }, { key: "commits", name: "Commits" }]} partial />
+    </div>;
+  },
+  // Two weeks of stretches: one past midnight, one in the hour the clocks give back, and one of a minute. Then one still loading.
+  presenceMap: () => {
+    const at = (time) => Date.parse(time), span = (start, end, presence = "active") => ({ start: at(start), end: at(end), presence });
+    const data = [span("2026-10-27T10:55:00-07:00", "2026-10-27T11:05:00-07:00"), span("2026-10-27T11:05:00-07:00", "2026-10-27T12:00:00-07:00", "away"), span("2026-10-27T23:30:00-07:00", "2026-10-28T00:30:00-07:00"), span("2026-11-01T01:50:00-07:00", "2026-11-01T01:10:00-08:00"), span("2026-11-02T09:00:00-08:00", "2026-11-02T09:01:00-08:00")];
+    return <div id="presence" style={{ width: "342px" }}>
+      <PresenceMap label="Ada" first="2026-10-26" last="2026-11-04" data={data} timeZone="America/Los_Angeles" />
+      <PresenceMap label="Loading" first="2026-10-26" last="2026-11-04" data={undefined} timeZone="America/Los_Angeles" />
     </div>;
   },
   radar: () => {
@@ -743,6 +752,23 @@ const scenes = {
     const quick = [{ emoji: "a", name: "Ant" }, { emoji: "b", name: "Bee" }];
     return <Menu label="Actions" items={[{ name: "Reply", onSelect: tell("reply") }, { name: "Copy", onSelect: tell("copy") }]}
       reactions={{ quick, groups: [{ label: "All", icon: "a", items: [...quick, { emoji: "c", name: "Cat" }] }], selected: mine(), onChange: (emoji, on) => { tell(emoji)(on); setMine((now) => on ? [...now, emoji] : now.filter((e) => e !== emoji)); } }} />;
+  },
+  whoReacted: () => {
+    const [shown, setShown] = useValue("Ant"), [open, setOpen] = useValue(false);
+    const people = { Ant: ["Ada", "Bo", "Cy", "Di"], Bee: ["Ada"] };
+    const show = (name) => () => { tell("show")(name); setShown(name); setOpen(true); };
+    const list = (names) => <I.InspectorSection><I.List variant="plain" items={names.map((name) => <I.Avatar key={name} name={name} size="small" showName />)} /></I.InspectorSection>;
+    return <>
+      <I.MessageRun role="user" author="Ada">
+        <I.MessageRunItem floatingActions actions={<Menu longPress label="Actions" icon={<svg viewBox="0 0 16 16" />} items={[{ name: "Copy", onSelect: tell("copy") }]} />}
+          reactions={<>
+            <I.MessageReaction emoji="a" name="Ant" users={people.Ant} pressed={false} onChange={tell("ant")} onShowPeople={show("Ant")} />
+            <I.MessageReaction emoji="b" name="Bee" users={people.Bee} pressed={false} disabled onChange={tell("bee")} onShowPeople={show("Bee")} />
+          </>}>Words</I.MessageRunItem>
+      </I.MessageRun>
+      <I.Inspector open={open()} foot title="Reactions" onClose={() => setOpen(false)} views={{ label: "Reactions", value: shown(), onChange: setShown, tabs: [
+        { name: "All", count: 4, content: list(people.Ant) }, { name: "Ant", icon: "a", count: 4, content: list(people.Ant) }, { name: "Bee", icon: "b", count: 1, content: list(people.Bee) }] }} />
+    </>;
   },
   emptyMenu: () => <Menu label="Actions" items={[]} />,
   fingerInList: () => <div style={{ height: "3000px" }}><Picker kind="one" label="Person" hideLabel options={Array.from({ length: 20 }, (_, i) => ({ value: String(i), label: `Person ${i}` }))} value="0" onChange={tell("picked")} /></div>,
