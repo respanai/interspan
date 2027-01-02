@@ -68,11 +68,16 @@ jobs:
           GH_REPO: ${{ github.repository }}
           BASE_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
-          if gh api -X PATCH "repos/$GH_REPO/git/refs/heads/$BASE_BRANCH" -f sha="$GITHUB_SHA" -F force=false --silent; then
-            gh workflow run check.yml --ref "$BASE_BRANCH"
-          else
+          # GitHub can take a while to count checks that have just passed, and refuses the commit until then.
+          for try in $(seq 12); do
+            if gh api -X PATCH "repos/$GH_REPO/git/refs/heads/$BASE_BRANCH" -f sha="$GITHUB_SHA" -F force=false --silent; then
+              gh workflow run check.yml --ref "$BASE_BRANCH"; break
+            fi
             # Anything but a merge that got there first is real.
-            if [ "$(gh api "repos/$GH_REPO/compare/$BASE_BRANCH...$GITHUB_SHA" --jq .status)" = ahead ]; then exit 1; fi
-            echo "$BASE_BRANCH moved on. The release makes a new version commit on top of it."
-          fi
+            if [ "$(gh api "repos/$GH_REPO/compare/$BASE_BRANCH...$GITHUB_SHA" --jq .status)" != ahead ]; then
+              echo "$BASE_BRANCH moved on. The release makes a new version commit on top of it."; break
+            fi
+            if [ "$try" = 12 ]; then exit 1; fi
+            sleep 10
+          done
           gh workflow run release.yml --ref "$BASE_BRANCH"
