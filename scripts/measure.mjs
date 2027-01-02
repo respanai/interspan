@@ -1529,7 +1529,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     eq(at + " a quote stands close over its message", quote.over, 4);
     eq(at + " a quote stays in the column", quote.out, 0);
   }
-  eq(at + " words after a speaker's name", after.length, 8);
+  eq(at + " words after a speaker's name", after.length, 10);
   for (const [i, { gap, off, isUnder }] of after.entries()) {
     // On a phone a long plate goes to a line of its own.
     if (isUnder && width < 640) continue;

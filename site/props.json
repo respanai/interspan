@@ -4576,6 +4576,11 @@
    "doc": "Steps back, as a message that was replaced.",
    "type": "boolean"
   },
+  "mentioned": {
+   "required": false,
+   "doc": "It names the reader: a blue wash with a rule at its start, from edge to edge of the column. Give a message that does a run of its own.",
+   "type": "boolean"
+  },
   "variant": {
    "required": false,
    "doc": "plain is an open conversation; bubble is the same message mirrored to the end, its body on a quiet wash.",

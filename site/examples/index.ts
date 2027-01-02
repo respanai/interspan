@@ -168,6 +168,7 @@ import messagemedia_video from "./messagemedia/video";
 import messagerun_basic from "./messagerun/basic";
 import messagerun_honors from "./messagerun/honors";
 import messagerun_long_press from "./messagerun/long-press";
+import messagerun_mentioned from "./messagerun/mentioned";
 import messagerun_preview from "./messagerun/preview";
 import messagerun_quote from "./messagerun/quote";
 import messagerun_reactions from "./messagerun/reactions";
@@ -490,6 +491,7 @@ export const examples = {
   "messagerun/basic": messagerun_basic,
   "messagerun/honors": messagerun_honors,
   "messagerun/long-press": messagerun_long_press,
+  "messagerun/mentioned": messagerun_mentioned,
   "messagerun/preview": messagerun_preview,
   "messagerun/quote": messagerun_quote,
   "messagerun/reactions": messagerun_reactions,
