@@ -4,6 +4,10 @@
    sets its own gaps. All text is trimmed to its letters, so every gap is the space you see. */
 @layer interspan.components {
 .interspan-inspector {
+  /* The edge its text starts and ends on. */
+  --interspan-inspector-margin: var(--interspan-space-16);
+  /* A message's wash reaches as far. */
+  --interspan-message-bleed: var(--interspan-inspector-margin);
   display: grid;
   min-inline-size: 0;
   grid-template-columns: minmax(0, 1fr);
@@ -37,7 +41,7 @@
   grid-template-columns: minmax(0, 1fr) auto;
   column-gap: var(--interspan-space-16);
   row-gap: var(--interspan-space-12);
-  padding: var(--interspan-space-16);
+  padding: var(--interspan-space-16) var(--interspan-inspector-margin);
   border-block-end: var(--interspan-size-line) solid var(--interspan-color-border);
 }
 .interspan-inspector-head h2 {
@@ -159,7 +163,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--interspan-space-8);
-  padding: var(--interspan-space-16);
+  padding: var(--interspan-space-16) var(--interspan-inspector-margin);
   border-block-start: var(--interspan-size-line) solid var(--interspan-color-border);
 }
 .interspan-inspector-body {
@@ -183,7 +187,7 @@
   flex-direction: column;
   /* Lines 12 apart, their name 16 over them, sections 24 from the hairline: each step out is a larger one. */
   gap: var(--interspan-space-16);
-  padding: var(--interspan-space-24) var(--interspan-space-16);
+  padding: var(--interspan-space-24) var(--interspan-inspector-margin);
   font: var(--interspan-font-body);
   letter-spacing: var(--interspan-tracking-body);
 }
@@ -198,7 +202,7 @@
    as the sections' do, and a section brings its own room. */
 .interspan-inspector-body > .interspan-tabs > .interspan-tabs-list {
   margin-inline: 0;
-  padding-inline: var(--interspan-space-16);
+  padding-inline: var(--interspan-inspector-margin);
   background-position: 0 100%;
   background-size: 100% var(--interspan-size-line);
 }
@@ -239,7 +243,7 @@
 .interspan-inspector[data-views] > .interspan-tabs > .interspan-tabs-list {
   gap: var(--interspan-space-16);
   margin-inline: 0 var(--interspan-size-target);
-  padding-inline: var(--interspan-space-16);
+  padding-inline: var(--interspan-inspector-margin);
   background: none;
 }
 .interspan-inspector[data-views] > .interspan-tabs > .interspan-scroll-frame {
@@ -352,6 +356,15 @@
   letter-spacing: var(--interspan-tracking-label);
 }
 @media (max-width: 639px) {
+  /* It fills a phone's window, so it stands where the page under it does: the same margins, and a head as high as the page's
+     bar with its words on the same line (phone-header.css). */
+  .interspan-inspector:not([data-standing]) {
+    --interspan-inspector-margin: var(--interspan-layout-margin);
+  }
+  .interspan-inspector:not([data-standing], [data-views], [data-foot] > *) > .interspan-inspector-head {
+    padding-block: calc((var(--interspan-size-target) - 1cap) / 2);
+    font: var(--interspan-font-heading);
+  }
   .interspan-inspector-sheet {
     border: 0;
   }

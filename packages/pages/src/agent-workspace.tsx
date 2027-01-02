@@ -2,6 +2,7 @@
 import { useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { AppFrame } from "./app-frame";
 import { Button } from "./button";
+import { giveBack } from "./keyboard";
 import { CommentsRoom } from "./message-comments";
 import { say } from "./words";
 
@@ -67,7 +68,7 @@ export function AgentWorkspace(props: AgentWorkspaceProps) {
       if (target) target.focus({ preventScroll: true });
       else if (panel) { panel.tabIndex = -1; panel.focus({ preventScroll: true }); }
     } else {
-      if (opener.current?.isConnected) opener.current.focus({ preventScroll: true });
+      giveBack(opener.current);
       opener.current = null;
     }
   }, [isOpen]);

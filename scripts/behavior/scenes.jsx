@@ -485,6 +485,23 @@ const scenes = {
     </Dialog>
   ),
   // A chat written in on a phone, with a thread over it.
+  // A chat and the thread over it on a phone: one bar and one pair of edges.
+  phoneBar: () => {
+    const [open, setOpen] = useValue(false);
+    const box = (label) => <I.PromptBox label={label} rows={1} variant="line" value="" onChange={nothing} />;
+    window.openThread = () => setOpen(true);
+    return (
+      <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="screen" header="side" phoneHeader="title" links={[{ name: "Inbox", href: "/inbox" }]}>
+        <I.ChatWorkspace label="Messages" prompt={box("Message")}
+          toolbar={<Heading size="display" title="#general" description="Everyone" actions={<Menu size="small" variant="plain" label="More" icon={<svg viewBox="0 0 16 16" />} items={[{ name: "Mute", onSelect: nothing }]} />} />}
+          inspector={open() ? <I.Inspector title="Thread" tools={<Button size="small" variant="plain" label="Details" icon={<svg viewBox="0 0 16 16" />} onClick={nothing} />} onClose={() => setOpen(false)}>
+            <I.InspectorSection name="Message">{box("Reply")}</I.InspectorSection>
+          </I.Inspector> : undefined}>
+          <Text>Words</Text>
+        </I.ChatWorkspace>
+      </Page>
+    );
+  },
   keyboard: () => {
     const [open, setOpen] = useValue(false);
     window.openThread = () => setOpen(true);
