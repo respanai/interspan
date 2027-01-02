@@ -95,7 +95,7 @@ div.interspan-choice > :is(.interspan-field-hint, .interspan-field-error) {
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
 }
-.interspan-choice-option span {
+.interspan-choice-option span:where(:not(.interspan-after-name, .interspan-after-name *)) {
   max-inline-size: 100%;
   overflow-wrap: anywhere;
   line-height: 1.25;
@@ -108,6 +108,10 @@ div.interspan-choice > :is(.interspan-field-hint, .interspan-field-error) {
   margin-block: calc((1cap - var(--interspan-space-24)) / 2);
   margin-inline-end: var(--interspan-space-8);
   text-box: none;
+}
+.interspan-choice-option > .interspan-after-name {
+  align-self: center;
+  margin-inline-start: var(--interspan-space-8);
 }
 /* A picture is smaller here, so those of two choices, one line apart, don't touch. */
 .interspan-choice-icon .interspan-avatar-mark {

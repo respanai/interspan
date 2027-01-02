@@ -217,6 +217,12 @@
   max-inline-size: 100%;
   max-block-size: 100%;
 }
+/* A face is larger than an icon, and centers over the same room. */
+.interspan-command-icon > .interspan-avatar {
+  max-inline-size: none;
+  max-block-size: none;
+  margin: calc(var(--interspan-space-4) * -1);
+}
 .interspan-command-detail {
   flex: 0 4 auto;
   min-width: 0;

@@ -2,13 +2,24 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.200.0 (2027-01-02)
+## 0.201.0 (2027-01-02)
 
 Who owns it, who edits, who only looks on
 
 - AvatarStack and the `people` of Rows: a person takes a `role`. The owner has a strong ring and stands apart, an editor the plain one, a viewer is faint with a dashed one. The role is said after the name.
 - Rows after marks: a part's mark stands right under the icon its row's title starts with, and its own title under its row's title, so a part brings one new line down the page.
 - The same in `@interspan/solid`.
+
+## 0.200.0 (2027-01-02)
+
+What to know of someone, always right after their name
+
+- `tag` on a page in the contents, a Command item, the account, a Picker option, a Checkbox, a RadioGroup option, a Comment and its replies, a MessageQuote and a MessageThread's last reply: a small tag such as OOO right after the name. The name is cut before the tag is, and no line gets taller.
+- The `by` of Rows and Tiles takes the same `tag`.
+- Rows: `author` names who wrote a thing at the start of the second line, with the tag after the name.
+- Heading: `tag` stands right after the title and stays when a phone cuts the title, where `badges` step out.
+- Avatar: at size profile the `marks` stand beside the name, no longer after the line under it.
+- NameTag: the type they share. The same in `@interspan/solid`.
 
 ## 0.199.0 (2027-01-02)
 
