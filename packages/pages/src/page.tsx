@@ -21,10 +21,11 @@ import { observeAppScroll } from "./page-scroll";
 import { say } from "./words";
 
 /** A page in the contents, or a folder of them that opens and closes. An endpoint's page takes its `method`, shown after the name.
- * A page with `items` holds pages under it, shown while you are on it or one of them. An `icon` (16, drawn in
+ * A page with `items` holds pages under it, shown while you are on it or one of them, or always with `open`, as a channel's
+ * threads. An `icon` (16, drawn in
  * currentColor) leads the name; in an app's sidebar every row of a list keeps the icon's room once one has it. */
 export type NavItem =
-  | { name: string; href: string; actions?: MenuItem[]; onRename?: () => void; rename?: RenameOptions; method?: HttpMethod; icon?: ReactNode; badge?: { label: string; tone: BadgeTone }; items?: NavItem[] }
+  | { name: string; href: string; actions?: MenuItem[]; onRename?: () => void; rename?: RenameOptions; method?: HttpMethod; icon?: ReactNode; badge?: { label: string; tone: BadgeTone }; items?: NavItem[]; open?: true }
   | { name: string; items: NavItem[]; icon?: ReactNode; badge?: { label: string; tone: BadgeTone }; href?: never; method?: never };
 /** A named group of the contents. With `href` its name is a link too, to the group's own page. With `open` and
  * `onOpenChange` its name opens and closes it, and the page keeps which. Closed, it still shows the page you are on and the
@@ -48,7 +49,7 @@ const pagesOf = (items: NavItem[]): string[] =>
 const isKept = (item: NavItem, here: string | undefined): boolean =>
   ["unread", "attention", "warning", "error"].includes(item.badge?.tone ?? "") ||
   (here !== undefined && pagesOf([item]).includes(here)) ||
-  (item.href === undefined && item.items.some((i) => isKept(i, here)));
+  ((item.href === undefined || !!item.open) && !!item.items?.some((i) => isKept(i, here)));
 
 /** Which page in the contents is this one: its own address, else the deepest page whose address it sits under
  * (/docs/gateway/ for /docs/gateway/limits/), so a page left out of the contents still marks where it belongs. */
@@ -212,7 +213,7 @@ function NavTree(props: { id?: string; items: NavItem[]; here: string | undefine
         i.href === undefined ? (
           <NavFolder key={i.name} item={i} here={props.here} isHidden={isHidden(i)} />
         ) : (
-          <NavPage key={i.href} item={i} here={props.here} isHidden={isHidden(i)} />
+          <NavPage key={i.href} item={i} here={props.here} isHidden={isHidden(i)} isClosed={props.isClosed} />
         ),
       )}
     </ul>
@@ -242,7 +243,7 @@ function navContext(event: { currentTarget: HTMLElement; preventDefault: () => v
   if (button.getAttribute("aria-expanded") !== "true") button.click();
 }
 
-function NavPage(props: { item: Extract<NavItem, { href: string }>; here: string | undefined; isHidden: boolean }) {
+function NavPage(props: { item: Extract<NavItem, { href: string }>; here: string | undefined; isHidden: boolean; isClosed?: boolean }) {
   const i = props.item;
   const row = useRef<HTMLLIElement>(null);
   const [editing, setEditing] = useState(false);
@@ -258,7 +259,7 @@ function NavPage(props: { item: Extract<NavItem, { href: string }>; here: string
       if (document.activeElement === document.body) row.current?.querySelector<HTMLAnchorElement>(":scope > a")?.focus({ preventScroll: true });
     });
   };
-  const isOpen = i.items !== undefined && props.here !== undefined && pagesOf([i]).includes(props.here);
+  const holdsHere = i.items !== undefined && props.here !== undefined && pagesOf([i]).includes(props.here);
   return (
     <li ref={row} hidden={props.isHidden} data-actions={actions?.length ? "" : undefined}>
       {editing && i.rename ? <>
@@ -288,7 +289,7 @@ function NavPage(props: { item: Extract<NavItem, { href: string }>; here: string
           data-icon={flag(!!i.icon)}
           data-method={i.method ? "" : undefined}
           data-badge={i.badge ? "" : undefined}
-          data-holds={isOpen && i.href !== props.here ? "" : undefined}
+          data-holds={holdsHere && i.href !== props.here ? "" : undefined}
         >
           {i.icon ? <span className="interspan-nav-icon" aria-hidden="true">{i.icon}</span> : null}
           {i.method || i.icon || i.badge ? <span>{i.name}</span> : i.name}
@@ -297,9 +298,9 @@ function NavPage(props: { item: Extract<NavItem, { href: string }>; here: string
         </Anchor>
         {actions?.length ? <NavActions name={i.name} items={actions} /> : null}
       </>}
-      {isOpen && i.items ? (
+      {(i.open || holdsHere) && i.items?.length ? (
         <div className="interspan-nav-sub" data-icon={flag(!!i.icon)}>
-          <NavTree items={i.items} here={props.here} />
+          <NavTree items={i.items} here={props.here} isClosed={i.open && props.isClosed} />
         </div>
       ) : null}
     </li>

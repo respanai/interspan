@@ -134,6 +134,7 @@ export default function Page() {
             ["groups[].actions", "A menu for the group itself, such as Rename and Delete. Opened with the ellipsis, right click or Shift F10."],
             ["groups[].open, onOpenChange", "The group’s name opens and closes it, and the page keeps which. Closed, it still shows the page you are on and pages with an unread, attention, warning or error badge. Not with href."],
             ["items[].name, href", "The page", "Required"],
+            ["items[].items, open", "Pages under a page, shown while you are on it or one of them. open keeps them in view from everywhere, such as a channel’s threads; a closed group leaves the unread ones."],
             ["items[].method", "An endpoint’s method, after its name in its own color"],
             ["items[].badge", "label and tone: a status beside the name"],
             ["items[].actions", "A menu, opened with the ellipsis, right click or Shift F10"],
