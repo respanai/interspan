@@ -165,7 +165,8 @@
     inset-inline: calc(var(--interspan-space-8) * -1);
     block-size: var(--interspan-size-target);
   }
-  /* A message's whole line answers a finger, also under the picture, in the page's margin and halfway to the next one. */
+  /* A message's whole line answers a finger, also under the picture, in the margin beside it and halfway to the next one. It
+     stays inside that margin: past it, what scrolls the messages would also slide sideways. */
   .interspan-message-run[data-long-press-area] {
     position: relative;
     isolation: isolate;
@@ -174,7 +175,7 @@
     content: "";
     position: absolute;
     z-index: -1;
-    inset: calc(var(--interspan-space-12) * -1) calc(var(--interspan-layout-margin) * -1);
+    inset: calc(var(--interspan-space-12) * -1) calc(-1 * var(--interspan-message-bleed, var(--interspan-space-16)));
   }
   .interspan-message-run[data-pressed]::after {
     content: "";
