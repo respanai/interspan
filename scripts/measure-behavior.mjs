@@ -1630,6 +1630,97 @@ const uses = {
     await is("A tap still picks", (it) => it, "picked 19", await phone.evaluate(() => window.told.join()));
     await phone.context().close();
   },
+  async endlessCalendar(p, is) {
+    const phone = await (await p.context().browser().newContext({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true, reducedMotion: "reduce" })).newPage();
+    await phone.goto(p.url());
+    await phone.evaluate(() => window.show("endlessCalendar"));
+    const list = phone.locator(".interspan-endless"), title = phone.locator("h1"), cdp = await phone.context().newCDPSession(phone);
+    await list.waitFor();
+    const see = (wanted) => phone.waitForFunction((text) => document.querySelector("h1").textContent === text, wanted).then(() => wanted, async () => await title.textContent());
+    /** The days in view from the top, and how far the first is over it. */
+    const top = () => list.evaluate((el) => { const edge = el.getBoundingClientRect().top; const row = [...el.querySelectorAll(".interspan-endless-row")].find((one) => one.getBoundingClientRect().bottom > edge + 1); return [(row.querySelector("time") ?? row.querySelector("h2")).textContent, Math.round(row.getBoundingClientRect().top - edge)].join(); });
+    const scroll = (by, speed = 800) => cdp.send("Input.synthesizeScrollGesture", { x: 195, y: by < 0 ? 600 : 200, yDistance: by, speed });
+    /** Keeps the worst of every frame: rows that do not touch each other, rows that moved against what is scrolled, and room without a row. */
+    const watch = () => list.evaluate((el) => {
+      const worst = (window.worst = { gap: 0, moved: 0, bare: 0 }), places = new Map();
+      const look = () => {
+        const box = el.getBoundingClientRect(), rows = [...el.querySelectorAll(".interspan-endless-row")].map((one) => [one.style.getPropertyValue("--interspan-endless-at"), one.getBoundingClientRect()]);
+        rows.forEach(([at, r], i) => {
+          const place = r.top - box.top + el.scrollTop;
+          worst.moved = Math.max(worst.moved, Math.abs(place - (places.get(at) ?? place)));
+          places.set(at, place);
+          if (i) worst.gap = Math.max(worst.gap, Math.abs(r.top - rows[i - 1][1].bottom));
+        });
+        worst.bare = Math.max(worst.bare, rows[0][1].top - box.top, box.bottom - rows.at(-1)[1].bottom);
+        window.looking = requestAnimationFrame(look);
+      };
+      look();
+    });
+    const held = () => phone.evaluate(() => Object.values(window.worst).every((n) => n <= 1) || JSON.stringify(window.worst));
+    await is("It opens on the month's first week", (it) => it, "28,0", await top());
+    const tall = () => list.evaluate((el) => [...new Set([...el.querySelectorAll(".interspan-endless-row")].map((one) => Math.round(one.getBoundingClientRect().height * 2)))].length);
+    await is("Every week is as tall", (it) => it, 1, await tall());
+    await watch();
+    await scroll(-130);
+    const between = await top();
+    await phone.waitForTimeout(300);
+    await is("It rests where the finger left it", (it) => it, true, between === (await top()) && !between.endsWith(",0"));
+    await is("In the same month the title stays", (it) => it, "2027-01", await title.textContent());
+    await phone.getByRole("button", { name: "Today" }).tap();
+    await phone.waitForTimeout(300);
+    await is("Today brings its first week back", (it) => it, "28,0", await top());
+    await scroll(-450);
+    await is("The title follows", (it) => it, "2027-02", await see("2027-02"));
+    for (let i = 0; i < 8; i++) await scroll(-500, 6000);
+    await is("Months on, no week has moved and none was missing", (it) => it, true, await held());
+    for (let i = 0; i < 20; i++) await scroll(500, 6000);
+    await is("And the same back into the year before", (it) => it, "true 2026", `${await held()} ${(await title.textContent()).slice(0, 4)}`);
+    await phone.getByRole("button", { name: "Today" }).tap();
+    await see("2027-01");
+    await is("Today comes back from there", (it) => it, "28,0", await top());
+    await phone.evaluate(() => (window.told.length = 0));
+    await phone.locator('[data-day="2027-01-20"]').tap();
+    await is("A tap opens the day", (it) => it, "day 2027-01-20", await phone.evaluate(() => window.told.join()));
+    await scroll(-450);
+    await see("2027-02");
+    const middle = async (day) => { const r = await phone.locator(`[data-day="${day}"]`).boundingBox(); return { x: r.x + r.width / 2, y: r.y + 14 + 24 }; };
+    const finger = (type, at) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: at ? [at] : [] });
+    await phone.evaluate(() => (window.told.length = 0));
+    await finger("touchStart", await middle("2027-02-17"));
+    await phone.locator("[data-held]").first().waitFor();
+    await finger("touchMove", await middle("2027-02-09"));
+    await finger("touchEnd");
+    await is("A finger that rests moves an entry in a month scrolled to", (it) => it, "move demo 2027-02-09 2027-02-09", await phone.evaluate(() => window.told.join()));
+    await phone.setViewportSize({ width: 390, height: 700 });
+    await phone.getByRole("button", { name: "Today" }).tap();
+    await phone.waitForTimeout(200);
+    await phone.setViewportSize({ width: 390, height: 820 });
+    await phone.waitForTimeout(200);
+    await is("The view keeps its place as the window changes", (it) => it, "28,0", await top());
+    await phone.evaluate(() => { cancelAnimationFrame(window.looking); window.calendar.year(true); });
+    await phone.locator(".interspan-years").waitFor();
+    const january = () => list.evaluate((el) => Math.round(el.querySelector('[aria-label="2027"] > button').getBoundingClientRect().top - el.getBoundingClientRect().top));
+    const inset = await january();
+    await is("The year opens on its months, its own name out of view", (it) => it, true, inset >= 0 && inset < 20);
+    await watch();
+    await scroll(-300);
+    await is("The next year comes up with its name, and the title waits for it", (it) => it, "2027 true", `${await title.textContent()} ${await list.evaluate((el) => { const r = [...el.querySelectorAll("h2")].find((one) => one.textContent === "2028").getBoundingClientRect(); return r.top > el.getBoundingClientRect().top && r.bottom < el.getBoundingClientRect().bottom; })}`);
+    await scroll(-500);
+    await is("Past it, the title takes it over", (it) => it, "2028", await see("2028"));
+    for (let i = 0; i < 6; i++) await scroll(-500, 6000);
+    await is("Years on, none has moved and none was missing", (it) => it, true, await held());
+    await phone.getByRole("button", { name: "Today" }).tap();
+    await see("2027");
+    await is("Today comes back to this year", (it) => it, inset, await january());
+    await phone.context().close();
+    await p.setViewportSize({ width: 1440, height: 900 });
+    await p.evaluate(() => window.calendar.year(true));
+    await p.locator(".interspan-years").hover();
+    await p.mouse.wheel(0, 900);
+    await is("On a laptop the wheel scrolls on into the next year", () => document.querySelector("h1").textContent, "2028");
+    await p.getByRole("group", { name: "2028" }).getByRole("button", { name: /^March/ }).click();
+    await is("A month opens, and a laptop's stands alone", () => [document.querySelector("h1").textContent, document.querySelectorAll(".interspan-month-week").length].join(), "2028-03,6");
+  },
   async accountMenu(p, is) {
     await p.setViewportSize({ width: 390, height: 800 });
     await p.locator(".interspan-header-menu").click();

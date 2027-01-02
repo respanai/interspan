@@ -10,7 +10,7 @@
   letter-spacing: var(--interspan-tracking-label);
 }
 /* In an AppFrame the month takes the whole canvas, down to its foot. */
-.interspan-app-frame-work:has(> :is(.interspan-month, .interspan-year-turned)) {
+.interspan-app-frame-work:has(> :is(.interspan-month, .interspan-years)) {
   box-sizing: border-box;
   min-block-size: 100%;
   align-content: stretch;
@@ -34,7 +34,10 @@
   flex: 1 0 var(--interspan-space-104);
   min-block-size: 0;
   overflow: clip;
-  grid-template-rows: calc(var(--interspan-space-24) + var(--interspan-space-8)) repeat(var(--interspan-month-lines), auto) minmax(0, 1fr);
+  grid-template-rows: calc(var(--interspan-space-24) + var(--interspan-space-8)) repeat(
+      var(--interspan-month-lines),
+      auto
+    ) minmax(0, 1fr);
   border-block-start: var(--interspan-size-line) solid var(--interspan-color-border);
 }
 .interspan-month-day {
@@ -123,15 +126,27 @@
 }
 .interspan-month-event[data-tone="success"] {
   color: color-mix(in oklab, var(--interspan-color-success) 68%, var(--interspan-color-text));
-  background: color-mix(in oklab, var(--interspan-color-success) var(--interspan-month-tint, 12%), var(--interspan-color-bg));
+  background: color-mix(
+    in oklab,
+    var(--interspan-color-success) var(--interspan-month-tint, 12%),
+    var(--interspan-color-bg)
+  );
 }
 .interspan-month-event[data-tone="warning"] {
   color: color-mix(in oklab, var(--interspan-color-warning) 52%, var(--interspan-color-text));
-  background: color-mix(in oklab, var(--interspan-color-warning) var(--interspan-month-tint, 14%), var(--interspan-color-bg));
+  background: color-mix(
+    in oklab,
+    var(--interspan-color-warning) var(--interspan-month-tint, 14%),
+    var(--interspan-color-bg)
+  );
 }
 .interspan-month-event[data-tone="error"] {
   color: color-mix(in oklab, var(--interspan-color-error) 72%, var(--interspan-color-text));
-  background: color-mix(in oklab, var(--interspan-color-error) var(--interspan-month-tint, 12%), var(--interspan-color-bg));
+  background: color-mix(
+    in oklab,
+    var(--interspan-color-error) var(--interspan-month-tint, 12%),
+    var(--interspan-color-bg)
+  );
 }
 .interspan-month-event[aria-current] {
   --interspan-month-tint: 26%;
@@ -217,7 +232,16 @@
 /* A year: four months beside each other, and two on a phone, each with room for six weeks. */
 .interspan-year {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(calc(var(--interspan-space-104) + var(--interspan-space-40)), (100% - 3 * var(--interspan-space-24)) / 4)), 1fr));
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(
+      min(
+        100%,
+        max(calc(var(--interspan-space-104) + var(--interspan-space-40)), (100% - 3 * var(--interspan-space-24)) / 4)
+      ),
+      1fr
+    )
+  );
   gap: var(--interspan-space-16) var(--interspan-space-24);
   padding-block: var(--interspan-space-16);
   font: var(--interspan-font-label);
@@ -287,7 +311,7 @@
   }
 }
 /* A seventh of a phone: small words, cut where the day ends rather than with dots that would take a letter. No lines
-   between the days, which would take more, and the numbers stand in the middle. */
+ between the days, which would take more, and the numbers stand in the middle. */
 @container month (max-width: 479px) {
   .interspan-month-names {
     padding-block: var(--interspan-space-8);
@@ -333,6 +357,17 @@
   .interspan-month-week .interspan-month-title {
     -webkit-line-clamp: var(--interspan-month-words, 3);
   }
+  /* On one day the words go on under the picture: beside it, three letters would already break. */
+  .interspan-month-week .interspan-month-event:not([data-long]) > .interspan-month-icon:has(> .interspan-avatar) {
+    position: absolute;
+  }
+  .interspan-month-week
+    .interspan-month-event:not([data-long])
+    > .interspan-month-icon:has(> .interspan-avatar)
+    + .interspan-month-words
+    > .interspan-month-title {
+    text-indent: calc(1lh + var(--interspan-space-4) / 2);
+  }
   .interspan-month-week[data-words="1"] .interspan-month-title {
     display: block;
     white-space: nowrap;
@@ -347,43 +382,56 @@
     display: none;
   }
 }
-/* On a phone a finger turns the months, which stand over each other as tall as the room they have. */
-.interspan-month[data-phone],
-.interspan-year-turned {
+/* Weeks and years that scroll on without an end. Each row has its place by its number, and as the rows near the view are
+ drawn and dropped no other moves. Sizes in cqb are shares of the view. */
+.interspan-month[data-phone] {
   -webkit-touch-callout: none;
   -webkit-user-select: none;
   user-select: none;
 }
-.interspan-year-turned {
+.interspan-years {
   display: flex;
   flex-direction: column;
+  min-inline-size: 0;
 }
-.interspan-month-pages {
+.interspan-endless {
+  container-type: size;
   flex: 1 0 calc(var(--interspan-space-104) * 6);
   overflow: hidden auto;
   overscroll-behavior: contain;
-  scroll-snap-type: y mandatory;
   overflow-anchor: none;
   scrollbar-width: none;
 }
-.interspan-app-frame[data-fit="window"] .interspan-month-pages {
+.interspan-app-frame[data-fit="window"] .interspan-endless {
   flex: 1 1 0;
   min-block-size: 0;
 }
-.interspan-month-pages::-webkit-scrollbar {
+.interspan-endless::-webkit-scrollbar {
   display: none;
 }
-.interspan-month-page {
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-  block-size: 100%;
-  overflow: clip;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
+.interspan-endless > div {
+  position: relative;
+  block-size: calc(var(--interspan-endless-size) * var(--interspan-endless-row));
 }
-.interspan-month-page > .interspan-month-week {
-  flex: 1 1 0;
+.interspan-endless-row {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(var(--interspan-endless-at) * var(--interspan-endless-row));
+}
+.interspan-endless-row > .interspan-month-week {
+  block-size: calc(100cqb / 6);
+}
+/* Where a month begins among the weeks. */
+.interspan-endless time[datetime$="-01"] {
+  font-weight: var(--interspan-font-weight-strong);
+}
+.interspan-year-heading {
+  margin: 0;
+  padding-block: var(--interspan-space-24) 0;
+  padding-inline-start: var(--interspan-space-8);
+  font: var(--interspan-font-title);
+  letter-spacing: var(--interspan-tracking-title);
+  font-variant-numeric: tabular-nums;
 }
 /* What a resting finger has taken hold of. */
 .interspan-month-event[data-held] {
@@ -391,29 +439,35 @@
   outline-offset: calc(var(--interspan-size-outline) * -1);
 }
 /* A whole year on a phone: three months beside each other, as many lines as share its height. */
-.interspan-month-page > .interspan-year {
-  flex: 1;
-  grid-template: repeat(4, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
-  gap: var(--interspan-space-8) var(--interspan-space-16);
-  padding-block: var(--interspan-space-8);
-}
-.interspan-month-page .interspan-year-month {
-  grid-template-rows: auto minmax(0, 1fr);
-  align-content: stretch;
-  gap: var(--interspan-space-4);
-  padding: 0;
-}
-.interspan-month-page .interspan-year-name {
-  padding: 0;
-  font-size: var(--interspan-text-body);
-}
-.interspan-month-page .interspan-year-month[aria-current] > .interspan-year-name {
-  font-weight: var(--interspan-font-weight-unread);
-}
-.interspan-month-page .interspan-year-days {
-  grid-template-rows: repeat(6, minmax(0, 1fr));
-  row-gap: calc(var(--interspan-space-4) / 4);
-  font-size: calc(var(--interspan-text-small) * 0.8);
-  line-height: 1;
+@media (max-width: 639px) {
+  .interspan-year-heading {
+    padding-inline-start: 0;
+  }
+  .interspan-endless-row > .interspan-year {
+    box-sizing: border-box;
+    block-size: 100cqb;
+    grid-template: repeat(4, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+    gap: var(--interspan-space-8) var(--interspan-space-16);
+    padding-block: var(--interspan-space-8);
+  }
+  .interspan-endless-row .interspan-year-month {
+    grid-template-rows: auto minmax(0, 1fr);
+    align-content: stretch;
+    gap: var(--interspan-space-4);
+    padding: 0;
+  }
+  .interspan-endless-row .interspan-year-name {
+    padding: 0;
+    font-size: var(--interspan-text-body);
+  }
+  .interspan-endless-row .interspan-year-month[aria-current] > .interspan-year-name {
+    font-weight: var(--interspan-font-weight-unread);
+  }
+  .interspan-endless-row .interspan-year-days {
+    grid-template-rows: repeat(6, minmax(0, 1fr));
+    row-gap: calc(var(--interspan-space-4) / 4);
+    font-size: calc(var(--interspan-text-small) * 0.8);
+    line-height: 1;
+  }
 }
 }

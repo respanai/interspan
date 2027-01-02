@@ -582,6 +582,7 @@
       "files": [
         "month-calendar.tsx",
         "month.ts",
+        "endless.ts",
         "long-press.ts",
         "styles/month-calendar.css"
       ],
