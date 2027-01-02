@@ -2,6 +2,16 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.201.0 (2027-01-02)
+
+A main place says how much is new there
+
+- Avatar: with a `description`, `marks` stand on the name's line with the description under them, as in a table's row on a phone. Before they stood beside both lines.
+- Page, Header: a link in `links` takes `unread`, a count. In a sidebar or a menu its name is bold, and the count and the unread mark end the row, in the column of the other rows' marks.
+- The same in `@interspan/solid`.
+- Charts by the hour and the Heatmap's week of hours say 2:00 PM in place of 14:00, and 2 PM on an axis, as Time and Picker do. A language that counts to 24 keeps 14:00.
+- ContextMenu and Table: a finger that lifts after a long press no longer picks what the sheet has under it. The same in `@interspan/solid`.
+
 ## 0.200.0 (2027-01-02)
 
 What to know of someone, always right after their name
