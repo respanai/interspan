@@ -45,7 +45,7 @@ const pagesOf = (items: NavItem[]): string[] =>
 
 /** Whether a page stays in view while its group is closed: it is the one you are on, or something in it waits for you. */
 const isKept = (item: NavItem, here: string | undefined): boolean =>
-  ["unread", "warning", "error"].includes(item.badge?.tone ?? "") ||
+  ["unread", "attention", "warning", "error"].includes(item.badge?.tone ?? "") ||
   (here !== undefined && pagesOf([item]).includes(here)) ||
   (item.href === undefined && item.items.some((i) => isKept(i, here)));
 
