@@ -822,6 +822,14 @@ const uses = {
       return Math.abs(middle(".interspan-rows-brand > *") - middle(".interspan-rows-text")) <= 1;
     }), true);
   },
+  async stackedLimits(p, is) {
+    await is("Limits without room go under the titles", () => document.querySelectorAll(".interspan-rows[data-stacked]").length, 1);
+    await is("Their bars start on the titles' edge", () => [...document.querySelectorAll(".interspan-rows-meter-bar")].map((bar) => Math.round(bar.getBoundingClientRect().left - bar.closest("li").querySelector(".interspan-rows-title").getBoundingClientRect().left)).join(), "0,0,0");
+    await is("A row without a limit is as high as the others", () => new Set([...document.querySelectorAll(".interspan-rows li")].map((li) => Math.round(li.getBoundingClientRect().height))).size, 1);
+    await p.evaluate(() => { document.querySelector(".interspan-rows").parentElement.style.width = "900px"; });
+    await p.waitForFunction(() => !document.querySelector(".interspan-rows[data-stacked]"));
+    await is("With room they stand at the rows' end again", () => [...document.querySelectorAll(".interspan-rows-meter")].every((meter) => Math.abs(meter.getBoundingClientRect().right - meter.closest(".interspan-rows-body").getBoundingClientRect().right) < 0.5), true);
+  },
   async tabLinks(p, is) {
     const isWhole = () => {
       const row = document.querySelector(".interspan-tabs-list").getBoundingClientRect();

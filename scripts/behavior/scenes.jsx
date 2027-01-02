@@ -918,6 +918,15 @@ const scenes = {
       </div>
     );
   },
+  /** Limits whose names are of every length, in a row too narrow for them, and a row without one. */
+  stackedLimits: () => (
+    <div style={{ padding: "24px", width: "240px" }}>
+      <Rows
+        label="Accounts"
+        items={["Weekly", "Claude and GPT, weekly", undefined, "5-hour"].map((label, i) => ({ id: String(i), title: "An account's name", status: { label: i === 2 ? "Needs sign-in" : "Ready", tone: "neutral" }, icon: <svg />, onOpen: nothing, ...(label && { meter: { label, value: 0.4 } }) }))}
+      />
+    </div>
+  ),
   // A calendar that scrolls on without an end, with the title and Today of its page.
   endlessCalendar() {
     const [at, setAt] = useValue({ month: "2027-01", returns: 0 });
