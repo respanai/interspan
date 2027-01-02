@@ -2,6 +2,15 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.231.0 (2027-01-02)
+
+Two people side by side
+
+- RadarChart: `against`, someone else's shape in place of the dashed hexagon.
+- Versus: the same things measured of two people, their bars meeting in the middle.
+- NextLevel: where a level stands, the next one, and what takes it there.
+- The same in `@interspan/solid`.
+
 ## 0.230.0 (2027-01-02)
 
 When someone is at work
