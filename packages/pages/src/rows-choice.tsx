@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useLayoutEffect, useRef, type KeyboardEvent, type PointerEvent, type ReactNode, type RefObject } from "react";
 import { flag } from "./flag";
-import { Badge, StatusMark, type BadgeTone, type StatusTone } from "./badge";
+import { AfterName, Badge, StatusMark, type BadgeTone, type NameTag, type StatusTone } from "./badge";
 import type { StatusIconName } from "./status-icons";
 import { Avatar } from "./avatar";
 import { AvatarFaces, type AvatarStackPerson } from "./avatar-stack";
@@ -39,8 +39,10 @@ type RowLine = {
   description?: string;
   /** @deprecated Use `description`. */
   detail?: string;
+  /** Who wrote it, where the title is not their name: before the description on the second line. */
+  author?: { name: string; tag?: NameTag };
   /** Whose it is, by picture and name before the trail. */
-  by?: { name: string; src?: string };
+  by?: { name: string; src?: string; tag?: NameTag };
   /** Who is in it, as faces alone, in the place of `by`: whose it is first. `label` stands before their names in the title and
    * read out: "In this chat:". */
   people?: { label: string; list: AvatarStackPerson[] };
@@ -54,7 +56,7 @@ type RowLine = {
   kind?: { icon: ReactNode; label: string };
   /** A tag right after the title, for what to know of it before opening it: Out of office, Private. An `across` list, which has
    * columns of its own, shows it by the trail. */
-  tag?: { tone: StatusTone; label: string };
+  tag?: NameTag;
   /** A tag beside the trail. For how a thing stands use `status`. Unread sits by the title instead, after the tag. */
   badge?: { tone: BadgeTone; label: string };
 };
@@ -280,11 +282,17 @@ function Line(props: { item: RowLine; rails: Rail[]; hasBrands: boolean; hasStat
           ) : (
             <span className="interspan-rows-title">{item.title}</span>
           )}
-          {description ? <span className="interspan-rows-detail">{description}</span> : null}
+          {item.author ? (
+            <span className="interspan-rows-detail" data-author="">
+              <span>{item.author.name}</span>
+              <AfterName tag={item.author.tag} />
+              {description ? <span>{description}</span> : null}
+            </span>
+          ) : description ? <span className="interspan-rows-detail">{description}</span> : null}
         </span>
         {item.trail === undefined && !item.by && !item.people?.list.length && !item.meter && !badge ? null : (
           <span className="interspan-rows-end">
-            {item.by ? <Avatar {...item.by} showName /> : null}
+            {item.by ? <Avatar name={item.by.name} src={item.by.src} showName marks={<AfterName tag={item.by.tag} />} /> : null}
             {item.people?.list.length ? <AvatarFaces people={item.people.list} label={item.people.label} /> : null}
             {item.trail === undefined ? null : (
               <span className="interspan-rows-trail">{typeof item.trail === "number" ? item.trail.toLocaleString("en-US") : item.trail}</span>
@@ -335,7 +343,7 @@ function AcrossLine(props: { item: RowOpen }) {
         {item.tag ? <Badge tone={item.tag.tone}>{item.tag.label}</Badge> : null}
         {item.badge && !unread ? <Badge tone={item.badge.tone}>{item.badge.label}</Badge> : null}
         {item.status ? <RowStatus {...item.status} /> : null}
-        {item.by ? <Avatar {...item.by} showName /> : null}
+        {item.by ? <Avatar name={item.by.name} src={item.by.src} showName marks={<AfterName tag={item.by.tag} />} /> : null}
         {item.people?.list.length ? <AvatarFaces people={item.people.list} label={item.people.label} /> : null}
         {typeof item.trail === "number" ? item.trail.toLocaleString("en-US") : item.trail}
       </span>

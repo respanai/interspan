@@ -1,7 +1,7 @@
 import { Show } from "solid-js";
 import { Keyed } from "./keyed";
 import { Avatar } from "./avatar";
-import { Badge, type BadgeTone } from "./badge";
+import { AfterName, Badge, type BadgeTone, type NameTag } from "./badge";
 import type { FigureRatio } from "./figure";
 import { flag } from "./flag";
 import { Image } from "./image";
@@ -15,7 +15,7 @@ export type TileItem = {
   /** What goes with the title: a client, a year, a category. */
   meta?: string;
   /** Whose it is, by picture and name before the meta. */
-  by?: { name: string; src?: string };
+  by?: { name: string; src?: string; tag?: NameTag };
   /** A tag that ends the title's line: a state, a kind. */
   badge?: { tone: BadgeTone; label: string };
 };
@@ -61,7 +61,7 @@ export function Tiles(props: {
               </span>
               <Show when={item().meta || item().by}>
                 <span class="interspan-tiles-meta" data-by={flag(item().by !== undefined)}>
-                  <Show when={item().by}>{(by) => <Avatar name={by().name} src={by().src} showName />}</Show>
+                  <Show when={item().by}>{(by) => <Avatar name={by().name} src={by().src} showName marks={<AfterName tag={by().tag} />} />}</Show>
                   {item().meta}
                 </span>
               </Show>
