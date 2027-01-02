@@ -1370,7 +1370,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
       hasGround: ground.content !== "none", ground: red(ground.backgroundColor), ink: red(text.color), isOneColor: getComputedStyle(el.querySelector("path")).fill === text.color,
     };
   }));
-  eq(at + " honors shown", honors.length, 10);
+  eq(at + " honors shown", honors.length, 11);
   for (const [i, honor] of honors.entries()) {
     const it = `${at} honor ${i}`;
     const unit = honor.size !== "large" ? 1 : width >= 640 ? 2 : honor.room >= 320 ? 1.5 : 1;
