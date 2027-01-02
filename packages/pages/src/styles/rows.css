@@ -402,6 +402,8 @@
 }
 .interspan-rows-head > .interspan-rows-title {
   flex: 0 1 auto;
+  /* The row's line is the title's, also after an icon, so a status stands level with the words. */
+  align-self: baseline;
 }
 .interspan-rows-head > .interspan-badge {
   flex: none;

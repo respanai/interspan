@@ -1056,6 +1056,10 @@ for (const width of [1100, 1440, 1920]) {
     const title = row.querySelector(".interspan-rows-title").getBoundingClientRect();
     return Math.abs(row.querySelector(".interspan-rows-turn").getBoundingClientRect().bottom - (title.top + title.height / 2));
   }))), 0, 1);
+  eq("A mark stands level with its title", await p.locator('.interspan-rows[data-status="marks"] li:has(.interspan-rows-kind)').evaluateAll((rows) => Math.max(...rows.map((row) => {
+    const [mark, title] = [".interspan-rows-status svg", ".interspan-rows-title"].map((name) => row.querySelector(name)).map((el) => { const at = el.getBoundingClientRect(); return at.top + at.height / 2; });
+    return Math.abs(mark - title);
+  }))), 0);
   eq("A part's mark stands under its row's kind, and its own kind under its row's title", await p.locator('.interspan-rows[data-status="marks"] li:has([data-level])').evaluate((part) => {
     const box = (row, name) => row.querySelector(name).getBoundingClientRect(), middle = (at) => at.left + at.width / 2, over = part.previousElementSibling;
     return Math.max(Math.abs(middle(box(part, ".interspan-rows-status svg")) - middle(box(over, ".interspan-rows-kind svg"))), Math.abs(box(part, ".interspan-rows-kind svg").left - box(over, ".interspan-rows-title").left));
@@ -1384,18 +1388,18 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     eq(`${at} decoration ${i} off the middle`, art.off, 0);
     eq(`${at} decoration ${i} takes no room`, art.same, 1);
   }
-  // Faces in a stack step by 16 and part by a line, and the count follows them.
+  // Faces in a stack step by 16 and part by a line, and the count follows them. An owner stands 4 apart from the rest.
   const stacks = await p.evaluate(() => [...document.querySelectorAll(".interspan-avatar-stack")].filter((el) => el.checkVisibility()).map((el) => {
     const faces = [...el.querySelectorAll(".interspan-avatar-mark")].map((mark) => mark.getBoundingClientRect());
     return { faces: faces.length, width: faces[0].width, steps: faces.slice(1).map((face, i) => face.x - faces[i].x), more: el.querySelector(".interspan-avatar-stack-more")?.textContent ?? "", label: el.getAttribute("aria-label") };
   }));
-  eq(at + " stacks shown", stacks.length, 2);
+  eq(at + " stacks shown", stacks.length, 3);
   for (const [i, stack] of stacks.entries()) {
-    eq(`${at} stack ${i} faces`, stack.faces, [3, 5][i]);
+    eq(`${at} stack ${i} faces`, stack.faces, [3, 5, 5][i]);
     eq(`${at} stack ${i} face`, stack.width, 20);
-    for (const step of stack.steps) eq(`${at} stack ${i} step`, step, 16);
-    eq(`${at} stack ${i} count`, Number(stack.more === ["", "+2"][i]), 1);
-    eq(`${at} stack ${i} names everyone`, stack.label.split(", ").length, [3, 7][i]);
+    for (const [n, step] of stack.steps.entries()) eq(`${at} stack ${i} step ${n}`, step, i === 2 && n === 0 ? 24 : 16);
+    eq(`${at} stack ${i} count`, Number(stack.more === ["", "+2", ""][i]), 1);
+    eq(`${at} stack ${i} names everyone`, stack.label.split(", ").length, [3, 7, 5][i]);
   }
   // A banner fills its width with whole cells of 2.5, and the picture stands 64 over its edge.
   await p.goto(base + "/pages/profile-banner/");
