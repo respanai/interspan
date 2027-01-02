@@ -4,7 +4,7 @@ import { initialsOf } from "./initials";
 import { Tooltip } from "./tooltip";
 import { say } from "./words";
 
-/** What they may do, when it differs: the owner has a strong ring and stands apart, an editor the plain one, a viewer is faint
+/** What they may do, when it differs: the owner has a quiet gray ring and stands apart, an editor the plain one, a viewer is faint
  * with a dashed one. Said after the name. */
 export type AvatarStackRole = "owner" | "editor" | "viewer";
 export type AvatarStackPerson = { name: string; src?: string; kind?: AvatarKind; role?: AvatarStackRole };

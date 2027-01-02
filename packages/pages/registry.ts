@@ -71,7 +71,7 @@ export const registry = {
   "month-calendar": { files: ["month-calendar.tsx", "month.ts", "long-press.ts", "styles/month-calendar.css"], needs: ["popover"] },
   "issue-key": { files: ["issue-key.tsx", "priorities.ts", "styles/issue-key.css"] },
   "work-board": { files: ["work-board.tsx", "work.ts", "styles/work-board.css"], needs: ["issue-key", "avatar", "status-icon", "button", "menu", "provider-logo", "scroll-area"] },
-  rows: { files: ["rows.tsx", "rows-choice.tsx", "styles/rows.css"], needs: ["issue-key", "link", "badge", "status-icon", "brand-mark", "avatar", "avatar-stack", "button", "tooltip", "menu"] },
+  rows: { files: ["rows.tsx", "rows-choice.tsx", "rows-line.ts", "styles/rows.css"], needs: ["issue-key", "link", "badge", "status-icon", "brand-mark", "avatar", "avatar-stack", "button", "tooltip", "menu"] },
   figures: { files: ["figures.tsx", "styles/figures.css"] },
   sidenote: { files: ["sidenote.tsx", "styles/sidenote.css"] },
   contents: { files: ["contents.tsx", "tab-stops.ts", "styles/contents.css"] },

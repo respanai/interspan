@@ -608,6 +608,7 @@
       "files": [
         "rows.tsx",
         "rows-choice.tsx",
+        "rows-line.ts",
         "styles/rows.css"
       ],
       "needs": [
