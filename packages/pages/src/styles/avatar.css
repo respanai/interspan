@@ -87,6 +87,14 @@
   min-inline-size: 0;
 }
 .interspan-avatar-marks:empty { display: none; }
+/* With more under the name, what follows the name stands on the name's line, and wraps under it where the two don't fit. */
+.interspan-avatar-named {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--interspan-space-8);
+  min-inline-size: 0;
+}
 /* The head of a profile: 80, and what hangs on it in 48 cells across, the face the middle 32 of them. Its name leads and what
    is beside it goes under. The name stands 12 clear of the furthest a decoration hangs, 20, worn or not, so putting one on
    moves nothing. */
@@ -112,12 +120,6 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--interspan-space-4);
-}
-.interspan-avatar-named {
-  display: flex;
-  align-items: center;
-  gap: var(--interspan-space-8);
-  min-inline-size: 0;
 }
 .interspan-avatar[data-size="profile"] .interspan-avatar-name {
   font: var(--interspan-font-heading);

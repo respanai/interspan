@@ -1320,15 +1320,15 @@ const uses = {
       return box;
     };
     await over(0);
-    await is("An hour is read with the zone its chart is given", title, "Dec 12, 14:00 UTC");
+    await is("An hour is read with the zone its chart is given", title, "Dec 12, 2:00 PM UTC");
     const box = await over(0);
     await p.mouse.down();
     await p.mouse.move(box.x + box.width - 2, box.y + box.height / 2, { steps: 4 });
-    await is("A range says its zone once", title, "Dec 12, 14:00 – Dec 12, 15:00 UTC");
+    await is("A range says its zone once", title, "Dec 12, 2:00 PM – Dec 12, 3:00 PM UTC");
     await p.keyboard.press("Escape");
     await p.mouse.up();
     await over(1);
-    await is("Or with the zone around it", title, "Dec 12, 06:00 PST");
+    await is("Or with the zone around it", title, "Dec 12, 6:00 AM PST");
     await over(2);
     await is("A day counted in another zone than its page's names it", title, "Dec 12, 2026 UTC");
     await over(3);
@@ -1336,7 +1336,7 @@ const uses = {
     await over(4);
     await is("Nor does one with no zone around it", title, "Dec 12, 2026");
     await over(5);
-    await is("The reader's own hours name no zone", () => /^Dec 1\d, \d\d:00$/.test(document.querySelector(".interspan-chart-tip-title")?.textContent), true);
+    await is("The reader's own hours name no zone", () => /^Dec 1\d, \d{1,2}:00 [AP]M$/.test(document.querySelector(".interspan-chart-tip-title")?.textContent), true);
   },
   async datesInDialog(p, is) {
     await p.setViewportSize({ width: 390, height: 800 });
@@ -1374,7 +1374,7 @@ const uses = {
     await p.keyboard.press("Home");
     await p.keyboard.press("ArrowDown");
     for (let i = 0; i < 14; i++) await p.keyboard.press("ArrowRight");
-    await is("An hour is read with its weekday and zone", tip, "Monday, 14:00 UTC: 2");
+    await is("An hour is read with its weekday and zone", tip, "Monday, 2:00 PM UTC: 2");
     await p.keyboard.press("ArrowRight");
     await p.keyboard.press("Enter");
     await is("An hour with no row is 0 and chooses nothing", () => window.told.length, 2);

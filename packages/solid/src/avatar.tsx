@@ -36,6 +36,8 @@ export function Avatar(props: {
   /** @deprecated Use `description`. */
   detail?: string;
 }) {
+  // With more under the name, what follows the name stays on its line.
+  const isNamed = () => Boolean(props.marks && (props.description || props.detail || props.size === "profile"));
   return (
     <span class="interspan-avatar" data-kind={props.kind ?? "person"} data-size={props.size === "medium" ? "large" : (props.size ?? "small")} data-round={props.round ? "" : undefined}>
       <span class="interspan-avatar-mark" aria-hidden="true">
@@ -61,14 +63,14 @@ export function Avatar(props: {
       </span>
       <Show when={props.showName}>
         <span class="interspan-avatar-text">
-          <Show when={props.size === "profile" && props.marks} fallback={<span class="interspan-avatar-name">{props.name}</span>}>
+          <Show when={isNamed()} fallback={<span class="interspan-avatar-name">{props.name}</span>}>
             <span class="interspan-avatar-named"><span class="interspan-avatar-name">{props.name}</span><span class="interspan-avatar-marks">{props.marks}</span></span>
           </Show>
           <Show when={props.description ?? props.detail}>
             <span class="interspan-avatar-detail">{props.description ?? props.detail}</span>
           </Show>
         </span>
-        <Show when={props.size !== "profile" && props.marks}>
+        <Show when={props.marks && !isNamed()}>
           <span class="interspan-avatar-marks">{props.marks}</span>
         </Show>
       </Show>
