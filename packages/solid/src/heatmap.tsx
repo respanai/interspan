@@ -5,7 +5,7 @@ import { useTimeZone } from "./time-zone";
 import { say } from "./words";
 
 /**
- * How much happened when, a square for each day of the last year or each hour of the week. From none through teal, purple and
+ * How much happened when, a square for each day of the last year or of one week, or each hour of the week. From none through teal, purple and
  * pink to bands of all three, which only the best twentieth take. Where a year has no room, it opens at the latest weeks and
  * scrolls sideways to the rest. A finger's drag only scrolls, and a tap shows a cell's numbers.
  */

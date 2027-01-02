@@ -283,7 +283,7 @@ const nameWith = (logo: ChartLogo | undefined, name: string) => <><Show when={lo
  */
 export function ChartFrame(props: {
   /** What it draws. A heat map is of days or of hours. */
-  kind: "line" | "bar" | "day" | "hour";
+  kind: "line" | "bar" | "day" | "week" | "hour";
   label: string;
   size: ChartSize;
   /** Beside the plot: labels and where they stand, 0 at the bottom and 1 at the top. The value axis, or a horizontal chart's names. */
