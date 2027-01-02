@@ -33,7 +33,7 @@ export const registry = {
   diagram: { files: ["diagram-figure.tsx", "diagram.ts", "code-types.ts", "styles/diagram.css"], packages: ["mermaid"] },
   "code-group": { files: ["code-group.tsx", "tab-stops.ts", "styles/code-group.css"], needs: ["code"] },
   kbd: { files: ["kbd.tsx", "styles/kbd.css"] },
-  command: { files: ["command.tsx", "command-match.ts", "link-opening.ts", "option-loader.ts", "styles/command.css"], needs: ["badge", "kbd", "code"] },
+  command: { files: ["command.tsx", "command-match.ts", "link-opening.ts", "option-loader.ts", "styles/command.css"], needs: ["kbd", "code", "badge", "status-icon"] },
   list: { files: ["list.tsx", "styles/list.css"] },
   quote: { files: ["quote.tsx", "styles/quote.css"] },
   callout: { files: ["callout.tsx", "styles/callout.css"] },
