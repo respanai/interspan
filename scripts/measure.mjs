@@ -43,7 +43,7 @@ const base = `http://localhost:${server.address().port}`;
 
 const blockNames = ["dashboard", "review", "settings", "sign-in", "verify", "pricing", "article", "assistant", "changelog", "reference"];
 const blockViews = blockNames.map((n) => `/blocks/${n}/view/`);
-const pages = ["/", "/blocks/", "/create/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "agent-workspace", "chat-workspace", "message-run", "message-media", "work-board", "month-calendar", "year-calendar", "org-chart", "chat-reference", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "page-actions", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "filters", "toolbar", "checkbox", "radio-group", "segmented", "slider", "switch", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "context-menu", "popover", "toast", "split-button", "badge", "heading", "video", "award", "profile-banner", "profile-header", "recap", "diff-block"].map((n) => `/pages/${n}/`)];
+const pages = ["/", "/blocks/", "/create/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "agent-workspace", "chat-workspace", "message-run", "message-media", "work-board", "month-calendar", "year-calendar", "org-chart", "chat-reference", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "page-actions", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "filters", "toolbar", "checkbox", "radio-group", "segmented", "slider", "switch", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "context-menu", "popover", "toast", "split-button", "badge", "heading", "video", "award", "profile-banner", "profile-card", "profile-header", "recap", "diff-block"].map((n) => `/pages/${n}/`)];
 const fails = [];
 let checks = 0;
 const eq = (what, got, want, tol = 0.51) => {
@@ -1527,6 +1527,19 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   eq(at + " org chart indent", chart.indent, 16);
   eq(at + " org chart row", chart.tops, chart.room >= 900 ? 1 : chart.row);
   eq(at + " org chart fits", chart.over, 0);
+  // Those who lead together share a top where there is room, and the line from one ends by the next one's picture, on its middle.
+  const together = await p.evaluate(() => {
+    const roots = [...document.querySelectorAll(".interspan-org-chart")].filter((el) => el.checkVisibility()), root = roots.find((el) => el.querySelectorAll(".interspan-scroll > ul > li").length > 1), leads = [...root.querySelectorAll(".interspan-scroll > ul > li")];
+    const mark = (li) => li.querySelector(".interspan-avatar-mark").getBoundingClientRect(), person = leads[0].querySelector(".interspan-org-chart-person"), line = getComputedStyle(person, "::before"), isWide = root.clientWidth >= 900;
+    return { isWide, tops: new Set(leads.map((li) => Math.round(mark(li).top))).size, lefts: new Set(leads.map((li) => Math.round(mark(li).left))).size, count: leads.length, gap: mark(leads[1]).left - person.getBoundingClientRect().right, middle: mark(leads[0]).top + mark(leads[0]).height / 2 - person.getBoundingClientRect().top - parseFloat(line.marginTop), over: root.querySelector(".interspan-scroll").scrollWidth - root.querySelector(".interspan-scroll").clientWidth };
+  });
+  eq(at + " org chart leads share a top", together.tops, together.isWide ? 1 : together.count);
+  eq(at + " org chart leads share an edge", together.lefts, together.isWide ? together.count : 1);
+  if (together.isWide) {
+    eq(at + " org chart line to the next lead", together.gap, 8);
+    eq(at + " org chart line on the middle", together.middle, 0);
+  }
+  eq(at + " org chart leads fit", together.over, 0);
   // What stands after a speaker's name is 12 from it whichever side they speak from, and an honor's plate is on the name's middle.
   await p.goto(base + "/pages/message-run/");
   await p.evaluate(() => document.fonts.ready);

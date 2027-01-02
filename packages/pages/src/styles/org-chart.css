@@ -1,5 +1,6 @@
 /* OrgChart: people under who they report to. Every line leaves the middle of a picture and ends at the edge of another.
-   Narrow, each level is set in under the one before. Wide, those under the top stand side by side. */
+   Narrow, each level is set in under the one before. Wide, those under the top stand side by side, or those at the top do
+   when there are several. */
 @layer interspan.components {
 .interspan-org-chart {
   --interspan-org-mark: var(--interspan-control-small-height);
@@ -80,7 +81,7 @@
   border-inline-start: var(--interspan-org-line);
 }
 @container (min-width: 900px) {
-  .interspan-org-chart .interspan-scroll > ul > li > ul {
+  .interspan-org-chart .interspan-scroll > ul > li:only-child > ul {
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: minmax(calc(var(--interspan-space-104) + var(--interspan-space-40) + var(--interspan-space-16)), 1fr);
@@ -88,18 +89,38 @@
     padding-inline-start: 0;
   }
   /* One line over the row, and down from it to each. */
-  .interspan-org-chart .interspan-scroll > ul > li > ul > li { padding-block-start: var(--interspan-org-gap); }
-  .interspan-org-chart .interspan-scroll > ul > li > ul > li::before {
+  .interspan-org-chart .interspan-scroll > ul > li:only-child > ul > li { padding-block-start: var(--interspan-org-gap); }
+  .interspan-org-chart .interspan-scroll > ul > li:only-child > ul > li::before {
     inset-inline-start: calc(var(--interspan-org-mark) / 2);
     inline-size: 0;
     block-size: calc(var(--interspan-org-gap) + var(--interspan-org-top));
     border-block-end: 0;
   }
-  .interspan-org-chart .interspan-scroll > ul > li > ul > li:not(:last-child)::after {
+  .interspan-org-chart .interspan-scroll > ul > li:only-child > ul > li:not(:last-child)::after {
     inset-block: 0 auto;
     inset-inline: calc(var(--interspan-org-mark) / 2) calc(-1 * (var(--interspan-space-24) + var(--interspan-org-mark) / 2));
     border-inline-start: 0;
     border-block-start: var(--interspan-org-line);
+  }
+  /* Several at the top: one row, and a quiet line to the right from each to the next, on the middle of their pictures. */
+  .interspan-org-chart .interspan-scroll > ul:has(> li + li) {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(calc(var(--interspan-space-104) + var(--interspan-space-40) + var(--interspan-space-16)), 1fr);
+    column-gap: var(--interspan-space-24);
+  }
+  .interspan-org-chart .interspan-scroll > ul > li:not(:last-child) > .interspan-org-chart-person {
+    display: flex;
+    gap: var(--interspan-space-8);
+    margin-inline-end: calc(-1 * var(--interspan-space-16));
+  }
+  .interspan-org-chart .interspan-scroll > ul > li:not(:last-child) > .interspan-org-chart-person::before {
+    content: "";
+    order: 1;
+    flex: 1 0 var(--interspan-space-16);
+    block-size: 0;
+    margin-block-start: var(--interspan-org-middle);
+    border-block-start: var(--interspan-size-line) solid var(--interspan-color-border);
   }
 }
 }

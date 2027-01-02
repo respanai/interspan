@@ -55,6 +55,22 @@
 .interspan-heading:has(> .interspan-heading-name[data-avatar]) > :is(.interspan-heading-actions, .interspan-heading-back) {
   align-self: center;
 }
+/* A mark as tall as the letters' line is, on the middle of the capitals and never under them. It adds nothing to the line's height. */
+.interspan-heading-name:has(> .interspan-heading-icon) {
+  flex-wrap: nowrap;
+  column-gap: var(--interspan-space-8);
+}
+.interspan-heading-icon {
+  flex: none;
+  display: grid;
+  inline-size: 1em;
+  block-size: 1em;
+  margin-block: calc((1cap - 1em) / 2);
+}
+.interspan-heading-icon > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
 /* They take only the room the capitals beside them do, so a title keeps one place with a badge or without. */
 .interspan-heading-badges {
   flex: none;

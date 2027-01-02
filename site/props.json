@@ -207,6 +207,11 @@
    "required": true,
    "doc": "",
    "type": ""
+  },
+  "icon": {
+   "required": false,
+   "doc": "Before the name, for a service the part is about: its BrandMark.",
+   "type": ""
   }
  },
  "Separator": {
@@ -750,7 +755,7 @@
   },
   "people": {
    "required": true,
-   "doc": "Who reports to nobody: most often one person.",
+   "doc": "Who stands at the top, in order: one person, or those who lead together.",
    "type": ""
   }
  },
@@ -3272,7 +3277,7 @@
   "name": {
    "required": true,
    "doc": "One of the set.",
-   "type": "x, google, github, linkedin, youtube, reddit, instagram, slack, discord"
+   "type": "x, google, gmail, google-calendar, claude, github, linkedin, youtube, reddit, instagram, slack, discord, linear"
   },
   "decorative": {
    "required": false,
@@ -3513,6 +3518,11 @@
   "avatar": {
    "required": false,
    "doc": "Before the title, for a page about a person: their Avatar, so that picture and name are one.",
+   "type": ""
+  },
+  "icon": {
+   "required": false,
+   "doc": "Before the title, for a part about a brand or a service: its BrandMark.",
    "type": ""
   },
   "rename": {
@@ -4113,6 +4123,70 @@
    "type": ""
   }
  },
+ "PressCard": {
+  "label": {
+   "required": true,
+   "doc": "What the card is about, read out as it opens.",
+   "type": ""
+  },
+  "card": {
+   "required": true,
+   "doc": "The card: a ProfileCard. It is made as it opens.",
+   "type": ""
+  },
+  "children": {
+   "required": true,
+   "doc": "What opens it. It takes no box of its own.",
+   "type": ""
+  }
+ },
+ "ProfileCard": {
+  "name": {
+   "required": true,
+   "doc": "",
+   "type": ""
+  },
+  "src": {
+   "required": false,
+   "doc": "Their picture. Initials stand in where it is missing.",
+   "type": ""
+  },
+  "decoration": {
+   "required": false,
+   "doc": "What hangs on the picture.",
+   "type": ""
+  },
+  "scene": {
+   "required": false,
+   "doc": "The scene over them. Left out, there is none.",
+   "type": ""
+  },
+  "tag": {
+   "required": false,
+   "doc": "Right after the name: what to know before writing to them, as a Badge that says OOO.",
+   "type": ""
+  },
+  "facts": {
+   "required": false,
+   "doc": "What they do and where they are, a line each.",
+   "type": ""
+  },
+  "links": {
+   "required": false,
+   "doc": "Ways to reach them, at its foot: plain Buttons that are a mark alone.",
+   "type": ""
+  },
+  "actions": {
+   "required": false,
+   "doc": "Up to two small Buttons for where it leads, beside the picture.",
+   "type": ""
+  },
+  "children": {
+   "required": false,
+   "doc": "More on them, a line or a small chart each.",
+   "type": ""
+  }
+ },
  "ProfileHeader": {
   "name": {
    "required": true,
@@ -4667,7 +4741,7 @@
   },
   "authorPreview": {
    "required": false,
-   "doc": "More on who speaks, in a HoverCard over the picture, the name and the marks, as one.",
+   "doc": "More on who speaks, such as a ProfileCard. It opens on a press on the picture, the name or the marks, in place of `authorHref`, which then opens in a new tab only.",
    "type": ""
   },
   "identity": {

@@ -2,6 +2,24 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.218.0 (2027-01-02)
+
+Who a person is opens on a press, in a smaller card
+
+- ProfileCard: a person in little, 288 wide: their scene, their picture over its edge, where it leads beside it, who they are, what it is given more, and ways to reach them.
+- PressCard: opens a card under a name or a picture when it is pressed, and never under a pointer that passes over. With Command or Control a link in it still opens in a new tab.
+- MessageRun: `authorPreview` opens on a press too, no longer under the pointer.
+- The same in `@interspan/solid`.
+
+## 0.217.0 (2027-01-02)
+
+A part of a page can show whose it is
+
+- A wide Section and Heading take an `icon` before the name: a BrandMark, as tall as the letters.
+- BrandMark has Linear, Gmail, Google Calendar and Claude, the last three in their own colors.
+- ChatWorkspace: the conversation runs down to the message box and fades out there, where it was cut off over an empty strip. At its end the last message stands clear of the fade.
+- The same in `@interspan/solid`.
+
 ## 0.216.0 (2027-01-02)
 
 Blue tags

@@ -79,7 +79,7 @@
   justify-content: center;
   block-size: 0;
 }
-/* What scrolls under the title fades out as at every scroll edge. The foot stays whole: the mark to the newest work stands there. */
+/* What scrolls under the title fades out as at every scroll edge. The foot stays whole. Over a message box it fades too (chat.css). */
 @supports (animation-timeline: scroll()) {
   .interspan-agent-workspace .interspan-app-frame-canvas > .interspan-scroll {
     mask-image: linear-gradient(to bottom, transparent, black var(--interspan-scroll-before));
