@@ -1371,6 +1371,17 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     eq(`${it} ground`, honor.ground, colorScheme === "dark" ? 255 : 10);
     eq(`${it} ink`, honor.ink, colorScheme === "dark" ? 10 : 255);
   }
+  // What a person wears stands on their name's line, or under the name where the two don't fit, and what is under the name stands below both.
+  await p.goto(base + "/pages/table/");
+  const named = await p.evaluate(() => {
+    const el = [...document.querySelectorAll(".interspan-table .interspan-avatar-named")].find((el) => el.checkVisibility());
+    const middle = (part) => { const box = part.getBoundingClientRect(); return box.y + box.height / 2; };
+    const name = el.querySelector(".interspan-avatar-name"), marks = el.querySelector(".interspan-avatar-marks");
+    const wraps = marks.getBoundingClientRect().y >= name.getBoundingClientRect().bottom - 1;
+    return { off: wraps ? marks.getBoundingClientRect().x - name.getBoundingClientRect().x : middle(marks) - middle(name), under: el.nextElementSibling.getBoundingClientRect().y >= el.getBoundingClientRect().bottom - 1, width: innerWidth };
+  });
+  eq(at + " marks off their name", named.off, 0);
+  if (named.width < 640) eq(at + " description under the marks", Number(named.under), 1);
   // What hangs on a face takes no room, sits on its middle and keeps its pixels whole.
   await p.goto(base + "/pages/avatar/");
   const worn = await p.evaluate(() => [...document.querySelectorAll(".interspan-avatar-decoration")].filter((el) => el.checkVisibility()).map((el) => {

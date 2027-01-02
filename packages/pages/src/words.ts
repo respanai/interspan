@@ -211,6 +211,7 @@ export const WORDS = [
   "Turn back upright",
   "Type to search",
   "Unassigned",
+  "Unread",
   "Up to {max}",
   "Updated {age}",
   "Updated {age}, out of date",
